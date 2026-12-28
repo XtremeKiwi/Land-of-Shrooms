@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://r7uai0h1hwtf"]
+
+[ext_resource type="Script" uid="uid://dhotbdjej3gf8" path="res://scripts/audio/sound_effect.gd" id="1"]
+[ext_resource type="AudioStream" path="res://resources/sounds/hit.wav" id="2"]
+[ext_resource type="AudioStream" path="res://resources/sounds/hit_2.wav" id="3"]
+[ext_resource type="AudioStream" path="res://resources/sounds/hit_3.wav" id="4"]
+
+[sub_resource type="AudioStreamRandomizer" id="takes"]
+streams_count = 3
+stream_0/stream = ExtResource("2")
+stream_1/stream = ExtResource("3")
+stream_2/stream = ExtResource("4")
+
+[resource]
+script = ExtResource("1")
+stream = SubResource("takes")
+volume = -7.0
+variation = 0.08
+pause = 0.06

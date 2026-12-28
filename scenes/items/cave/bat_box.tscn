@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://38wa2raqnh28"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://vw6muf5va2xk" path="res://scenes/projectiles/cave/small_bat.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://vw6muf5va2xk" path="res://scenes/projectiles/cave/small_bat.tscn" id="5"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.353, 0.259, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh1"]
+material = SubResource("mat0")
+size = Vector3(0.3, 0.3, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.263, 0.188, 0.361, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("mat1")
+size = Vector3(0.38, 0.05, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.0824, 0.0588, 0.11, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh5"]
+material = SubResource("mat2")
+size = Vector3(0.2, 0.07, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat3")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat3")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat3")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh12"]
+material = SubResource("mat4")
+size = Vector3(0.07, 0.2, 0.09)
+
+[node name="BatBox" type="Node3D"]
+script = ExtResource("1")
+item_name = "Bat Box"
+description = "Bats that find somebody by themselves. The special attack wakes up the whole colony."
+hint = "They only come out at night"
+use_text = "Let out"
+special_text = "Colony"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Box" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.2)
+mesh = SubResource("mesh1")
+
+[node name="Roof" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9945, 0.1045, 0, -0.1045, 0.9945, 0, 0.24, -0.2)
+mesh = SubResource("mesh3")
+
+[node name="Slot" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.405)
+mesh = SubResource("mesh5")
+
+[node name="Eye0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0, -0.415)
+mesh = SubResource("mesh7")
+
+[node name="Eye1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0, -0.415)
+mesh = SubResource("mesh8")
+
+[node name="Eye2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0, -0.415)
+mesh = SubResource("mesh9")
+
+[node name="Eye3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, -0.415)
+mesh = SubResource("mesh10")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, -0.05)
+mesh = SubResource("mesh12")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 17.0
+damage = 22
+attack_range = 28.0
+arc = 8.0
+windup = 0.04
+cooldown = 0.4
+knockback = 1.0
+count = 1
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+projectile_scene = ExtResource("5")
+speed = 15.0
+damage = 8
+attack_range = 32.0
+arc = 8.0
+windup = 0.1
+cooldown = 5.0
+knockback = 1.0
+count = 14
+spread = 220.0

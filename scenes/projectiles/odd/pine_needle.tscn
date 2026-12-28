@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bk1giyvu5muke"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.247, 0.561, 0.29, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.247, 0.561, 0.29, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.0
+bottom_radius = 0.03
+height = 0.55
+radial_segments = 16
+rings = 1
+
+[node name="PineNeedle" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.12
+tumble = 0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Needle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("mesh1")

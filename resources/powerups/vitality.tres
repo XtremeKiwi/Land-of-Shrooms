@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Powerup" format=3 uid="uid://crclgcnnqphss"]
+
+[ext_resource type="Script" uid="uid://bkrn8t50e8c83" path="res://scripts/powerups/powerup.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Vitality"
+stat = 0
+common_amount = 20.0
+rare_amount = 35.0
+epic_amount = 60.0

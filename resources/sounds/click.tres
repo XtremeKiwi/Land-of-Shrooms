@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://c086xwtxry7wx"]
+
+[ext_resource type="Script" uid="uid://dhotbdjej3gf8" path="res://scripts/audio/sound_effect.gd" id="1"]
+[ext_resource type="AudioStream" path="res://resources/sounds/click.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+stream = ExtResource("2")
+volume = -10.0
+variation = 0
+pause = 0.08

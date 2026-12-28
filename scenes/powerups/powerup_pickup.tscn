@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://m51nqulv4g20"]
+
+[ext_resource type="Script" uid="uid://cbpywmq0hs8wh" path="res://scripts/powerups/powerup_pickup.gd" id="1"]
+
+[sub_resource type="PrismMesh" id="gem_mesh"]
+size = Vector3(0.4, 0.35, 0.4)
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.6
+
+[node name="PowerupPickup" type="Area3D"]
+script = ExtResource("1")
+spin_speed = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape")
+
+[node name="Gem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("gem_mesh")
+
+[node name="GemBottom" type="MeshInstance3D" parent="Gem"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -0.35, 0)
+mesh = SubResource("gem_mesh")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+text = "Powerup"
+font_size = 64
+outline_size = 20

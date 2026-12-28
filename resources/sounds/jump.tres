@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://varc01srfkn4"]
+
+[ext_resource type="Script" uid="uid://dhotbdjej3gf8" path="res://scripts/audio/sound_effect.gd" id="1"]
+[ext_resource type="AudioStream" path="res://resources/sounds/jump.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+stream = ExtResource("2")
+volume = -15.0
+variation = 0.05
+pause = 0.05

@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://brf53p1egcec4"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bip7wp0p1e1u5" path="res://scenes/projectiles/odd/bee.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cyhou54imlu7o" path="res://scenes/projectiles/odd/frog.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bievd0xc1xmao" path="res://scenes/projectiles/odd/moon.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://b836td1l6fhmh" path="res://scenes/projectiles/odd/thistle.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://d4kcs3ucxa5ai" path="res://scenes/projectiles/odd/squirrel.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://c5vrlluatafqq" path="res://scenes/projectiles/odd/butterfly.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://duqxt6uuxxgig" path="res://scenes/projectiles/odd/hermit_bolt.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://bfq5x52dkdc1r" path="res://scenes/projectiles/odd/fern_curl.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://7ge5wb2jdkok" path="res://scenes/projectiles/odd/bark_boomerang.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://cfg136aq54q1i" path="res://scenes/projectiles/odd/molehill.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://dpp8osepyvygs" path="res://scenes/projectiles/odd/pumpkin.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://cvypbi16p72e3" path="res://scenes/projectiles/odd/web.tscn" id="14"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="15"]
+[ext_resource type="PackedScene" uid="uid://cyhou54imlu7o" path="res://scenes/projectiles/odd/frog.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://bip7wp0p1e1u5" path="res://scenes/projectiles/odd/bee.tscn" id="17"]
+[ext_resource type="PackedScene" uid="uid://bievd0xc1xmao" path="res://scenes/projectiles/odd/moon.tscn" id="18"]
+[ext_resource type="PackedScene" uid="uid://b836td1l6fhmh" path="res://scenes/projectiles/odd/thistle.tscn" id="19"]
+[ext_resource type="PackedScene" uid="uid://d4kcs3ucxa5ai" path="res://scenes/projectiles/odd/squirrel.tscn" id="20"]
+[ext_resource type="PackedScene" uid="uid://c5vrlluatafqq" path="res://scenes/projectiles/odd/butterfly.tscn" id="21"]
+[ext_resource type="PackedScene" uid="uid://7ge5wb2jdkok" path="res://scenes/projectiles/odd/bark_boomerang.tscn" id="22"]
+[ext_resource type="PackedScene" uid="uid://cfg136aq54q1i" path="res://scenes/projectiles/odd/molehill.tscn" id="23"]
+[ext_resource type="PackedScene" uid="uid://cyymaoqs56vad" path="res://scenes/projectiles/odd/giant_frog.tscn" id="24"]
+[ext_resource type="PackedScene" uid="uid://dl0dhia7cp0nm" path="res://scenes/projectiles/odd/conch_wave.tscn" id="25"]
+[ext_resource type="Resource" uid="uid://5dmgk6ogi8u3" path="res://resources/sounds/jackpot.tres" id="snd_jackpot"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.788, 0.627, 0.416, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.16
+height = 0.32
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.69, 0.541, 0.329, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+material = SubResource("mat1")
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+material = SubResource("mat1")
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+material = SubResource("mat1")
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat1")
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.29, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.29, 0.416, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh11"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh13"]
+material = SubResource("mat4")
+size = Vector3(0.07, 0.18, 0.09)
+
+[node name="RouletteRoot" type="Node3D"]
+script = ExtResource("1")
+item_name = "Roulette Root"
+description = "Every shot is something else: a frog, a bee, a bomb, a moon... The special attack is five surprises at once."
+hint = "What does this one do?"
+use_text = "Pull the root"
+special_text = "Surprise party"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Root" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.4, 0, 0.05, -0.1)
+mesh = SubResource("mesh1")
+
+[node name="Arm0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.9659, 0.2588, 0, -0.06699, 0.25, 0.9659, 0.25, -0.933, 0.2588, 0.1, 0.05, -0.36)
+mesh = SubResource("mesh3")
+
+[node name="Arm1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.9968, 0.07998, 0, -0.0207, 0.258, 0.9659, 0.07725, -0.9628, 0.2588, 0.03058, 0.1452, -0.36)
+mesh = SubResource("mesh4")
+
+[node name="Arm2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.9774, -0.2112, 0, 0.05467, 0.253, 0.9659, -0.204, -0.9441, 0.2588, -0.0813, 0.1082, -0.36)
+mesh = SubResource("mesh5")
+
+[node name="Arm3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.978, -0.2087, 0, 0.05401, 0.2531, 0.9659, -0.2016, -0.9447, 0.2588, -0.0803, -0.009592, -0.36)
+mesh = SubResource("mesh6")
+
+[node name="Arm4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.9965, 0.08414, 0, -0.02178, 0.2579, 0.9659, 0.08128, -0.9625, 0.2588, 0.03218, -0.04468, -0.36)
+mesh = SubResource("mesh7")
+
+[node name="Dice" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.1)
+mesh = SubResource("mesh9")
+
+[node name="Pip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, -0.15)
+mesh = SubResource("mesh11")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+mesh = SubResource("mesh13")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 20.0
+damage = 23
+attack_range = 30.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.5
+knockback = 3.0
+other_scenes = Array[PackedScene]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14")])
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("15")
+projectile_scene = ExtResource("16")
+speed = 18.0
+damage = 26
+attack_range = 30.0
+arc = 8.0
+windup = 0.1
+cooldown = 4.5
+knockback = 4.0
+other_scenes = Array[PackedScene]([ExtResource("17"), ExtResource("18"), ExtResource("19"), ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("25")])
+count = 5
+spread = 80.0
+sound = ExtResource("snd_jackpot")

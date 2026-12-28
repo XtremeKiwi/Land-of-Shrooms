@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://cwwh1bynouqgl"]
+
+[ext_resource type="Script" uid="uid://cej44suqip0l4" path="res://scripts/passives/puffballs.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat_f1e6d2"]
+albedo_color = Color(0.72, 0.52, 0.86, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="spheremesh_1"]
+material = SubResource("mat_f1e6d2")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat_7a5a48"]
+albedo_color = Color(0.478, 0.353, 0.282, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="cylindermesh_3"]
+material = SubResource("mat_7a5a48")
+top_radius = 0.03
+bottom_radius = 0.045
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_c9a4e8_glow"]
+albedo_color = Color(0.95, 0.88, 1, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.95, 0.88, 1, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="SphereMesh" id="spheremesh_5"]
+material = SubResource("mat_c9a4e8_glow")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="cylindermesh_6"]
+material = SubResource("mat_7a5a48")
+top_radius = 0.020000000000000004
+bottom_radius = 0.03
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cylindermesh_7"]
+material = SubResource("mat_7a5a48")
+top_radius = 0.022000000000000002
+bottom_radius = 0.033
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cylindermesh_8"]
+material = SubResource("mat_7a5a48")
+top_radius = 0.015
+bottom_radius = 0.0225
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[node name="Puffballs" type="Node3D"]
+script = ExtResource("1")
+kind = "Puffballs"
+description = "Defeated enemies burst into harmful spores"
+color = Color(0.8, 0.6, 1, 1)
+joint = "Body/CapJoint"
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.57, 0.19)
+
+[node name="Ball1" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.15, 0, 0, 0, 0.1425, 0, 0, 0, 0.15, 0, 0, 0)
+mesh = SubResource("spheremesh_1")
+
+[node name="Hole1" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009, 0.1395, 0.006)
+mesh = SubResource("cylindermesh_3")
+
+[node name="Dot11" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.024, 0, 0, 0, 0.024, 0, 0, 0, 0.024, 0, 0.0525, 0.12)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot12" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.024, 0, 0, 0, 0.024, 0, 0, 0, 0.024, 0.08106, 0.0525, -0.08849)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot13" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.024, 0, 0, 0, 0.024, 0, 0, 0, 0.024, -0.1195, 0.0525, 0.0105)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot14" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.024, 0, 0, 0, 0.024, 0, 0, 0, 0.024, 0.09524, 0.0525, 0.073)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot15" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.024, 0, 0, 0, 0.024, 0, 0, 0, 0.024, -0.02092, 0.0525, -0.1182)
+mesh = SubResource("spheremesh_5")
+
+[node name="Ball2" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.1, 0, 0, 0, 0.095, 0, 0, 0, 0.1, -0.12, -0.16, -0.06)
+mesh = SubResource("spheremesh_1")
+
+[node name="Hole2" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1326, -0.067, -0.0558)
+mesh = SubResource("cylindermesh_6")
+
+[node name="Dot21" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.016, 0, 0, 0, 0.016, 0, 0, 0, 0.016, -0.12, -0.125, 0.02)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot22" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.016, 0, 0, 0, 0.016, 0, 0, 0, 0.016, -0.06596, -0.125, -0.119)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot23" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.016, 0, 0, 0, 0.016, 0, 0, 0, 0.016, -0.1997, -0.125, -0.053)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot24" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.016, 0, 0, 0, 0.016, 0, 0, 0, 0.016, -0.05651, -0.125, -0.01133)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot25" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.016, 0, 0, 0, 0.016, 0, 0, 0, 0.016, -0.1339, -0.125, -0.1388)
+mesh = SubResource("spheremesh_5")
+
+[node name="Ball3" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.11, 0, 0, 0, 0.1045, 0, 0, 0, 0.11, 0.1, -0.08, 0.16)
+mesh = SubResource("spheremesh_1")
+
+[node name="Hole3" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094, 0.0223, 0.1708)
+mesh = SubResource("cylindermesh_7")
+
+[node name="Dot31" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.0176, 0, 0, 0, 0.0176, 0, 0, 0, 0.0176, 0.1, -0.0415, 0.248)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot32" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.0176, 0, 0, 0, 0.0176, 0, 0, 0, 0.0176, 0.1594, -0.0415, 0.09511)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot33" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.0176, 0, 0, 0, 0.0176, 0, 0, 0, 0.0176, 0.01234, -0.0415, 0.1677)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot34" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.0176, 0, 0, 0, 0.0176, 0, 0, 0, 0.0176, 0.1698, -0.0415, 0.2135)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot35" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.0176, 0, 0, 0, 0.0176, 0, 0, 0, 0.0176, 0.08466, -0.0415, 0.07335)
+mesh = SubResource("spheremesh_5")
+
+[node name="Ball4" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.075, 0, 0, 0, 0.07125, 0, 0, 0, 0.075, -0.03, -0.14, 0.12)
+mesh = SubResource("spheremesh_1")
+
+[node name="Hole4" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0399, -0.07025, 0.1296)
+mesh = SubResource("cylindermesh_8")
+
+[node name="Dot41" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, -0.03, -0.1137, 0.18)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot42" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 0.01053, -0.1137, 0.07576)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot43" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, -0.08977, -0.1137, 0.1252)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot44" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 0.01762, -0.1137, 0.1565)
+mesh = SubResource("spheremesh_5")
+
+[node name="Dot45" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, -0.04046, -0.1137, 0.06092)
+mesh = SubResource("spheremesh_5")

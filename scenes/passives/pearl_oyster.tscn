@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://yia71f134ygn"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://c6jqbab6c5nby" path="res://scripts/passives/actions/shot_action.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://clbtxs7ijl4vk" path="res://scenes/projectiles/cave/cave_pearl.tscn" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.541, 0.478, 0.604, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.659, 0.604, 0.722, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.941, 0.973, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.941, 0.973, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.035
+height = 0.07
+radial_segments = 20
+rings = 10
+
+[node name="PearlOyster" type="Node3D"]
+script = ExtResource("1")
+kind = "Pearl Oyster"
+description = "Bouncing pearls join your attacks"
+color = Color(1, 0.941, 0.973, 1)
+joint = "Body/CapJoint"
+trigger = 6
+every = 6.0
+pause = 0.8
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.197, 0.66, 0.035)
+
+[node name="Low" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1.1, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("mesh1")
+
+[node name="Top" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1.1, 0, 0, 0, 0.3277, 0.5736, 0, -0.2294, 0.8192, 0, 0.06, 0.04)
+mesh = SubResource("mesh3")
+
+[node name="Pearl" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.04)
+mesh = SubResource("mesh5")
+
+[node name="ShotAction" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+count = 3
+count_per_level = 0.67
+speed = 30.0
+distance = 30.0
+damage = 6.0
+damage_per_level = 2.5
+noun = "pearls"

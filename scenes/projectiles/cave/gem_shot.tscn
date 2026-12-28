@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ctdvxy2uapveauid://116q3co2u6y3"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.29, 1, 0.69, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.29, 1, 0.69, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.13
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.165, 0.878, 0.541, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.165, 0.878, 0.541, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0.13
+bottom_radius = 0
+height = 0.18
+radial_segments = 16
+rings = 1
+
+[node name="GemShot" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.16
+tumble = 1.5
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Top" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("mesh1")
+
+[node name="Low" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+mesh = SubResource("mesh3")

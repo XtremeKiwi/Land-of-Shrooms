@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://j67fx07ijopp"]
+
+[ext_resource type="Script" uid="uid://bblhiy3tavwpn" path="res://scripts/items/melee_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+[ext_resource type="Script" uid="uid://bfmmpnofvu2lf" path="res://scripts/items/effects/pull_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
+[ext_resource type="Script" uid="uid://e8ldhjjgpurp" path="res://scripts/items/effects/move_user_effect.gd" id="5"]
+[ext_resource type="Resource" uid="uid://dfajcg721haqb" path="res://resources/sounds/boing.tres" id="snd_boing"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.953, 0.902, 0.812, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.08
+bottom_radius = 0.092
+height = 0.6
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.227, 0.604, 0.91, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.36
+height = 0.72
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.957, 0.902, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.788, 0.824, 0.863, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh11"]
+material = SubResource("mat3")
+inner_radius = 0.1
+outer_radius = 0.16
+rings = 20
+ring_segments = 8
+
+[node name="TrampolineToadstool" type="Node3D"]
+script = ExtResource("1")
+item_name = "Trampoline Toadstool"
+description = "Whoever it hits is launched into the air. The special attack launches you, and lands everyone below you in trouble."
+hint = "Boing boing"
+use_text = "Bounce"
+special_text = "Up you go"
+ground_height = 0.0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Handle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("mesh1")
+
+[node name="Cap" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.55, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh3")
+
+[node name="Dot0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.24, 0.72, 0)
+mesh = SubResource("mesh5")
+
+[node name="Dot1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.07568, 0.72, 0.2278)
+mesh = SubResource("mesh6")
+
+[node name="Dot2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, -0.1923, 0.72, 0.1436)
+mesh = SubResource("mesh7")
+
+[node name="Dot3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, -0.1969, 0.72, -0.1372)
+mesh = SubResource("mesh8")
+
+[node name="Dot4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.06808, 0.72, -0.2301)
+mesh = SubResource("mesh9")
+
+[node name="Spring" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("mesh11")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 39
+attack_range = 2.5
+arc = 120.0
+windup = 0.15
+cooldown = 0.62
+knockback = 3.0
+
+[node name="PullEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("3")
+moment = 0
+radius = 2.8
+strength = -3.0
+lift = 11.0
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+damage = 44
+attack_range = 3.6
+arc = 360.0
+windup = 0.12
+cooldown = 4.5
+knockback = 16.0
+sound = ExtResource("snd_boing")
+
+[node name="MoveUserEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("5")
+moment = 0
+way = 2
+strength = 17.0

@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dwlxcq322sctn"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3lhijnlep72d" path="res://scripts/passives/actions/recharge_action.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(1, 0.878, 0.29, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.878, 0.29, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.075
+height = 0.15
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh2"]
+material = SubResource("mat0")
+radius = 0.055
+height = 0.11
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.541, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+material = SubResource("mat1")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.0941, 0.0627, 0.0941, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.011
+height = 0.022
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat3")
+radius = 0.0038499999999999997
+height = 0.007699999999999999
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat2")
+radius = 0.011
+height = 0.022
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.0038499999999999997
+height = 0.007699999999999999
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.941, 0.722, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh12"]
+material = SubResource("mat4")
+top_radius = 0.012
+bottom_radius = 0.03
+height = 0.09
+radial_segments = 16
+rings = 1
+
+[node name="CanarySong" type="Node3D"]
+script = ExtResource("1")
+kind = "Canary Song"
+description = "Defeating enemies makes your ability ready sooner"
+color = Color(1, 0.878, 0.29, 1)
+joint = "Body/CapJoint"
+trigger = 1
+every = 1.0
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.02)
+
+[node name="Body" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Head" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.06)
+mesh = SubResource("mesh2")
+
+[node name="Beak" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.065, -0.125)
+mesh = SubResource("mesh4")
+
+[node name="EyeL" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.085, -0.1)
+mesh = SubResource("mesh6")
+
+[node name="GlintL" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0267, 0.0894, -0.1083)
+mesh = SubResource("mesh8")
+
+[node name="EyeR" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.085, -0.1)
+mesh = SubResource("mesh9")
+
+[node name="GlintR" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0333, 0.0894, -0.1083)
+mesh = SubResource("mesh10")
+
+[node name="Tail" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0.02, 0.11)
+mesh = SubResource("mesh12")
+
+[node name="RechargeAction" type="Node" parent="."]
+script = ExtResource("2")
+seconds = 0.8
+seconds_per_level = 0.3
+for_ability = true

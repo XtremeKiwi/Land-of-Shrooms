@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://1pdin4eodid3"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bk27g2fyuc8rw" path="res://scenes/projectiles/odd/cherry.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://bk27g2fyuc8rw" path="res://scenes/projectiles/odd/cherry.tscn" id="5"]
+[ext_resource type="Resource" uid="uid://behhnfbsuupdq" path="res://resources/sounds/swing.tres" id="snd_swing"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.91, 0.878, 0.816, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.416, 0.541, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0
+bottom_radius = 0.24
+height = 0.2
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.847, 0.125, 0.227, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.847, 0.125, 0.227, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.824, 0.227, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.824, 0.227, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[node name="CherryCarousel" type="Node3D"]
+script = ExtResource("1")
+item_name = "Cherry Carousel"
+description = "The cherries circle around you, and hit whoever comes close, so go to them. Up to a dozen at a time. The special attack adds six at once."
+hint = "Merry go round"
+use_text = "Join in"
+special_text = "Full circle"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Pole" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.02, -0.05)
+mesh = SubResource("mesh1")
+
+[node name="Roof" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.05, -0.36)
+mesh = SubResource("mesh3")
+
+[node name="Cherry0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.05, -0.2)
+mesh = SubResource("mesh5")
+
+[node name="Cherry1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001593, 0.25, -0.2)
+mesh = SubResource("mesh6")
+
+[node name="Cherry2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.05032, -0.2)
+mesh = SubResource("mesh7")
+
+[node name="Cherry3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0004778, -0.15, -0.2)
+mesh = SubResource("mesh8")
+
+[node name="Top" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.48)
+mesh = SubResource("mesh10")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 1.0
+damage = 9
+attack_range = 30.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.75
+knockback = 2.0
+sound = ExtResource("snd_swing")
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+projectile_scene = ExtResource("5")
+speed = 1.0
+damage = 3
+attack_range = 30.0
+arc = 8.0
+windup = 0.1
+cooldown = 7.0
+knockback = 2.0
+count = 6
+sound = ExtResource("snd_swing")

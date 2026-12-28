@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cccj4cygjl7wi"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://7ge5wb2jdkok" path="res://scenes/projectiles/odd/bark_boomerang.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://7ge5wb2jdkok" path="res://scenes/projectiles/odd/bark_boomerang.tscn" id="5"]
+[ext_resource type="Resource" uid="uid://behhnfbsuupdq" path="res://resources/sounds/swing.tres" id="snd_swing"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.541, 0.353, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh1"]
+material = SubResource("mat0")
+size = Vector3(0.5, 0.08, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.663, 0.455, 0.247, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("mat1")
+size = Vector3(0.5, 0.08, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.435, 0.659, 0.235, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[node name="BarkBoomerang" type="Node3D"]
+script = ExtResource("1")
+item_name = "Bark Boomerang"
+description = "Flies out, and hits everything again on its way back to you. The special attack throws five."
+hint = "It comes back. Duck?"
+use_text = "Throw"
+special_text = "Whole tree"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="ArmA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -0.15, 0.1, -0.1)
+mesh = SubResource("mesh1")
+
+[node name="ArmB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, 0.8192, 0.15, 0.1, -0.1)
+mesh = SubResource("mesh3")
+
+[node name="Moss" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1.4, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 0.15, -0.22)
+mesh = SubResource("mesh5")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 23.0
+damage = 20
+attack_range = 40.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.75
+knockback = 3.0
+pierce = 99
+sound = ExtResource("snd_swing")
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+projectile_scene = ExtResource("5")
+speed = 23.0
+damage = 20
+attack_range = 40.0
+arc = 8.0
+windup = 0.08
+cooldown = 4.5
+knockback = 3.0
+pierce = 99
+count = 5
+spread = 100.0
+sound = ExtResource("snd_swing")

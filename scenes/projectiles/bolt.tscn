@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://xwflt556infm"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.3, 0.31, 0.35, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+albedo_color = Color(0.45, 0.8, 1, 1)
+emission_enabled = true
+emission = Color(0.45, 0.8, 1, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="CylinderMesh" id="shaft"]
+material = SubResource("iron")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="tip"]
+material = SubResource("glow")
+top_radius = 0
+bottom_radius = 0.09
+height = 0.22
+
+[node name="Bolt" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.22
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Shaft" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("shaft")
+
+[node name="Tip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.4)
+mesh = SubResource("tip")

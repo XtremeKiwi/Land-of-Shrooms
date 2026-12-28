@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://cwfm64dt8prvt"]
+
+[ext_resource type="Script" uid="uid://cbfalgkt76yfs" path="res://scripts/wiki/wiki.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b87gtk5eustxd" path="res://scenes/wiki/model_viewer.tscn" id="2"]
+[ext_resource type="Resource" uid="uid://v1btv6l55pei" path="res://resources/wiki/enemies.tres" id="3"]
+[ext_resource type="Resource" uid="uid://c0x00rm32eejn" path="res://resources/wiki/cave_enemies.tres" id="cave"]
+[ext_resource type="Resource" uid="uid://bx6uu7swkaufe" path="res://resources/wiki/bosses.tres" id="4"]
+[ext_resource type="Resource" uid="uid://btdxr0qg1ktlx" path="res://resources/wiki/allies.tres" id="5"]
+[ext_resource type="Resource" uid="uid://jcy0a7e45sn7" path="res://resources/wiki/weapons.tres" id="6"]
+[ext_resource type="Resource" uid="uid://c01hl6l3vm8wn" path="res://resources/wiki/passives.tres" id="7"]
+[ext_resource type="Resource" uid="uid://btgg3cbxngweo" path="res://resources/wiki/powerups.tres" id="8"]
+[ext_resource type="Resource" uid="uid://1ryyf7rfdlpo" path="res://resources/wiki/world.tres" id="9"]
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="10"]
+[ext_resource type="Theme" uid="uid://dlobkjtia4sam" path="res://resources/ui/compact_theme.tres" id="t"]
+[ext_resource type="Resource" uid="uid://dodeyxl4g45qe" path="res://resources/wiki/characters.tres" id="ch"]
+
+[node name="Wiki" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("t")
+script = ExtResource("1")
+categories = Array[ExtResource("10")]([ExtResource("ch"), ExtResource("3"), ExtResource("cave"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 34.0
+offset_right = -28.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = -6
+theme_override_constants/margin_top = -10
+theme_override_constants/margin_right = -6
+theme_override_constants/margin_bottom = -10
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Top" type="HBoxContainer" parent="Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Panel/Margin/Rows/Top"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Field guide"
+theme_type_variation = &"TitleLabel"
+
+[node name="Tabs" type="HBoxContainer" parent="Panel/Margin/Rows/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="BackButton" type="Button" parent="Panel/Margin/Rows/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Back"
+theme_type_variation = &"CapButton"
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Rows/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Panel/Margin/Rows/Columns/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Paper" type="PanelContainer" parent="Panel/Margin/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PaperPanel"
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin/Rows/Columns/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Picture" type="PanelContainer" parent="Panel/Margin/Rows/Columns/Paper/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Viewer" parent="Panel/Margin/Rows/Columns/Paper/Columns/Picture" instance=ExtResource("2")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="PageScroll" type="ScrollContainer" parent="Panel/Margin/Rows/Columns/Paper/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="Page" type="VBoxContainer" parent="Panel/Margin/Rows/Columns/Paper/Columns/PageScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="PageTitle" type="Label" parent="Panel/Margin/Rows/Columns/Paper/Columns/PageScroll/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkTitleLabel"
+theme_override_font_sizes/font_size = 29
+
+[node name="PageText" type="Label" parent="Panel/Margin/Rows/Columns/Paper/Columns/PageScroll/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+theme_type_variation = &"InkLabel"
+
+[node name="Stats" type="GridContainer" parent="Panel/Margin/Rows/Columns/Paper/Columns/PageScroll/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 7
+columns = 2

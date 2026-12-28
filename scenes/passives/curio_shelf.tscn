@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://diwifvsyt3av3"]
+
+[ext_resource type="Script" uid="uid://by0da5sk2ubmv" path="res://scripts/passives/stat_passive.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh1"]
+material = SubResource("mat0")
+size = Vector3(0.3, 0.02, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh2"]
+material = SubResource("mat0")
+size = Vector3(0.3, 0.02, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("mat0")
+size = Vector3(0.02, 0.2, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh4"]
+material = SubResource("mat0")
+size = Vector3(0.02, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.706, 0.549, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.706, 0.549, 1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+material = SubResource("mat1")
+top_radius = 0.024
+bottom_radius = 0.03
+height = 0.04
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.706, 0.549, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.706, 0.549, 1, 1)
+emission_energy_multiplier = 1.04
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.024
+height = 0.056999999999999995
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.941, 0.973, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.941, 0.973, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="mesh12"]
+material = SubResource("mat4")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+albedo_color = Color(0.847, 0.706, 0.541, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh14"]
+material = SubResource("mat5")
+radius = 0.035
+height = 0.07
+radial_segments = 20
+rings = 10
+
+[node name="CurioShelf" type="Node3D"]
+script = ExtResource("1")
+kind = "Curio Shelf"
+description = "Every other passive item makes you a little stronger"
+color = Color(0.788, 0.561, 0.322, 1)
+joint = "Body"
+condition = 9
+stats = Dictionary[int, float]({2: 0.012})
+stats_per_level = Dictionary[int, float]({2: 0.004})
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.36)
+
+[node name="Board" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="BoardB" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("mesh2")
+
+[node name="SideL" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.03, 0)
+mesh = SubResource("mesh3")
+
+[node name="SideR" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.03, 0)
+mesh = SubResource("mesh4")
+
+[node name="Gem" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.03, 0)
+mesh = SubResource("mesh6")
+
+[node name="GemTip" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.0785, 0)
+mesh = SubResource("mesh8")
+
+[node name="Pearl" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("mesh10")
+
+[node name="Coin" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4, 0.09, 0.035, 0)
+mesh = SubResource("mesh12")
+
+[node name="Fossil" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0.05, -0.08, 0)
+mesh = SubResource("mesh14")

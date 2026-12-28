@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://eryn5j18nvs0"]
+
+[ext_resource type="Script" uid="uid://bblhiy3tavwpn" path="res://scripts/items/melee_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+[ext_resource type="Resource" uid="uid://bl6nlxdm4fbqb" path="res://resources/status/burning.tres" id="3"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="4"]
+[ext_resource type="Script" uid="uid://8g2tvacg4ist" path="res://scripts/components/repeat_attack_component.gd" id="5"]
+[ext_resource type="Resource" uid="uid://bl6nlxdm4fbqb" path="res://resources/status/burning.tres" id="6"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="7"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.04
+bottom_radius = 0.046
+height = 0.45
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.541, 0.576, 0.627, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.025
+outer_radius = 0.045
+rings = 20
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh4"]
+material = SubResource("mat1")
+inner_radius = 0.025
+outer_radius = 0.045
+rings = 20
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh5"]
+material = SubResource("mat1")
+inner_radius = 0.025
+outer_radius = 0.045
+rings = 20
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh6"]
+material = SubResource("mat1")
+inner_radius = 0.025
+outer_radius = 0.045
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.29, 0.227, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh8"]
+material = SubResource("mat2")
+size = Vector3(0.26, 0.06, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="mesh10"]
+material = SubResource("mat3")
+size = Vector3(0.2, 0.26, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh11"]
+material = SubResource("mat2")
+size = Vector3(0.26, 0.05, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="mesh13"]
+material = SubResource("mat4")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[node name="LanternFlail" type="Node3D"]
+script = ExtResource("1")
+item_name = "Lantern Flail"
+description = "A lantern on a chain that you swing around you, and everything it touches burns. The special attack lets it fly in the biggest circle there is."
+hint = "Mind the curtains"
+use_text = "Swing"
+special_text = "Lighthouse"
+ground_height = 0.0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Handle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Link0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("mesh3")
+
+[node name="Link1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0, 0.37, 0)
+mesh = SubResource("mesh4")
+
+[node name="Link2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("mesh5")
+
+[node name="Link3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0, 0.55, 0)
+mesh = SubResource("mesh6")
+
+[node name="Lid" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+mesh = SubResource("mesh8")
+
+[node name="Glass" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("mesh10")
+
+[node name="Foot" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
+mesh = SubResource("mesh11")
+
+[node name="Flame" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("mesh13")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 23
+attack_range = 3.0
+arc = 360.0
+windup = 0.12
+cooldown = 0.5
+knockback = 4.0
+
+[node name="StatusEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+status = ExtResource("3")
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+damage = 20
+attack_range = 4.6
+arc = 360.0
+windup = 0.12
+cooldown = 5.0
+knockback = 6.0
+hits = 5
+interval = 0.16
+
+[node name="StatusEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("7")
+status = ExtResource("6")

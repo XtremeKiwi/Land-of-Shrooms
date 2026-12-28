@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://bpgwylahflijp"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://drfg2c4nnuwaf" path="res://scenes/projectiles/cave/fortune.tscn" id="3"]
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="4"]
+[ext_resource type="Resource" uid="uid://dl7eo321eo4k2" path="res://resources/status/poison.tres" id="5"]
+[ext_resource type="Resource" uid="uid://bl6nlxdm4fbqb" path="res://resources/status/burning.tres" id="6"]
+[ext_resource type="Resource" uid="uid://bq2yuquaqe5sp" path="res://resources/status/chilled.tres" id="7"]
+[ext_resource type="Resource" uid="uid://b3870h7wq8krn" path="res://resources/status/frozen.tres" id="8"]
+[ext_resource type="Resource" uid="uid://fc14vgbinhxv" path="res://resources/status/asleep.tres" id="9"]
+[ext_resource type="Resource" uid="uid://xq2yonl4svoh" path="res://resources/status/cursed.tres" id="10"]
+[ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="11"]
+[ext_resource type="Resource" uid="uid://bxctdws7uetm3" path="res://resources/status/shrunk.tres" id="12"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="13"]
+[ext_resource type="Script" uid="uid://4y8ljnhsobv8" path="res://scripts/components/trigger_attack_component.gd" id="14"]
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="15"]
+[ext_resource type="Resource" uid="uid://bl6nlxdm4fbqb" path="res://resources/status/burning.tres" id="16"]
+[ext_resource type="Resource" uid="uid://b3870h7wq8krn" path="res://resources/status/frozen.tres" id="17"]
+[ext_resource type="Resource" uid="uid://fc14vgbinhxv" path="res://resources/status/asleep.tres" id="18"]
+[ext_resource type="Resource" uid="uid://xq2yonl4svoh" path="res://resources/status/cursed.tres" id="19"]
+[ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="20"]
+[ext_resource type="Resource" uid="uid://bxctdws7uetm3" path="res://resources/status/shrunk.tres" id="21"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="22"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+transparency = 1
+albedo_color = Color(0.753, 0.627, 1, 0.7)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.753, 0.627, 1, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.2
+height = 0.4
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="TorusMesh" id="mesh5"]
+material = SubResource("mat2")
+inner_radius = 0.1
+outer_radius = 0.17
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.416, 0.227, 0.541, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat3")
+top_radius = 0.13
+bottom_radius = 0.17
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh9"]
+material = SubResource("mat4")
+size = Vector3(0.07, 0.2, 0.09)
+
+[node name="FortuneBall" type="Node3D"]
+script = ExtResource("1")
+item_name = "Fortune Ball"
+description = "The ball knows what will happen: poison, fire, ice, sleep, or a silly hat. Not to be argued with. The special attack tells everyone their fortune."
+hint = "I see ... pain"
+use_text = "Predict"
+special_text = "Seance"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Ball" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
+mesh = SubResource("mesh1")
+
+[node name="Star" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
+mesh = SubResource("mesh3")
+
+[node name="Base" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.2)
+mesh = SubResource("mesh5")
+
+[node name="Foot" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.2)
+mesh = SubResource("mesh7")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.2)
+mesh = SubResource("mesh9")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 22.0
+damage = 9
+attack_range = 30.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.46
+knockback = 2.0
+
+[node name="StatusEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("13")
+random_statuses = Array[ExtResource("4")]([ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12")])
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("14")
+damage = 24
+windup = 0.2
+cooldown = 6.0
+
+[node name="StatusEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("22")
+moment = 0
+radius = 9.0
+random_statuses = Array[ExtResource("15")]([ExtResource("16"), ExtResource("17"), ExtResource("18"), ExtResource("19"), ExtResource("20"), ExtResource("21")])

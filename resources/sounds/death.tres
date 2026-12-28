@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://ce275i267fsh5"]
+
+[ext_resource type="Script" uid="uid://dhotbdjej3gf8" path="res://scripts/audio/sound_effect.gd" id="1"]
+[ext_resource type="AudioStream" path="res://resources/sounds/death.wav" id="2"]
+[ext_resource type="AudioStream" path="res://resources/sounds/death_2.wav" id="3"]
+
+[sub_resource type="AudioStreamRandomizer" id="takes"]
+streams_count = 2
+stream_0/stream = ExtResource("2")
+stream_1/stream = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+stream = SubResource("takes")
+volume = -10.0
+variation = 0.08
+pause = 0.08

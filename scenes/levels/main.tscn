@@ -1,0 +1,375 @@
+[gd_scene format=3 uid="uid://cn30bsvifbqay"]
+
+[ext_resource type="Script" uid="uid://du8olly0vlk1k" path="res://scripts/levels/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://btpwmp8vpeoxl" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cg3onf1exbsjr" path="res://scenes/hazards/damage_zone.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://dc7tt8oyrxscy" path="res://scenes/pickups/health_pickup.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://5tx4f61m16c3" path="res://scenes/platforms/jump_pad.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://drvm5vnhs44qu" path="res://scenes/platforms/platform.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://d0l47mlnu7v8y" path="res://scenes/objectives/goal.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://dc7rr3vvtghqi" path="res://scenes/ui/health_bar.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://gx75jceyp2p6" path="res://scenes/ui/end_screen.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://dujnlitn1rg6" path="res://scenes/npcs/neutral_mob.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://sf84li0hrtu6" path="res://scenes/ui/item_prompt.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://rcdy6bfvmyjo" path="res://scenes/ui/pause_menu.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://c5fnyphs4m18s" path="res://scenes/ui/stats_screen.tscn" id="17"]
+[ext_resource type="PackedScene" uid="uid://dmbaghixey210" path="res://scenes/rooms/companion_chest.tscn" id="18"]
+[ext_resource type="PackedScene" uid="uid://csb0iy411hjm4" path="res://scenes/devmap/loot_gallery.tscn" id="124"]
+[ext_resource type="Resource" uid="uid://b0fr0l0vehfp8" path="res://resources/loot/weapon_pool.tres" id="125"]
+[ext_resource type="Resource" uid="uid://cfa20qqaoyev1" path="res://resources/loot/powerup_pool.tres" id="126"]
+[ext_resource type="Resource" uid="uid://dcowvbnp83guw" path="res://resources/loot/passive_pool.tres" id="127"]
+[ext_resource type="Resource" uid="uid://prpiy1p31i5c" path="res://resources/loot/companion_pool.tres" id="128"]
+[ext_resource type="PackedScene" uid="uid://cvp4st5lchlr" path="res://scenes/devmap/target_dummy.tscn" id="129"]
+[ext_resource type="PackedScene" uid="uid://rf3vtkap778r" path="res://scenes/devmap/enemy_arena.tscn" id="130"]
+[ext_resource type="Script" uid="uid://bq5xn8n0kgy4y" path="res://scripts/devmap/chest_gallery.gd" id="131"]
+[ext_resource type="Script" uid="uid://byrm7ny6pdnri" path="res://scripts/devmap/nature_gallery.gd" id="132"]
+[ext_resource type="PackedScene" uid="uid://ccqm3q2n7lqgj" path="res://scenes/devmap/dev_post.tscn" id="133"]
+[ext_resource type="PackedScene" uid="uid://cgq3w0eoda11y" path="res://scenes/shop/shop.tscn" id="134"]
+[ext_resource type="PackedScene" uid="uid://d3gbnyj3hsqc3" path="res://scenes/rooms/loot_chest.tscn" id="135"]
+[ext_resource type="PackedScene" uid="uid://3w82miuq6jbl" path="res://scenes/rooms/ranged_chest.tscn" id="136"]
+[ext_resource type="PackedScene" uid="uid://xv7elce688c6" path="res://scenes/rooms/powerup_chest.tscn" id="137"]
+[ext_resource type="PackedScene" uid="uid://cu0tasblnohgm" path="res://scenes/rooms/passive_chest.tscn" id="138"]
+[ext_resource type="Script" uid="uid://dg4g4n67ureqt" path="res://scripts/ui/toast.gd" id="139"]
+[ext_resource type="PackedScene" uid="uid://pqxin1abu6yi" path="res://scenes/fortune/fortune_teller.tscn" id="200"]
+[ext_resource type="PackedScene" uid="uid://ngunpdggkc0r" path="res://scenes/sacrifice/sacrifice_altar.tscn" id="201"]
+[ext_resource type="Script" uid="uid://c61461c0tti1p" path="res://scripts/devmap/breakable_gallery.gd" id="202"]
+[ext_resource type="PackedScene" uid="uid://blooys1c4klme" path="res://scenes/ui/toast.tscn" id="h1"]
+[ext_resource type="PackedScene" uid="uid://bkes3w7p6o3li" path="res://scenes/ui/weapon_panel.tscn" id="h2"]
+[ext_resource type="PackedScene" uid="uid://cgs02byrgf3h8" path="res://scenes/ui/ability_panel.tscn" id="h3"]
+[ext_resource type="PackedScene" uid="uid://2moth8fu4ch0" path="res://scenes/gamble/gambling_den.tscn" id="300"]
+[ext_resource type="PackedScene" uid="uid://y7kcwuufio53" path="res://scenes/hazards/bear_trap.tscn" id="trap"]
+[ext_resource type="PackedScene" uid="uid://cg24ovm3reqf6" path="res://scenes/npcs/cave/pebblin.tscn" id="cv_pebblin"]
+[ext_resource type="PackedScene" uid="uid://xs667d8qk61i" path="res://scenes/npcs/cave/echo_bat.tscn" id="cv_echo_bat"]
+[ext_resource type="PackedScene" uid="uid://ckb81v3wp0yxk" path="res://scenes/npcs/cave/dripstone.tscn" id="cv_dripstone"]
+[ext_resource type="PackedScene" uid="uid://b33da414wt8ba" path="res://scenes/npcs/cave/glow_slug.tscn" id="cv_glow_slug"]
+[ext_resource type="PackedScene" uid="uid://daj5is0nyarvs" path="res://scenes/npcs/cave/puffling.tscn" id="cv_puffling"]
+[ext_resource type="PackedScene" uid="uid://bxvnvd1rtrv6p" path="res://scenes/npcs/cave/silkweaver.tscn" id="cv_silkweaver"]
+[ext_resource type="PackedScene" uid="uid://b3f7hytmt3ig4" path="res://scenes/npcs/cave/gem_crab.tscn" id="cv_gem_crab"]
+[ext_resource type="PackedScene" uid="uid://cnob0ejonlyns" path="res://scenes/npcs/cave/olm.tscn" id="cv_olm"]
+[ext_resource type="PackedScene" uid="uid://21he6861grn5" path="res://scenes/npcs/cave/shard_shaman.tscn" id="cv_shard_shaman"]
+[ext_resource type="PackedScene" uid="uid://c7bxctti6oxeo" path="res://scenes/npcs/cave/prism.tscn" id="cv_prism"]
+[ext_resource type="PackedScene" uid="uid://ci7ssmig5jn28" path="res://scenes/npcs/cave/ramhorn.tscn" id="cv_ramhorn"]
+[ext_resource type="PackedScene" uid="uid://cx0lf85fhdid1" path="res://scenes/npcs/cave/gloomcap.tscn" id="cv_gloomcap"]
+[ext_resource type="PackedScene" uid="uid://dbci6n51c20st" path="res://scenes/npcs/cave/geode_hen.tscn" id="cv_geode_hen"]
+[ext_resource type="PackedScene" uid="uid://byhvmkdn318ye" path="res://scenes/npcs/cave/geode_chick.tscn" id="cv_geode_chick"]
+[ext_resource type="PackedScene" uid="uid://bgfhcsdh2yc45" path="res://scenes/npcs/cave/mossback.tscn" id="cv_mossback"]
+[ext_resource type="PackedScene" uid="uid://cv461rnqno7ml" path="res://scenes/npcs/cave/glowling.tscn" id="cv_glowling"]
+[ext_resource type="PackedScene" uid="uid://bqt8cvfy5wmnr" path="res://scenes/npcs/bosses/grandmother_geode.tscn" id="cv_grandmother_geode"]
+[ext_resource type="PackedScene" uid="uid://b7011cc8n5fi6" path="res://scenes/npcs/bosses/baron_fang.tscn" id="cv_baron_fang"]
+[ext_resource type="PackedScene" uid="uid://fhrce8klil87" path="res://scenes/npcs/bosses/madame_silk.tscn" id="cv_madame_silk"]
+[ext_resource type="PackedScene" uid="uid://coajs83s767og" path="res://scenes/npcs/bosses/old_king_olm.tscn" id="cv_old_king_olm"]
+[ext_resource type="PackedScene" uid="uid://cdo4wvvaq6jce" path="res://scenes/npcs/bosses/lady_lumina.tscn" id="cv_lady_lumina"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+
+[sub_resource type="Shader" id="ground_shader"]
+code = "shader_type spatial;
+
+// Checkerboard with 2 m tiles, so movement and speed are easy to read.
+varying vec3 world_pos;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 tile = floor(world_pos.xz / 2.0);
+	float checker = mod(tile.x + tile.y, 2.0);
+	ALBEDO = mix(vec3(0.10, 0.22, 0.11), vec3(0.13, 0.27, 0.14), checker);
+	ROUGHNESS = 1.0;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ground_mat"]
+render_priority = 0
+shader = SubResource("ground_shader")
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_mat")
+size = Vector2(230, 170)
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(230, 1, 170)
+
+[node name="Main" type="Node3D" unique_id=1225133171]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1374503049]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=497534738]
+transform = Transform3D(0.8253356, -0.45928895, 0.328443, 0, 0.5816831, 0.8134155, -0.5646425, -0.6713408, 0.4800838, 0, 0, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=227793500]
+collision_layer = 3
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=965105641]
+mesh = SubResource("ground_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=936033472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ground_shape")
+
+[node name="Playground" type="Node3D" parent="." unique_id=1936789571]
+
+[node name="Goal" parent="Playground" unique_id=262636510 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="DamageZone" parent="Playground" unique_id=576378869 instance=ExtResource("3")]
+
+[node name="BearTrap" parent="Playground" instance=ExtResource("trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="PickupSmall1" parent="Playground" unique_id=1152892609 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 4)
+
+[node name="PickupSmall2" parent="Playground" unique_id=424830738 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4)
+
+[node name="PickupMedium1" parent="Playground" unique_id=1424822031 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -3)
+heal_amount = 25
+
+[node name="PickupMedium2" parent="Playground" unique_id=1044648051 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -3)
+heal_amount = 25
+
+[node name="PickupLarge" parent="Playground" unique_id=2089448541 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -12)
+heal_amount = 50
+
+[node name="JumpPad" parent="Playground" unique_id=887444854 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 1)
+
+[node name="HighPlatform" parent="Playground" unique_id=418829973 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.75, -6)
+
+[node name="NPCs" type="Node3D" parent="Playground" unique_id=432550834]
+
+[node name="NeutralMob1" parent="Playground/NPCs" unique_id=1664364730 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 9)
+
+[node name="NeutralMob2" parent="Playground/NPCs" unique_id=2000758368 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8)
+
+[node name="NeutralMob3" parent="Playground/NPCs" unique_id=1398149593 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 1)
+
+[node name="NeutralMob4" parent="Playground/NPCs" unique_id=1815743898 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -13)
+
+[node name="NeutralMob5" parent="Playground/NPCs" unique_id=1715385261 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -9)
+
+[node name="NeutralMob6" parent="Playground/NPCs" unique_id=81079788 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 11)
+
+[node name="Player" parent="." unique_id=1751688582 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="WeaponArea" type="Node3D" parent="." unique_id=2127497863]
+
+[node name="Weapons" parent="WeaponArea" unique_id=775967356 instance=ExtResource("124")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -27, 0, 3)
+title = "Weapons"
+pool = ExtResource("125")
+per_row = 14
+spacing = Vector2(3.7, 5.5)
+
+[node name="Dummy1" parent="WeaponArea" unique_id=1720547737 instance=ExtResource("129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -34)
+
+[node name="Dummy2" parent="WeaponArea" unique_id=13633735 instance=ExtResource("129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -34)
+
+[node name="Dummy3" parent="WeaponArea" unique_id=672273644 instance=ExtResource("129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -34)
+
+[node name="Dummy4" parent="WeaponArea" unique_id=738691302 instance=ExtResource("129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, -34)
+
+[node name="Dummy5" parent="WeaponArea" unique_id=1519449674 instance=ExtResource("129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.5, 0, -35.5)
+
+[node name="Dummy6" parent="WeaponArea" unique_id=565255696 instance=ExtResource("129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, 0, -35.5)
+
+[node name="DummySign" type="Label3D" parent="WeaponArea" unique_id=1214875444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 5, -38)
+billboard = 1
+text = "Target dummies"
+font_size = 160
+outline_size = 40
+
+[node name="LootArea" type="Node3D" parent="." unique_id=1235338254]
+
+[node name="Powerups" parent="LootArea" unique_id=2014056934 instance=ExtResource("124")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, 9)
+title = "Powerups"
+pool = ExtResource("126")
+per_row = 4
+
+[node name="Passives" parent="LootArea" unique_id=393179074 instance=ExtResource("124")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, -17)
+title = "Passive items"
+per_row = 12
+pool = ExtResource("127")
+
+[node name="Companions" parent="LootArea" unique_id=1448650265 instance=ExtResource("124")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, 25)
+title = "Companions"
+pool = ExtResource("128")
+per_row = 4
+
+[node name="Chests" type="Node3D" parent="LootArea" unique_id=1882085874]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62, 0, -8)
+script = ExtResource("131")
+chests = Array[PackedScene]([ExtResource("135"), ExtResource("136"), ExtResource("137"), ExtResource("18"), ExtResource("138")])
+
+[node name="ChestSign" type="Label3D" parent="LootArea" unique_id=1715146204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 4, -8)
+billboard = 1
+text = "Chests"
+font_size = 160
+outline_size = 40
+
+[node name="ShopArea" type="Node3D" parent="." unique_id=41029472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+
+[node name="Shop" parent="ShopArea" unique_id=1556191543 instance=ExtResource("134")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 48, 0, 14)
+
+[node name="ShopSign" type="Label3D" parent="ShopArea" unique_id=98035878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 4.5, 14)
+billboard = 1
+text = "Shop"
+font_size = 160
+outline_size = 40
+
+[node name="GoldPost" parent="ShopArea" unique_id=1984247277 instance=ExtResource("133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 20)
+interact_text = "Get 500 gold"
+
+[node name="HealPost" parent="ShopArea" unique_id=663776050 instance=ExtResource("133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 23)
+interact_text = "Heal"
+
+[node name="MusicPost" parent="ShopArea" unique_id=1377205518 instance=ExtResource("133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 26)
+interact_text = "Play the next song"
+
+[node name="EnemyArena" parent="." unique_id=1429380144 instance=ExtResource("130")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="ArenaSign" type="Label3D" parent="EnemyArena" unique_id=624790079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+billboard = 1
+text = "Enemies"
+font_size = 160
+outline_size = 40
+
+[node name="CaveArena" parent="." instance=ExtResource("130")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+creatures = Array[PackedScene]([ExtResource("cv_pebblin"), ExtResource("cv_echo_bat"), ExtResource("cv_dripstone"), ExtResource("cv_glow_slug"), ExtResource("cv_puffling"), ExtResource("cv_silkweaver"), ExtResource("cv_gem_crab"), ExtResource("cv_olm"), ExtResource("cv_shard_shaman"), ExtResource("cv_prism"), ExtResource("cv_ramhorn"), ExtResource("cv_gloomcap"), ExtResource("cv_geode_hen"), ExtResource("cv_geode_chick"), ExtResource("cv_mossback"), ExtResource("cv_glowling"), ExtResource("cv_grandmother_geode"), ExtResource("cv_baron_fang"), ExtResource("cv_madame_silk"), ExtResource("cv_old_king_olm"), ExtResource("cv_lady_lumina")])
+
+[node name="CaveArenaSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -84)
+billboard = 1
+text = "Cave enemies"
+font_size = 160
+outline_size = 40
+
+[node name="NatureGallery" type="Node3D" parent="." unique_id=1605964815]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 34)
+script = ExtResource("132")
+
+[node name="CaveGallery" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 62)
+script = ExtResource("132")
+shows_caves = true
+
+[node name="CaveSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 74)
+billboard = 1
+text = "Cave Grove"
+font_size = 160
+outline_size = 40
+
+[node name="NatureSign" type="Label3D" parent="." unique_id=1444979254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 46)
+billboard = 1
+text = "Forest"
+font_size = 160
+outline_size = 40
+
+[node name="SpecialRooms" type="Node3D" parent="."]
+
+[node name="FortuneTeller" parent="SpecialRooms" instance=ExtResource("200")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -32, 0, 38)
+
+[node name="SacrificeAltar" parent="SpecialRooms" instance=ExtResource("201")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 32, 0, 40)
+
+[node name="GamblingDen" parent="SpecialRooms" instance=ExtResource("300")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 46)
+
+[node name="GambleSign" type="Label3D" parent="SpecialRooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 48)
+billboard = 1
+text = "Lucky wheel"
+font_size = 160
+outline_size = 30
+
+[node name="Breakables" type="Node3D" parent="SpecialRooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 22)
+script = ExtResource("202")
+
+[node name="FortuneSign" type="Label3D" parent="SpecialRooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 6, 42)
+billboard = 1
+text = "Fortune teller"
+font_size = 160
+outline_size = 30
+
+[node name="AltarSign" type="Label3D" parent="SpecialRooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7, 45)
+billboard = 1
+text = "Sacrifice"
+font_size = 160
+outline_size = 30
+
+[node name="BreakableSign" type="Label3D" parent="SpecialRooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5, 22)
+billboard = 1
+text = "Break these"
+font_size = 160
+outline_size = 30
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1891627749]
+
+[node name="HealthBar" parent="HUD" unique_id=911959069 instance=ExtResource("8")]
+
+[node name="ItemPrompt" parent="HUD" unique_id=1710130230 instance=ExtResource("13")]
+
+[node name="AbilityPanel" parent="HUD" instance=ExtResource("h3")]
+
+[node name="WeaponPanel" parent="HUD" instance=ExtResource("h2")]
+
+[node name="Toast" parent="HUD" instance=ExtResource("h1")]
+
+[node name="StatsScreen" parent="HUD" unique_id=131171343 instance=ExtResource("17")]
+
+[node name="EndScreen" parent="." unique_id=1870666011 instance=ExtResource("9")]
+
+[node name="PauseMenu" parent="." unique_id=1524861107 instance=ExtResource("16")]

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://doovh5qo6ji1r"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+[ext_resource type="Script" uid="uid://5xmd435hc6ew" path="res://scripts/projectiles/motions/fall_motion.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+transparency = 1
+albedo_color = Color(1, 0.647, 0.165, 0.8)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.647, 0.165, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.16
+height = 0.32
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.165, 0.11, 0.0706, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[node name="AmberDrop" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.18
+tumble = 0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Amber" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Bug" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1.4, 0, 0, -0.02)
+mesh = SubResource("mesh3")
+
+[node name="FallMotion" type="Node" parent="."]
+script = ExtResource("2")
+gravity = 8.0
+lift = 1.2

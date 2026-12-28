@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://rf3vtkap778r"]
+
+[ext_resource type="Script" uid="uid://crhjbwedhfort" path="res://scripts/devmap/enemy_arena.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dujnlitn1rg6" path="res://scenes/npcs/neutral_mob.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://b12w8wwfdevhw" path="res://scenes/npcs/swarm_mob.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://5b5w1crdnl1r" path="res://scenes/npcs/ranged_mob.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://baukt7244uo34" path="res://scenes/npcs/aggressive_mob.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://chx1xq1upj4xe" path="res://scenes/npcs/tank_mob.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://cupgbr0fbjqls" path="res://scenes/npcs/dusk_moth.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://d1u8xksjuc74t" path="res://scenes/npcs/dandelion.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://btq33oldvd04e" path="res://scenes/npcs/hopper.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://55qhpqf7ikdn" path="res://scenes/npcs/burrower.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://e83g7rtymqsk" path="res://scenes/npcs/shellback.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://ch3o3mfffo1ek" path="res://scenes/npcs/bosses/elder_rotcap.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://bc1hdj5nqnvas" path="res://scenes/npcs/bosses/lord_buzz.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://cdvygoybq18uq" path="res://scenes/npcs/bosses/old_wriggler.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://d1mlbky74w2n7" path="res://scenes/npcs/bosses/king_croak.tscn" id="15"]
+[ext_resource type="PackedScene" uid="uid://dklmr3ogegijc" path="res://scenes/npcs/bosses/mother_bramble.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://bvputjgigb781" path="res://scenes/npcs/budding_cap.tscn" id="n_budding_cap"]
+[ext_resource type="PackedScene" uid="uid://dp82tv3ob8dgx" path="res://scenes/npcs/budling.tscn" id="n_budling"]
+[ext_resource type="PackedScene" uid="uid://cwlc73vplw52y" path="res://scenes/npcs/snapstump.tscn" id="n_snapstump"]
+[ext_resource type="PackedScene" uid="uid://r7fv7gq1i31i" path="res://scenes/npcs/prickle_pig.tscn" id="n_prickle_pig"]
+[ext_resource type="PackedScene" uid="uid://c22k74njnf5w1" path="res://scenes/npcs/bluebell.tscn" id="n_bluebell"]
+[ext_resource type="PackedScene" uid="uid://3b8mqvsfyysk" path="res://scenes/npcs/pitcher.tscn" id="n_pitcher"]
+
+[sub_resource type="BoxShape3D" id="long"]
+size = Vector3(40, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="side"]
+size = Vector3(0.6, 3, 22)
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.361, 0.251, 0.157, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("mat0")
+size = Vector3(40, 1.6, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh4"]
+material = SubResource("mat0")
+size = Vector3(0.4, 1.6, 22)
+
+[sub_resource type="BoxMesh" id="mesh5"]
+material = SubResource("mat0")
+size = Vector3(0.4, 1.6, 22)
+
+[node name="EnemyArena" type="Node3D"]
+script = ExtResource("1")
+post_spacing = 3.2
+creatures = Array[PackedScene]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("n_budding_cap"), ExtResource("n_budling"), ExtResource("n_snapstump"), ExtResource("n_prickle_pig"), ExtResource("n_bluebell"), ExtResource("n_pitcher")])
+
+[node name="Field" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="Posts" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="FenceBack" type="StaticBody3D" parent="."]
+collision_layer = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FenceBack"]
+shape = SubResource("long")
+
+[node name="Mesh" type="MeshInstance3D" parent="FenceBack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("mesh3")
+
+[node name="FenceLeft" type="StaticBody3D" parent="."]
+collision_layer = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.5, -11)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FenceLeft"]
+shape = SubResource("side")
+
+[node name="Mesh" type="MeshInstance3D" parent="FenceLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("mesh4")
+
+[node name="FenceRight" type="StaticBody3D" parent="."]
+collision_layer = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.5, -11)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FenceRight"]
+shape = SubResource("side")
+
+[node name="Mesh" type="MeshInstance3D" parent="FenceRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("mesh5")

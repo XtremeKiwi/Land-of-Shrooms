@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cuioadwjpt8ns"]
+
+
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.353, 0.612, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.11
+height = 0.22
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.0941, 0.0627, 0.0941, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.026
+height = 0.052
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.009099999999999999
+height = 0.018199999999999997
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat1")
+radius = 0.026
+height = 0.052
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat2")
+radius = 0.009099999999999999
+height = 0.018199999999999997
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.298, 0.208, 0.408, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat3")
+radius = 0.15
+height = 0.3
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.15
+height = 0.3
+radial_segments = 20
+rings = 10
+
+[node name="OrbitBat" type="Node3D"]
+physics_interpolation_mode = 1
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="EyeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0.03, -0.1)
+mesh = SubResource("mesh3")
+
+[node name="GlintL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0372, 0.0404, -0.1195)
+mesh = SubResource("mesh5")
+
+[node name="EyeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0.03, -0.1)
+mesh = SubResource("mesh6")
+
+[node name="GlintR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0528, 0.0404, -0.1195)
+mesh = SubResource("mesh7")
+
+[node name="WingL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.02, 0.02997, 0, -0.4121, 0.07417, 0, 0, 0, 0.75, -0.17, 0.04, 0.02)
+mesh = SubResource("mesh9")
+
+[node name="WingR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.02, -0.02997, 0, 0.4121, 0.07417, 0, 0, 0, 0.75, 0.17, 0.04, 0.02)
+mesh = SubResource("mesh10")

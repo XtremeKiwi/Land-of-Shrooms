@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dvpw1vmucd2s6"]
+
+[ext_resource type="Texture2D" uid="uid://b3ulsd0qo7h78" path="res://resources/ui/art/slot.svg" id="1"]
+[ext_resource type="Script" uid="uid://b4bmtb2r5d68r" path="res://scripts/ui/cooldown_slot.gd" id="2"]
+
+[node name="CooldownSlot" type="TextureRect"]
+custom_minimum_size = Vector2(96, 96)
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+script = ExtResource("2")

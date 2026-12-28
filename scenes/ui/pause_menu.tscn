@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://rcdy6bfvmyjo"]
+
+[ext_resource type="Script" uid="uid://cj20t2vxlbfs8" path="res://scripts/ui/pause_menu.gd" id="1"]
+[ext_resource type="Theme" uid="uid://b503q12r2ec8m" path="res://resources/ui/menu_theme.tres" id="2"]
+[ext_resource type="Script" uid="uid://brlh6ube5caes" path="res://scripts/ui/menu_buttons.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://jwjxyif5plg6" path="res://scenes/ui/options_menu.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://8mj8rrlbmhbn" path="res://scenes/ui/how_to_play.tscn" id="10"]
+[ext_resource type="Texture2D" uid="uid://b6imiooof3p3m" path="res://resources/ui/art/cluster.svg" id="21"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+main_menu_scene = "uid://uslkw35j6r54"
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.045, 0.03, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+
+[node name="Buttons" type="VBoxContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+script = ExtResource("3")
+
+[node name="Title" type="Label" parent="Center/Buttons"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 60
+theme_override_constants/outline_size = 14
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Mushrooms" type="TextureRect" parent="Center/Buttons/Title"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.0
+offset_top = -72.0
+offset_right = 62.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("21")
+expand_mode = 1
+
+[node name="Gap" type="Control" parent="Center/Buttons"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Resume"
+theme_type_variation = &"RedButton"
+
+[node name="HowToPlayButton" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "How to Play"
+
+[node name="OptionsButton" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Options"
+
+[node name="RestartButton" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit Game"
+
+[node name="SeedLabel" type="Label" parent="Center/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_colors/font_color = Color(0.7, 0.66, 0.53, 1)
+theme_override_font_sizes/font_size = 15
+text = "Seed 0"
+horizontal_alignment = 1
+
+[node name="OptionsMenu" parent="." instance=ExtResource("9")]
+unique_name_in_owner = true
+visible = false
+
+[node name="HowToPlay" parent="." instance=ExtResource("10")]
+unique_name_in_owner = true
+visible = false

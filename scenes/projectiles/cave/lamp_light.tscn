@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bb1vkqjguy8kt"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(1, 0.965, 0.816, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.965, 0.816, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.85
+radial_segments = 16
+rings = 1
+
+[node name="LampLight" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.18
+tumble = 0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Ray" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("mesh1")

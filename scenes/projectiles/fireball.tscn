@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://702kmoskmmqb"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="core"]
+albedo_color = Color(1, 0.75, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.25, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="flame"]
+albedo_color = Color(1, 0.35, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.08, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="core_mesh"]
+material = SubResource("core")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="trail"]
+material = SubResource("flame")
+top_radius = 0.02
+bottom_radius = 0.24
+height = 0.7
+
+[node name="Fireball" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.3
+explosion_color = Color(1, 0.45, 0.1, 1)
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Core" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("core_mesh")
+
+[node name="Trail" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.0000, -1.0000, 0, 1.0000, 0.0000, 0, 0, 0.3)
+mesh = SubResource("trail")

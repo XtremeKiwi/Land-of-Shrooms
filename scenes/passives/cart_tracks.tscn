@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b6riyjswpoqcj"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://bw477n4awdtvi" path="res://scripts/passives/actions/crystal_action.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.29, 0.29, 0.329, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+material = SubResource("mat0")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat0")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+material = SubResource("mat0")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[node name="CartTracks" type="Node3D"]
+script = ExtResource("1")
+kind = "Cart Tracks"
+description = "Crystals shoot up around you while you run"
+color = Color(0.498, 0.91, 1, 1)
+joint = "LegRight"
+trigger = 11
+every = 14.0
+less_per_level = 1.0
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, -0.16, 0)
+
+[node name="Wheel0" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.07, 0, -0.08)
+mesh = SubResource("mesh1")
+
+[node name="Wheel1" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.07, 0, 0.08)
+mesh = SubResource("mesh2")
+
+[node name="Wheel2" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.07, 0, -0.08)
+mesh = SubResource("mesh3")
+
+[node name="Wheel3" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.07, 0, 0.08)
+mesh = SubResource("mesh4")
+
+[node name="CrystalAction" type="Node" parent="."]
+script = ExtResource("2")
+rows = 3
+step = 1.8
+damage = 11.0
+damage_per_level = 5.0

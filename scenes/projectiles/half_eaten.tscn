@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://qpro0ut13lp5"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.949, 0.824, 0.361, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.13
+height = 0.26
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+transparency = 1
+albedo_color = Color(0.561, 0.82, 0.31, 0.5)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.16
+height = 0.32
+radial_segments = 20
+rings = 10
+
+[node name="HalfEaten" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.2
+tumble = 2
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Pip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 1.2, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Goo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+mesh = SubResource("mesh3")

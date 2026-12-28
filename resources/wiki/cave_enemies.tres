@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://c0x00rm32eejn"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="PackedScene" uid="uid://cg24ovm3reqf6" path="res://scenes/npcs/cave/pebblin.tscn" id="pebblin"]
+[ext_resource type="PackedScene" uid="uid://xs667d8qk61i" path="res://scenes/npcs/cave/echo_bat.tscn" id="echo_bat"]
+[ext_resource type="PackedScene" uid="uid://ckb81v3wp0yxk" path="res://scenes/npcs/cave/dripstone.tscn" id="dripstone"]
+[ext_resource type="PackedScene" uid="uid://b33da414wt8ba" path="res://scenes/npcs/cave/glow_slug.tscn" id="glow_slug"]
+[ext_resource type="PackedScene" uid="uid://daj5is0nyarvs" path="res://scenes/npcs/cave/puffling.tscn" id="puffling"]
+[ext_resource type="PackedScene" uid="uid://bxvnvd1rtrv6p" path="res://scenes/npcs/cave/silkweaver.tscn" id="silkweaver"]
+[ext_resource type="PackedScene" uid="uid://b3f7hytmt3ig4" path="res://scenes/npcs/cave/gem_crab.tscn" id="gem_crab"]
+[ext_resource type="PackedScene" uid="uid://cnob0ejonlyns" path="res://scenes/npcs/cave/olm.tscn" id="olm"]
+[ext_resource type="PackedScene" uid="uid://21he6861grn5" path="res://scenes/npcs/cave/shard_shaman.tscn" id="shard_shaman"]
+[ext_resource type="PackedScene" uid="uid://c7bxctti6oxeo" path="res://scenes/npcs/cave/prism.tscn" id="prism"]
+[ext_resource type="PackedScene" uid="uid://ci7ssmig5jn28" path="res://scenes/npcs/cave/ramhorn.tscn" id="ramhorn"]
+[ext_resource type="PackedScene" uid="uid://cx0lf85fhdid1" path="res://scenes/npcs/cave/gloomcap.tscn" id="gloomcap"]
+[ext_resource type="PackedScene" uid="uid://dbci6n51c20st" path="res://scenes/npcs/cave/geode_hen.tscn" id="geode_hen"]
+[ext_resource type="PackedScene" uid="uid://byhvmkdn318ye" path="res://scenes/npcs/cave/geode_chick.tscn" id="geode_chick"]
+[ext_resource type="PackedScene" uid="uid://bgfhcsdh2yc45" path="res://scenes/npcs/cave/mossback.tscn" id="mossback"]
+[ext_resource type="PackedScene" uid="uid://cv461rnqno7ml" path="res://scenes/npcs/cave/glowling.tscn" id="glowling"]
+
+[resource]
+script = ExtResource("c")
+title = "Caves"
+creatures = Array[PackedScene]([ExtResource("pebblin"), ExtResource("echo_bat"), ExtResource("dripstone"), ExtResource("glow_slug"), ExtResource("puffling"), ExtResource("silkweaver"), ExtResource("gem_crab"), ExtResource("olm"), ExtResource("shard_shaman"), ExtResource("prism"), ExtResource("ramhorn"), ExtResource("gloomcap"), ExtResource("geode_hen"), ExtResource("geode_chick"), ExtResource("mossback"), ExtResource("glowling")])

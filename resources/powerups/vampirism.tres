@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Powerup" format=3 uid="uid://dkp3m7ajdn8k0"]
+
+[ext_resource type="Script" uid="uid://bkrn8t50e8c83" path="res://scripts/powerups/powerup.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Vampirism"
+stat = 7
+common_amount = 0.04
+rare_amount = 0.07
+epic_amount = 0.12

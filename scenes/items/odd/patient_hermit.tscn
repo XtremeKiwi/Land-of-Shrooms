@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://bosbvhjc57wnr"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://duqxt6uuxxgig" path="res://scenes/projectiles/odd/hermit_bolt.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bsbejde835jp4" path="res://scripts/items/effects/power_rule.gd" id="4"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://duqxt6uuxxgig" path="res://scenes/projectiles/odd/hermit_bolt.tscn" id="6"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.941, 0.753, 0.565, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.18
+height = 0.36
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.847, 0.478, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.1
+outer_radius = 0.17
+rings = 20
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.12
+height = 0.3
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.416, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.1
+height = 0.2
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.541, 0.353, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat3")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.0941, 0.0627, 0.0941, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat4")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh12"]
+material = SubResource("mat5")
+radius = 0.010499999999999999
+height = 0.020999999999999998
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh13"]
+material = SubResource("mat4")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh14"]
+material = SubResource("mat5")
+radius = 0.010499999999999999
+height = 0.020999999999999998
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh15"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh16"]
+material = SubResource("mat2")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[node name="PatientHermit" type="Node3D"]
+script = ExtResource("1")
+item_name = "Patient Hermit"
+description = "Wait before you shoot: after two seconds the shot is four times as strong and goes through everyone. The special attack is always strong."
+hint = "He is in no hurry"
+use_text = "Wait..."
+special_text = "Eviction"
+ground_height = 0.6
+recoil = 0.35
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Shell" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0.12, 0)
+mesh = SubResource("mesh1")
+
+[node name="BandA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.12, 0.02)
+mesh = SubResource("mesh3")
+
+[node name="Point" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866, 0, 0.866, 0.5, 0, 0.2, 0.24)
+mesh = SubResource("mesh4")
+
+[node name="Crab" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.2)
+mesh = SubResource("mesh6")
+
+[node name="Barrel" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.04, -0.45)
+mesh = SubResource("mesh8")
+
+[node name="EyeL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.12, -0.26)
+mesh = SubResource("mesh10")
+
+[node name="GlintL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.132, -0.2825)
+mesh = SubResource("mesh12")
+
+[node name="EyeR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.12, -0.26)
+mesh = SubResource("mesh13")
+
+[node name="GlintR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.059, 0.132, -0.2825)
+mesh = SubResource("mesh14")
+
+[node name="ClawL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.03, -0.28)
+mesh = SubResource("mesh15")
+
+[node name="ClawR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.03, -0.28)
+mesh = SubResource("mesh16")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 48.0
+damage = 15
+attack_range = 40.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.5
+knockback = 3.0
+pierce = 3
+
+[node name="PowerRule" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+depends_on = 2
+lowest = 1.0
+highest = 6.0
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+projectile_scene = ExtResource("6")
+speed = 60.0
+damage = 90
+attack_range = 50.0
+arc = 8.0
+windup = 0.25
+cooldown = 5.0
+knockback = 12.0
+pierce = 99

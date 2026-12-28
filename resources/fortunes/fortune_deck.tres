@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="FortuneDeck" format=3 uid="uid://c6xr8pfn8m3s7"]
+
+[ext_resource type="Script" uid="uid://73a8wc60py1q" path="res://scripts/fortune/fortune.gd" id="f"]
+[ext_resource type="Script" uid="uid://bown5btamiux2" path="res://scripts/fortune/fortune_deck.gd" id="d"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("f")
+title = "The Sun"
+stat = 2
+stat_amount = 0.12
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("f")
+title = "The Hare"
+stat = 1
+stat_amount = 0.08
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("f")
+title = "The Wasp"
+stat = 3
+stat_amount = 0.12
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("f")
+title = "The Oak"
+stat = 0
+stat_amount = 30.0
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("f")
+title = "The Beetle"
+stat = 5
+stat_amount = 0.15
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("f")
+title = "The Frog"
+stat = 4
+stat_amount = 0.12
+
+[sub_resource type="Resource" id="c6"]
+script = ExtResource("f")
+title = "The Leech"
+stat = 7
+stat_amount = 0.02
+
+[sub_resource type="Resource" id="c7"]
+script = ExtResource("f")
+title = "The Lightning"
+stat = 6
+stat_amount = 0.2
+
+[sub_resource type="Resource" id="c8"]
+script = ExtResource("f")
+title = "The Magpie"
+gold = 60
+
+[sub_resource type="Resource" id="c9"]
+script = ExtResource("f")
+title = "The Spring"
+health_share = 1.0
+
+[sub_resource type="Resource" id="c10"]
+script = ExtResource("f")
+title = "The Twins"
+companion_levels = 1
+
+[sub_resource type="Resource" id="c11"]
+script = ExtResource("f")
+title = "The Snail"
+is_good = false
+stat = 1
+stat_amount = -0.07
+
+[sub_resource type="Resource" id="c12"]
+script = ExtResource("f")
+title = "The Blunt Thorn"
+is_good = false
+stat = 2
+stat_amount = -0.08
+
+[sub_resource type="Resource" id="c13"]
+script = ExtResource("f")
+title = "The Dying Leaf"
+is_good = false
+stat = 0
+stat_amount = -15.0
+
+[sub_resource type="Resource" id="c14"]
+script = ExtResource("f")
+title = "The Fog"
+is_good = false
+stat = 3
+stat_amount = -0.08
+
+[sub_resource type="Resource" id="c15"]
+script = ExtResource("f")
+title = "The Cracked Shell"
+is_good = false
+stat = 5
+stat_amount = -0.1
+
+[sub_resource type="Resource" id="c16"]
+script = ExtResource("f")
+title = "The Thief"
+is_good = false
+gold_lost = 0.35
+
+[sub_resource type="Resource" id="c17"]
+script = ExtResource("f")
+title = "The Nettle"
+is_good = false
+health_share = -0.35
+
+[sub_resource type="Resource" id="c18"]
+script = ExtResource("f")
+title = "The Drought"
+is_good = false
+stat = 6
+stat_amount = -0.12
+
+[resource]
+script = ExtResource("d")
+fortunes = Array[ExtResource("f")]([SubResource("c0"), SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4"), SubResource("c5"), SubResource("c6"), SubResource("c7"), SubResource("c8"), SubResource("c9"), SubResource("c10"), SubResource("c11"), SubResource("c12"), SubResource("c13"), SubResource("c14"), SubResource("c15"), SubResource("c16"), SubResource("c17"), SubResource("c18")])

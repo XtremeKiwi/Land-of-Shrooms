@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://b0cs883la6cpp"]
+
+[ext_resource type="Script" uid="uid://byexsoniwkwt5" path="res://scripts/breakables/pot.gd" id="1"]
+[ext_resource type="Script" uid="uid://b41v5jigy48ml" path="res://scripts/components/health_component.gd" id="2"]
+
+[sub_resource type="CylinderShape3D" id="r1"]
+height = 0.75
+radius = 0.32
+
+[sub_resource type="StandardMaterial3D" id="r2"]
+albedo_color = Color(0.659, 0.353, 0.212, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="r3"]
+material = SubResource("r2")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="r4"]
+albedo_color = Color(0.490, 0.247, 0.145, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="r5"]
+material = SubResource("r4")
+top_radius = 0.2
+bottom_radius = 0.23
+height = 0.1
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="r6"]
+material = SubResource("r2")
+top_radius = 0.2
+bottom_radius = 0.22
+height = 0.18
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="r7"]
+albedo_color = Color(0.788, 0.455, 0.290, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="r8"]
+material = SubResource("r7")
+inner_radius = 0.16
+outer_radius = 0.25
+rings = 24
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="r9"]
+albedo_color = Color(0.114, 0.063, 0.043, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="r10"]
+material = SubResource("r9")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.02
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="r11"]
+albedo_color = Color(0.910, 0.773, 0.541, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="r12"]
+material = SubResource("r11")
+inner_radius = 0.3
+outer_radius = 0.345
+rings = 24
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="r13"]
+albedo_color = Color(0.941, 0.863, 0.682, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="r14"]
+material = SubResource("r13")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="r15"]
+material = SubResource("r13")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="r16"]
+material = SubResource("r13")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="r17"]
+material = SubResource("r13")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="r18"]
+material = SubResource("r13")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="r19"]
+albedo_color = Color(0.937, 0.890, 0.769, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="r20"]
+material = SubResource("r19")
+top_radius = 0.015
+bottom_radius = 0.02
+height = 0.12
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="r21"]
+albedo_color = Color(0.490, 0.890, 0.816, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.490, 0.890, 0.816, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="r22"]
+material = SubResource("r21")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="r23"]
+material = SubResource("r19")
+top_radius = 0.015
+bottom_radius = 0.02
+height = 0.08
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="r24"]
+material = SubResource("r21")
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[node name="Pot" type="StaticBody3D" node_paths=PackedStringArray("visual")]
+collision_layer = 8
+script = ExtResource("1")
+visual = NodePath("Visual")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("r1")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Size" type="Node3D" parent="Visual"]
+
+[node name="Belly" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.33, 0, 0, 0, 0.32, -0, 0, 0, 0.33, 0, 0.32, 0)
+mesh = SubResource("r3")
+
+[node name="Foot" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("r5")
+
+[node name="Neck" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("r6")
+
+[node name="Rim" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.71, 0)
+mesh = SubResource("r8")
+
+[node name="Inside" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("r10")
+
+[node name="Band" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("r12")
+
+[node name="Dot0" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, -0, 0, 0, 0.035, 0, 0.48, 0.29)
+mesh = SubResource("r14")
+
+[node name="Dot1" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, -0, 0, 0, 0.035, 0.27581, 0.48, 0.089615)
+mesh = SubResource("r15")
+
+[node name="Dot2" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, -0, 0, 0, 0.035, 0.17046, 0.48, -0.23461)
+mesh = SubResource("r16")
+
+[node name="Dot3" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, -0, 0, 0, 0.035, -0.17046, 0.48, -0.23461)
+mesh = SubResource("r17")
+
+[node name="Dot4" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, -0, 0, 0, 0.035, -0.27581, 0.48, 0.089615)
+mesh = SubResource("r18")
+
+[node name="Stem0" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.2, 0.06, -0.22)
+mesh = SubResource("r20")
+
+[node name="Cap0" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.055, 0, 0, 0, 0.035, -0, 0, 0, 0.055, 0.2, 0.12, -0.22)
+mesh = SubResource("r22")
+
+[node name="Stem1" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.28, 0.04, -0.12)
+mesh = SubResource("r23")
+
+[node name="Cap1" type="MeshInstance3D" parent="Visual/Size"]
+transform = Transform3D(0.055, 0, 0, 0, 0.035, -0, 0, 0, 0.055, 0.28, 0.08, -0.12)
+mesh = SubResource("r24")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2")
+max_health = 1

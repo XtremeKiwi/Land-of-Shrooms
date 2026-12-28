@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://0imb2v5cid8j"]
+
+[ext_resource type="Shader" path="res://resources/materials/halo.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+render_priority = 1
+shader = ExtResource("1")
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("mat")
+size = Vector2(6.5, 6.5)
+
+[node name="Halo" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("quad")

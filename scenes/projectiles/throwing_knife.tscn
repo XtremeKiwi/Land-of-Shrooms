@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b5g0gpct4seri"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.75, 0.8, 0.88, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="grip"]
+albedo_color = Color(0.12, 0.1, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="blade"]
+material = SubResource("steel")
+size = Vector3(0.03, 0.09, 0.34)
+
+[sub_resource type="BoxMesh" id="handle"]
+material = SubResource("grip")
+size = Vector3(0.04, 0.06, 0.16)
+
+[node name="ThrowingKnife" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.2
+tumble = 4
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Blade" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.12)
+mesh = SubResource("blade")
+
+[node name="Handle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.13)
+mesh = SubResource("handle")

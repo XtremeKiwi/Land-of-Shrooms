@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://dattmac4plg3v"]
+
+[ext_resource type="Script" uid="uid://bblhiy3tavwpn" path="res://scripts/items/melee_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+[ext_resource type="Script" uid="uid://n17ji765s6ht" path="res://scripts/items/effects/heal_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
+[ext_resource type="Script" uid="uid://n17ji765s6ht" path="res://scripts/items/effects/heal_effect.gd" id="5"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.31, 0.682, 0.353, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.24
+height = 0.48
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh2"]
+material = SubResource("mat0")
+radius = 0.1
+height = 0.2
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.91, 0.69, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh4"]
+material = SubResource("mat1")
+inner_radius = 0.12
+outer_radius = 0.2
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.965, 0.863, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh9"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh10"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh11"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh12"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh13"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh14"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh15"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh16"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh17"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.416, 0.69, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.416, 0.69, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="mesh19"]
+material = SubResource("mat3")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[node name="CactusGlove" type="Node3D"]
+script = ExtResource("1")
+item_name = "Cactus Glove"
+description = "Hits very hard and very fast, but every punch hurts you a little too. It never kills you. The special attack heals you for everyone it hits."
+hint = "Ouch. Ouch. Ouch."
+use_text = "Punch"
+special_text = "Juicy bite"
+ground_height = 0.0
+attack_move = 1
+special_move = 1
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Fist" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.1, 0, 0.2, -0.05)
+mesh = SubResource("mesh1")
+
+[node name="Thumb" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, -0.2, 0.18, -0.12)
+mesh = SubResource("mesh2")
+
+[node name="Cuff" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+mesh = SubResource("mesh4")
+
+[node name="Thorn0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.05)
+mesh = SubResource("mesh6")
+
+[node name="Thorn1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.6293, 0.7771, 0, -0.4944, 0.4004, 0.7715, 0.5996, -0.4855, 0.6362, 0.1732, 0.3368, -0.2427)
+mesh = SubResource("mesh7")
+
+[node name="Thorn2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.2079, 0.9781, 0, -0.5672, -0.1206, 0.8147, 0.7969, 0.1694, 0.5799, 0.1628, 0.15, -0.1531)
+mesh = SubResource("mesh8")
+
+[node name="Thorn3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.891, 0.454, 0, -0.449, -0.8813, 0.1472, 0.06685, 0.1312, 0.9891, 0.03717, 0.001104, -0.1876)
+mesh = SubResource("mesh9")
+
+[node name="Thorn4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.9135, -0.4067, 0, 0.2856, -0.6414, -0.7121, 0.2896, -0.6506, 0.7021, 0.003101, 0.002713, -0.2267)
+mesh = SubResource("mesh10")
+
+[node name="Thorn5" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.2588, -0.9659, 0, 0.5185, -0.1389, -0.8437, 0.815, -0.2184, 0.5368, 0.09763, 0.1536, -0.09302)
+mesh = SubResource("mesh11")
+
+[node name="Thorn6" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.5878, -0.809, 0, 0.7746, 0.5628, -0.2884, 0.2334, 0.1695, 0.9575, 0.1368, 0.3396, -0.2497)
+mesh = SubResource("mesh12")
+
+[node name="Thorn7" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.9986, -0.05234, 0, 0.04043, 0.7715, 0.635, -0.03323, -0.6341, 0.7725, -0.003802, 0.42, -0.1138)
+mesh = SubResource("mesh13")
+
+[node name="Thorn8" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.6691, 0.7431, 0, -0.3787, 0.341, 0.8604, 0.6394, -0.5757, 0.5096, -0.1902, 0.3338, -0.2156)
+mesh = SubResource("mesh14")
+
+[node name="Thorn9" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.1564, 0.9877, 0, -0.8971, -0.1421, 0.4183, 0.4131, 0.06544, 0.9083, -0.2087, 0.1464, -0.2024)
+mesh = SubResource("mesh15")
+
+[node name="Thorn10" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.866, 0.5, 0, -0.421, -0.7292, -0.5394, -0.2697, -0.4671, 0.8421, -0.06465, -0.0004487, -0.134)
+mesh = SubResource("mesh16")
+
+[node name="Thorn11" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.9336, -0.3584, 0, 0.1792, -0.4668, -0.866, 0.3104, -0.8085, 0.5, 0.03375, 0.004378, -0.2474)
+mesh = SubResource("mesh17")
+
+[node name="Flower" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.06, 0.45, -0.02)
+mesh = SubResource("mesh19")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 28
+attack_range = 1.9
+arc = 90.0
+windup = 0.05
+cooldown = 0.26
+knockback = 4.0
+
+[node name="HealEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("3")
+moment = 1
+amount = -1
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+damage = 60
+attack_range = 2.4
+arc = 130.0
+windup = 0.12
+cooldown = 4.0
+knockback = 8.0
+
+[node name="HealEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("5")
+moment = 1
+amount = 6

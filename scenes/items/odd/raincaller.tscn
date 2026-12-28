@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://d3xju6ghfht6h"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://corojx5x0q7o8" path="res://scenes/projectiles/odd/drop.tscn" id="3"]
+[ext_resource type="Script" uid="uid://dc4y0e4ojyhkl" path="res://scripts/items/effects/sky_drop_effect.gd" id="4"]
+[ext_resource type="Script" uid="uid://4y8ljnhsobv8" path="res://scripts/components/trigger_attack_component.gd" id="5"]
+[ext_resource type="Script" uid="uid://dc4y0e4ojyhkl" path="res://scripts/items/effects/sky_drop_effect.gd" id="6"]
+[ext_resource type="Resource" uid="uid://36564t70ul7w" path="res://resources/sounds/bubble.tres" id="snd_bubble"]
+[ext_resource type="Resource" uid="uid://d2e41hrcf3et" path="res://resources/sounds/zap.tres" id="snd_zap"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.6
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.541, 0.604, 0.753, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.13
+height = 0.26
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.659, 0.722, 0.847, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.1
+height = 0.2
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.1
+height = 0.2
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.498, 0.706, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.498, 0.706, 1, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat3")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat3")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[node name="Raincaller" type="Node3D"]
+script = ExtResource("1")
+item_name = "Raincaller"
+description = "Whatever you hit gets something on its head: the shot itself is weak, but a hailstone follows from the sky. The special attack is a hailstorm around you."
+hint = "Look up"
+use_text = "Call"
+special_text = "Hailstorm"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Staff" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.02, -0.1)
+mesh = SubResource("mesh1")
+
+[node name="CloudA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.45)
+mesh = SubResource("mesh3")
+
+[node name="CloudB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.08, -0.42)
+mesh = SubResource("mesh5")
+
+[node name="CloudC" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.08, -0.46)
+mesh = SubResource("mesh6")
+
+[node name="Drop0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.7, -0.08, -0.06, -0.45)
+mesh = SubResource("mesh8")
+
+[node name="Drop1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.7, 0, -0.06, -0.45)
+mesh = SubResource("mesh9")
+
+[node name="Drop2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.7, 0.08, -0.06, -0.45)
+mesh = SubResource("mesh10")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 30.0
+damage = 13
+attack_range = 28.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.6
+knockback = 0.5
+sound = ExtResource("snd_bubble")
+
+[node name="SkyDropEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+moment = 3
+radius = 1.7
+delay = 0.45
+damage_share = 1.4
+color = Color(0.749, 0.894, 1, 1)
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+damage = 26
+windup = 0.15
+cooldown = 6.0
+sound = ExtResource("snd_zap")
+
+[node name="SkyDropEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("6")
+moment = 0
+count = 16
+spread = 8.0
+radius = 1.8
+delay = 0.5
+color = Color(0.749, 0.894, 1, 1)

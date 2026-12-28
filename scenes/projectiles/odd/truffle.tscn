@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b5l27u8oee1vj"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+[ext_resource type="Script" uid="uid://5xmd435hc6ew" path="res://scripts/projectiles/motions/fall_motion.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.42, 0.29, 0.416, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.2
+height = 0.4
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.541, 0.416, 0.541, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh4"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.816, 0.541, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.816, 0.541, 1, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="TorusMesh" id="mesh6"]
+material = SubResource("mat2")
+inner_radius = 0.24
+outer_radius = 0.27
+rings = 20
+ring_segments = 8
+
+[node name="Truffle" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.22
+tumble = 1
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Truffle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="BumpA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.1, -0.05)
+mesh = SubResource("mesh3")
+
+[node name="BumpB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.05, -0.13)
+mesh = SubResource("mesh4")
+
+[node name="Halo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9397, -0.342, 0, 0.342, 0.9397, 0, 0, 0)
+mesh = SubResource("mesh6")
+
+[node name="FallMotion" type="Node" parent="."]
+script = ExtResource("2")
+gravity = 16.0
+lift = 3.5

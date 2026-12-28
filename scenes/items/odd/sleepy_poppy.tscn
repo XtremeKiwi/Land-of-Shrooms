@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://cg6av5ynvbpwi"]
+
+[ext_resource type="Script" uid="uid://bblhiy3tavwpn" path="res://scripts/items/melee_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+[ext_resource type="Resource" uid="uid://fc14vgbinhxv" path="res://resources/status/asleep.tres" id="3"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="4"]
+[ext_resource type="Script" uid="uid://4y8ljnhsobv8" path="res://scripts/components/trigger_attack_component.gd" id="5"]
+[ext_resource type="Resource" uid="uid://fc14vgbinhxv" path="res://resources/status/asleep.tres" id="6"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="7"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.365, 0.659, 0.263, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.03
+bottom_radius = 0.034499999999999996
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.91, 0.196, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.17
+height = 0.34
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh4"]
+material = SubResource("mat1")
+radius = 0.17
+height = 0.34
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat1")
+radius = 0.17
+height = 0.34
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat1")
+radius = 0.17
+height = 0.34
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat1")
+radius = 0.17
+height = 0.34
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.165, 0.0627, 0.125, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat2")
+radius = 0.11
+height = 0.22
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.949, 0.478, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.949, 0.478, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="SphereMesh" id="mesh11"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh12"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh13"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh14"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh15"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh16"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh17"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.05
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.435, 0.749, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh19"]
+material = SubResource("mat4")
+radius = 0.13
+height = 0.26
+radial_segments = 20
+rings = 10
+
+[node name="SleepyPoppy" type="Node3D"]
+script = ExtResource("1")
+item_name = "Sleepy Poppy"
+description = "Puts whoever it hits to sleep now and then. The special attack is a cloud of pollen that puts everyone around you to sleep."
+hint = "Yaaawn..."
+use_text = "Lull"
+special_text = "Lullaby"
+ground_height = 0.0
+special_move = 3
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Handle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("mesh1")
+
+[node name="P0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.85, 0, 0, 0, 0.2048, 0.5736, 0, -0.1434, 0.8192, 0, 0.72, 0.17)
+mesh = SubResource("mesh3")
+
+[node name="P1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.2627, -0.1364, 0.7791, 0, 0.2048, 0.5736, -0.8084, -0.04431, 0.2531, 0.1617, 0.72, 0.05253)
+mesh = SubResource("mesh4")
+
+[node name="P2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.6877, -0.08428, 0.4815, 0, 0.2048, 0.5736, -0.4996, 0.116, -0.6627, 0.09992, 0.72, -0.1375)
+mesh = SubResource("mesh5")
+
+[node name="P3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.6877, 0.08428, -0.4815, 0, 0.2048, 0.5736, 0.4996, 0.116, -0.6627, -0.09992, 0.72, -0.1375)
+mesh = SubResource("mesh6")
+
+[node name="P4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.2627, 0.1364, -0.7791, 0, 0.2048, 0.5736, 0.8084, -0.04431, 0.2531, -0.1617, 0.72, 0.05253)
+mesh = SubResource("mesh7")
+
+[node name="Heart" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh9")
+
+[node name="D0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.09)
+mesh = SubResource("mesh11")
+
+[node name="D1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.6235, 0, 0.7818, 0, 1, 0, -0.7818, 0, 0.6235, 0.07036, 0.82, 0.05611)
+mesh = SubResource("mesh12")
+
+[node name="D2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.2225, 0, 0.9749, 0, 1, 0, -0.9749, 0, -0.2225, 0.08774, 0.82, -0.02003)
+mesh = SubResource("mesh13")
+
+[node name="D3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.901, 0, 0.4339, 0, 1, 0, -0.4339, 0, -0.901, 0.03905, 0.82, -0.08109)
+mesh = SubResource("mesh14")
+
+[node name="D4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.901, 0, -0.4339, 0, 1, 0, 0.4339, 0, -0.901, -0.03905, 0.82, -0.08109)
+mesh = SubResource("mesh15")
+
+[node name="D5" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.2225, 0, -0.9749, 0, 1, 0, 0.9749, 0, -0.2225, -0.08774, 0.82, -0.02003)
+mesh = SubResource("mesh16")
+
+[node name="D6" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.6235, 0, -0.7818, 0, 1, 0, 0.7818, 0, 0.6235, -0.07036, 0.82, 0.05611)
+mesh = SubResource("mesh17")
+
+[node name="LeafA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1.178, -0.08452, 0, 0.5494, 0.1813, 0, 0, 0, 0.6, 0.13, 0.25, 0)
+mesh = SubResource("mesh19")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 31
+attack_range = 2.6
+arc = 130.0
+windup = 0.12
+cooldown = 0.48
+knockback = 4.0
+
+[node name="StatusEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+status = ExtResource("3")
+chance = 0.14
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+damage = 20
+windup = 0.3
+cooldown = 8.0
+
+[node name="StatusEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("7")
+status = ExtResource("6")
+moment = 0
+radius = 5.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://bq2yuquaqe5sp"]
+
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Chilled"
+color = Color(0.561, 0.863, 1, 1)
+duration = 3.0
+damage_share = 0
+max_stacks = 1
+stats = Dictionary[int, float]({1: -0.35, 3: -0.35})
+stops = false
+size = 1.0

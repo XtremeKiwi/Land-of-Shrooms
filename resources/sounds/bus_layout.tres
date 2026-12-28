@@ -1,0 +1,81 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://dn36s03puny8b"]
+
+[sub_resource type="AudioEffectHardLimiter" id="limiter"]
+ceiling_db = -0.5
+
+[sub_resource type="AudioEffectHighPassFilter" id="bass_a"]
+cutoff_hz = 20.0
+db = 1
+
+[sub_resource type="AudioEffectHighPassFilter" id="bass_b"]
+cutoff_hz = 20.0
+db = 1
+
+[sub_resource type="AudioEffectReverb" id="forest"]
+predelay_msec = 18.0
+predelay_feedback = 0.0
+room_size = 0.42
+damping = 0.65
+hipass = 0.25
+wet = 0.13
+
+[sub_resource type="AudioEffectCompressor" id="squeeze"]
+threshold = -8.0
+ratio = 3.0
+attack_us = 1500.0
+gain = 2.0
+release_ms = 160.0
+
+[sub_resource type="AudioEffectHardLimiter" id="top"]
+ceiling_db = -8.0
+release = 0.12
+
+[resource]
+bus/0/name = &"Master"
+bus/0/solo = false
+bus/0/mute = false
+bus/0/bypass_fx = false
+bus/0/volume_db = 0.0
+bus/0/send = &""
+bus/0/effect/0/effect = SubResource("limiter")
+bus/0/effect/0/enabled = true
+bus/1/name = &"Effects"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("forest")
+bus/1/effect/0/enabled = true
+bus/1/effect/1/effect = SubResource("squeeze")
+bus/1/effect/1/enabled = true
+bus/1/effect/2/effect = SubResource("top")
+bus/1/effect/2/enabled = true
+bus/2/name = &"Menus"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/3/name = &"Music"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/4/name = &"DeckA"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Music"
+bus/4/effect/0/effect = SubResource("bass_a")
+bus/4/effect/0/enabled = false
+bus/5/name = &"DeckB"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Music"
+bus/5/effect/0/effect = SubResource("bass_b")
+bus/5/effect/0/enabled = false

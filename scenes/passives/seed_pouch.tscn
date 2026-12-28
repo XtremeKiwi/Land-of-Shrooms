@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cctr802rqhmau"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://c6jqbab6c5nby" path="res://scripts/passives/actions/shot_action.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://drba470bep23a" path="res://scenes/projectiles/cave/spore_mine.tscn" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.416, 0.29, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.102, 0.0627, 0.0314, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.541, 0.29, 0.847, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.541, 0.29, 0.847, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[node name="SeedPouch" type="Node3D"]
+script = ExtResource("1")
+kind = "Hole in the Pocket"
+description = "You lose glowing mushrooms that wait for enemies"
+color = Color(0.659, 0.878, 0.29, 1)
+joint = "Body"
+trigger = 11
+every = 24.0
+less_per_level = 1.5
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.199, 0.12, 0.237)
+
+[node name="Pocket" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Hole" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, -0.03, 0.05)
+mesh = SubResource("mesh3")
+
+[node name="Cap" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.01, -0.075, 0.05)
+mesh = SubResource("mesh5")
+
+[node name="ShotAction" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+count = 1
+count_per_level = 0.34
+is_ring = true
+speed = 2.0
+distance = 40.0
+damage = 14.0
+damage_per_level = 7.0
+noun = "mushrooms"

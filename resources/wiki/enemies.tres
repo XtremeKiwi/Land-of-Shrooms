@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://v1btv6l55pei"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="Script" uid="uid://bq3n1bikubrs3" path="res://scripts/wiki/wiki_page.gd" id="p"]
+[ext_resource type="PackedScene" uid="uid://b12w8wwfdevhw" path="res://scenes/npcs/swarm_mob.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://5b5w1crdnl1r" path="res://scenes/npcs/ranged_mob.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://baukt7244uo34" path="res://scenes/npcs/aggressive_mob.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://chx1xq1upj4xe" path="res://scenes/npcs/tank_mob.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://cupgbr0fbjqls" path="res://scenes/npcs/dusk_moth.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://d1u8xksjuc74t" path="res://scenes/npcs/dandelion.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://btq33oldvd04e" path="res://scenes/npcs/hopper.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://55qhpqf7ikdn" path="res://scenes/npcs/burrower.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://e83g7rtymqsk" path="res://scenes/npcs/shellback.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://bvputjgigb781" path="res://scenes/npcs/budding_cap.tscn" id="n_budding_cap"]
+[ext_resource type="PackedScene" uid="uid://dp82tv3ob8dgx" path="res://scenes/npcs/budling.tscn" id="n_budling"]
+[ext_resource type="PackedScene" uid="uid://cwlc73vplw52y" path="res://scenes/npcs/snapstump.tscn" id="n_snapstump"]
+[ext_resource type="PackedScene" uid="uid://r7fv7gq1i31i" path="res://scenes/npcs/prickle_pig.tscn" id="n_prickle_pig"]
+[ext_resource type="PackedScene" uid="uid://c22k74njnf5w1" path="res://scenes/npcs/bluebell.tscn" id="n_bluebell"]
+[ext_resource type="PackedScene" uid="uid://3b8mqvsfyysk" path="res://scenes/npcs/pitcher.tscn" id="n_pitcher"]
+
+[sub_resource type="Resource" id="page0"]
+script = ExtResource("p")
+title = "Elite"
+text = "In elite rooms one enemy is much bigger. It has 2.5 times the health and 1.5 times the damage, and drops 4 times the gold."
+
+[resource]
+script = ExtResource("c")
+title = "Forest"
+creatures = Array[PackedScene]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("n_budding_cap"), ExtResource("n_budling"), ExtResource("n_snapstump"), ExtResource("n_prickle_pig"), ExtResource("n_bluebell"), ExtResource("n_pitcher")])
+pages = Array[ExtResource("p")]([SubResource("page0")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://jxigdvcwxcwn"]
+
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Webbed"
+color = Color(0.941, 0.941, 1, 1)
+duration = 2.2
+damage_share = 0
+max_stacks = 1
+stats = Dictionary[int, float]({1: -0.95, 3: -0.4})
+stops = false
+size = 1.0

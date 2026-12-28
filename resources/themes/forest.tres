@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="ForestTheme" format=3 uid="uid://bsmoqrh4nc3ee"]
+
+[ext_resource type="Script" uid="uid://b3xd3l2gou7nb" path="res://scripts/themes/forest_theme.gd" id="1"]
+[ext_resource type="Environment" uid="uid://dhsuaumtynh1n" path="res://resources/environments/forest_night.tres" id="2"]
+[ext_resource type="Shader" uid="uid://dfa4fcx8w58so" path="res://resources/materials/forest_floor.gdshader" id="3"]
+[ext_resource type="Script" uid="uid://cmdqxxjtpw634" path="res://scripts/themes/enemy_entry.gd" id="entry"]
+[ext_resource type="PackedScene" uid="uid://5b5w1crdnl1r" path="res://scenes/npcs/ranged_mob.tscn" id="ranged_mob"]
+[ext_resource type="PackedScene" uid="uid://baukt7244uo34" path="res://scenes/npcs/aggressive_mob.tscn" id="aggressive_mob"]
+[ext_resource type="PackedScene" uid="uid://b12w8wwfdevhw" path="res://scenes/npcs/swarm_mob.tscn" id="swarm_mob"]
+[ext_resource type="PackedScene" uid="uid://btq33oldvd04e" path="res://scenes/npcs/hopper.tscn" id="hopper"]
+[ext_resource type="PackedScene" uid="uid://cupgbr0fbjqls" path="res://scenes/npcs/dusk_moth.tscn" id="dusk_moth"]
+[ext_resource type="PackedScene" uid="uid://d1u8xksjuc74t" path="res://scenes/npcs/dandelion.tscn" id="dandelion"]
+[ext_resource type="PackedScene" uid="uid://chx1xq1upj4xe" path="res://scenes/npcs/tank_mob.tscn" id="tank_mob"]
+[ext_resource type="PackedScene" uid="uid://55qhpqf7ikdn" path="res://scenes/npcs/burrower.tscn" id="burrower"]
+[ext_resource type="PackedScene" uid="uid://e83g7rtymqsk" path="res://scenes/npcs/shellback.tscn" id="shellback"]
+[ext_resource type="PackedScene" uid="uid://bvputjgigb781" path="res://scenes/npcs/budding_cap.tscn" id="budding_cap"]
+[ext_resource type="PackedScene" uid="uid://cwlc73vplw52y" path="res://scenes/npcs/snapstump.tscn" id="snapstump"]
+[ext_resource type="PackedScene" uid="uid://r7fv7gq1i31i" path="res://scenes/npcs/prickle_pig.tscn" id="prickle_pig"]
+[ext_resource type="PackedScene" uid="uid://c22k74njnf5w1" path="res://scenes/npcs/bluebell.tscn" id="bluebell"]
+[ext_resource type="PackedScene" uid="uid://3b8mqvsfyysk" path="res://scenes/npcs/pitcher.tscn" id="pitcher"]
+[ext_resource type="PackedScene" uid="uid://ch3o3mfffo1ek" path="res://scenes/npcs/bosses/elder_rotcap.tscn" id="elder_rotcap"]
+[ext_resource type="PackedScene" uid="uid://bc1hdj5nqnvas" path="res://scenes/npcs/bosses/lord_buzz.tscn" id="lord_buzz"]
+[ext_resource type="PackedScene" uid="uid://cdvygoybq18uq" path="res://scenes/npcs/bosses/old_wriggler.tscn" id="old_wriggler"]
+[ext_resource type="PackedScene" uid="uid://d1mlbky74w2n7" path="res://scenes/npcs/bosses/king_croak.tscn" id="king_croak"]
+[ext_resource type="PackedScene" uid="uid://dklmr3ogegijc" path="res://scenes/npcs/bosses/mother_bramble.tscn" id="mother_bramble"]
+[ext_resource type="PackedScene" uid="uid://dujnlitn1rg6" path="res://scenes/npcs/neutral_mob.tscn" id="animal"]
+[ext_resource type="AudioStream" uid="uid://c3lolbxdoqax1" path="res://resources/music/rooms.ogg" id="m_rooms"]
+[ext_resource type="AudioStream" uid="uid://bn02ijbd4p4nq" path="res://resources/music/firefly.ogg" id="m_firefly"]
+[ext_resource type="AudioStream" uid="uid://8lp07iqs6rl1" path="res://resources/music/swamp.ogg" id="m_swamp"]
+[ext_resource type="AudioStream" uid="uid://b6tqaqbx47xep" path="res://resources/music/thorns.ogg" id="m_thorns"]
+[ext_resource type="AudioStream" uid="uid://dcbevq4td2khs" path="res://resources/music/canopy.ogg" id="m_canopy"]
+[ext_resource type="AudioStream" uid="uid://b7wmqar6cbt16" path="res://resources/music/calm.ogg" id="m_calm"]
+[ext_resource type="AudioStream" uid="uid://d13qkqykqsqel" path="res://resources/music/boss.ogg" id="m_boss"]
+[ext_resource type="PackedScene" uid="uid://dp82tv3ob8dgx" path="res://scenes/npcs/budling.tscn" id="young"]
+
+[sub_resource type="Resource" id="e_ranged_mob"]
+script = ExtResource("entry")
+scene = ExtResource("ranged_mob")
+cost = 2
+weight = 5.0
+from = 1
+
+[sub_resource type="Resource" id="e_aggressive_mob"]
+script = ExtResource("entry")
+scene = ExtResource("aggressive_mob")
+cost = 2
+weight = 2.5
+from = 1
+
+[sub_resource type="Resource" id="e_swarm_mob"]
+script = ExtResource("entry")
+scene = ExtResource("swarm_mob")
+cost = 1
+weight = 3.5
+from = 1
+
+[sub_resource type="Resource" id="e_hopper"]
+script = ExtResource("entry")
+scene = ExtResource("hopper")
+cost = 2
+weight = 2.0
+from = 1
+
+[sub_resource type="Resource" id="e_dusk_moth"]
+script = ExtResource("entry")
+scene = ExtResource("dusk_moth")
+cost = 2
+weight = 2.0
+from = 1
+
+[sub_resource type="Resource" id="e_dandelion"]
+script = ExtResource("entry")
+scene = ExtResource("dandelion")
+cost = 2
+weight = 1.6
+from = 2
+
+[sub_resource type="Resource" id="e_tank_mob"]
+script = ExtResource("entry")
+scene = ExtResource("tank_mob")
+cost = 4
+weight = 2.0
+from = 2
+
+[sub_resource type="Resource" id="e_burrower"]
+script = ExtResource("entry")
+scene = ExtResource("burrower")
+cost = 3
+weight = 1.8
+from = 2
+
+[sub_resource type="Resource" id="e_shellback"]
+script = ExtResource("entry")
+scene = ExtResource("shellback")
+cost = 3
+weight = 1.8
+from = 2
+
+[sub_resource type="Resource" id="e_budding_cap"]
+script = ExtResource("entry")
+scene = ExtResource("budding_cap")
+cost = 3
+weight = 2.0
+from = 1
+
+[sub_resource type="Resource" id="e_snapstump"]
+script = ExtResource("entry")
+scene = ExtResource("snapstump")
+cost = 2
+weight = 1.6
+from = 1
+
+[sub_resource type="Resource" id="e_prickle_pig"]
+script = ExtResource("entry")
+scene = ExtResource("prickle_pig")
+cost = 3
+weight = 1.8
+from = 2
+
+[sub_resource type="Resource" id="e_bluebell"]
+script = ExtResource("entry")
+scene = ExtResource("bluebell")
+cost = 2
+weight = 1.3
+from = 2
+
+[sub_resource type="Resource" id="e_pitcher"]
+script = ExtResource("entry")
+scene = ExtResource("pitcher")
+cost = 3
+weight = 1.6
+from = 2
+
+[resource]
+script = ExtResource("1")
+environment = ExtResource("2")
+floor_shader = ExtResource("3")
+title = "The Forest"
+question = "Who goes into the forest?"
+description = "Watch out for the fire pits"
+sun_color = Color(0.6, 0.76, 1, 1)
+enemies = Array[ExtResource("entry")]([SubResource("e_ranged_mob"), SubResource("e_aggressive_mob"), SubResource("e_swarm_mob"), SubResource("e_hopper"), SubResource("e_dusk_moth"), SubResource("e_dandelion"), SubResource("e_tank_mob"), SubResource("e_burrower"), SubResource("e_shellback"), SubResource("e_budding_cap"), SubResource("e_snapstump"), SubResource("e_prickle_pig"), SubResource("e_bluebell"), SubResource("e_pitcher")])
+bosses = Array[PackedScene]([ExtResource("elder_rotcap"), ExtResource("lord_buzz"), ExtResource("old_wriggler"), ExtResource("king_croak"), ExtResource("mother_bramble")])
+offspring = Array[PackedScene]([ExtResource("young")])
+animal = ExtResource("animal")
+combat_songs = Array[AudioStream]([ExtResource("m_rooms"), ExtResource("m_firefly"), ExtResource("m_swamp"), ExtResource("m_thorns"), ExtResource("m_canopy")])
+calm_song = ExtResource("m_calm")
+boss_song = ExtResource("m_boss")

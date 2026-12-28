@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://bs6jx8nlnuwnf"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dyexhvdl5t0c3" path="res://scenes/projectiles/cave/snail_shell.tscn" id="3"]
+[ext_resource type="Script" uid="uid://di0hkm4vmrle5" path="res://scripts/items/effects/finish_effect.gd" id="4"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://dyexhvdl5t0c3" path="res://scenes/projectiles/cave/snail_shell.tscn" id="6"]
+[ext_resource type="Script" uid="uid://di0hkm4vmrle5" path="res://scripts/items/effects/finish_effect.gd" id="7"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.91, 0.659, 0.353, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.16
+height = 0.32
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.659, 0.416, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.05
+outer_radius = 0.1
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.847, 0.878, 0.541, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.29, 0.29, 0.329, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat3")
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.8
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.165, 0.165, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh9"]
+material = SubResource("mat4")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.22
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+albedo_color = Color(0.604, 1, 0.816, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.604, 1, 0.816, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="SphereMesh" id="mesh11"]
+material = SubResource("mat5")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat6"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh13"]
+material = SubResource("mat6")
+size = Vector3(0.07, 0.2, 0.09)
+
+[node name="SniperSnail" type="Node3D"]
+script = ExtResource("1")
+item_name = "Sniper Snail"
+description = "Takes forever, sees everything: one shot goes through the whole room, and defeats everyone below a quarter of their health. Not bosses. The special attack needs no patience."
+hint = "Breathe out ..."
+use_text = "Exhale"
+special_text = "Quick draw"
+ground_height = 0.6
+recoil = 0.4
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Shell" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.02)
+mesh = SubResource("mesh1")
+
+[node name="Swirl" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.115, 0.17, 0.02)
+mesh = SubResource("mesh3")
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 2.4, 0, 0.03, -0.1)
+mesh = SubResource("mesh5")
+
+[node name="Barrel" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.06, -0.6)
+mesh = SubResource("mesh7")
+
+[node name="Scope" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.15, -0.3)
+mesh = SubResource("mesh9")
+
+[node name="Lens" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.415)
+mesh = SubResource("mesh11")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.02)
+mesh = SubResource("mesh13")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 95.0
+damage = 66
+attack_range = 70.0
+arc = 8.0
+windup = 0.05
+cooldown = 1.45
+knockback = 8.0
+pierce = 99
+
+[node name="FinishEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+moment = 1
+threshold = 0.25
+color = Color(0.604, 1, 0.816, 1)
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+projectile_scene = ExtResource("6")
+speed = 95.0
+damage = 38
+attack_range = 70.0
+arc = 8.0
+windup = 0.04
+cooldown = 5.0
+knockback = 8.0
+pierce = 99
+count = 3
+spread = 8.0
+
+[node name="FinishEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("7")
+moment = 1
+threshold = 0.25
+color = Color(0.604, 1, 0.816, 1)

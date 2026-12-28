@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<circle cx="48" cy="48" r="43" fill="#4b3120" stroke="#1a0f09" stroke-width="3.4"/><circle cx="48" cy="48" r="37.5" fill="none" stroke="#c21f28" stroke-width="6"/><circle cx="48" cy="48" r="33.5" fill="#e6d3a6" stroke="#1a0f09" stroke-width="2.4"/><circle cx="48" cy="48" r="25" fill="none" stroke="#d2ba85" stroke-width="2"/><circle cx="48" cy="48" r="15" fill="none" stroke="#d2ba85" stroke-width="2"/><g transform="translate(48 48) rotate(0) scale(0.98)"><g transform="translate(0 6) rotate(0) scale(1.0)"><path d="M-17 -10 C-31 -12 -32 -24 -27 -31 C-25 -22 -18 -19 -11 -18Z" fill="#c9ae7c" stroke="#1a0f09" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" />
+<path d="M17 -10 C31 -12 32 -24 27 -31 C25 -22 18 -19 11 -18Z" fill="#c9ae7c" stroke="#1a0f09" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" />
+<path d="M-20 -4 C-20 -20 -10 -25 0 -25 C10 -25 20 -20 20 -4 C20 5 16 8 13 10 L13 20 L-13 20 L-13 10 C-16 8 -20 5 -20 -4Z" fill="#f3e6c8" stroke="#1a0f09" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1" />
+<ellipse cx="-8.0" cy="-2.0" rx="5.5" ry="6.5" fill="#1a0f09" fill-opacity="1"/>
+<ellipse cx="8.0" cy="-2.0" rx="5.5" ry="6.5" fill="#1a0f09" fill-opacity="1"/>
+<ellipse cx="-7.0" cy="-3.0" rx="1.7" ry="2.0" fill="#ff6a4d" fill-opacity="1"/>
+<ellipse cx="9.0" cy="-3.0" rx="1.7" ry="2.0" fill="#ff6a4d" fill-opacity="1"/>
+<path d="M0 4 L3 10 L-3 10Z" fill="#1a0f09" fill-opacity="1"/>
+<path d="M-6.5 13 L-6.5 20 M0 13 L0 20 M6.5 13 L6.5 20" fill="none" stroke="#1a0f09" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1" />
+<path d="M-17 -20 L-20 -37 L-9 -28 L0 -40 L9 -28 L20 -37 L17 -20Z" fill="#ffcf5a" stroke="#1a0f09" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" />
+<ellipse cx="0.0" cy="-26.0" rx="3.0" ry="3.0" fill="#cf3b2b" fill-opacity="1"/>
+<ellipse cx="-11.0" cy="-25.0" rx="2.0" ry="2.0" fill="#3fae9f" fill-opacity="1"/>
+<ellipse cx="11.0" cy="-25.0" rx="2.0" ry="2.0" fill="#3fae9f" fill-opacity="1"/>
+</g>
+</g>
+
+</svg>

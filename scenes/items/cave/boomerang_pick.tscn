@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://r3chxcftjlsm"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://nfgkibs226py" path="res://scenes/projectiles/cave/flying_pick.tscn" id="3"]
+[ext_resource type="Script" uid="uid://uiy610bxmtev" path="res://scripts/items/effects/gold_effect.gd" id="4"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://nfgkibs226py" path="res://scenes/projectiles/cave/flying_pick.tscn" id="6"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.03
+bottom_radius = 0.035
+height = 0.6
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.788, 0.824, 0.863, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0
+bottom_radius = 0.055
+height = 0.32
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+material = SubResource("mat1")
+top_radius = 0
+bottom_radius = 0.055
+height = 0.32
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.541, 0.576, 0.627, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh6"]
+material = SubResource("mat2")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.498, 0.91, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.498, 0.91, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat3")
+top_radius = 0.032
+bottom_radius = 0.04
+height = 0.04
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.498, 0.91, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.498, 0.91, 1, 1)
+emission_energy_multiplier = 1.9500000000000002
+
+[sub_resource type="CylinderMesh" id="mesh10"]
+material = SubResource("mat4")
+top_radius = 0
+bottom_radius = 0.032
+height = 0.076
+radial_segments = 16
+rings = 1
+
+[node name="BoomerangPick" type="Node3D"]
+script = ExtResource("1")
+item_name = "Boomerang Pick"
+description = "A pickaxe that spins out, comes back, and hits everyone twice. Whoever it defeats may drop gold. The special attack throws six."
+hint = "Hard hats on"
+use_text = "Throw"
+special_text = "Mining crew"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Handle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.02, -0.12)
+mesh = SubResource("mesh1")
+
+[node name="HeadL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.1045, -0.9945, 0, 0.9794, -0.1029, 0.1736, -0.1727, 0.01815, 0.9848, -0.16, 0.02, -0.4)
+mesh = SubResource("mesh3")
+
+[node name="HeadR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.1045, 0.9945, 0, -0.9794, -0.1029, 0.1736, 0.1727, 0.01815, 0.9848, 0.16, 0.02, -0.4)
+mesh = SubResource("mesh4")
+
+[node name="Block" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.42)
+mesh = SubResource("mesh6")
+
+[node name="Gem" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.42)
+mesh = SubResource("mesh8")
+
+[node name="GemTip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.138, -0.42)
+mesh = SubResource("mesh10")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 25.0
+damage = 19
+attack_range = 40.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.75
+knockback = 4.0
+pierce = 99
+
+[node name="GoldEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+moment = 2
+chance = 0.3
+amount = 1
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+projectile_scene = ExtResource("6")
+speed = 24.0
+damage = 22
+attack_range = 40.0
+arc = 8.0
+windup = 0.08
+cooldown = 5.0
+knockback = 4.0
+pierce = 99
+count = 6
+spread = 360.0

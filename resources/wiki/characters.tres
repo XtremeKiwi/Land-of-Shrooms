@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://dodeyxl4g45qe"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="PackedScene" uid="uid://btpwmp8vpeoxl" path="res://scenes/player/player.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://p7umkebnoqcw" path="res://scenes/player/characters/pom.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://dpa7yiorkvily" path="res://scenes/player/characters/luma.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cmpds8o2ll7qd" path="res://scenes/player/characters/morris.tscn" id="morris"]
+[ext_resource type="PackedScene" uid="uid://uhx7grcdl2l4" path="res://scenes/player/characters/chantal.tscn" id="chantal"]
+
+[resource]
+script = ExtResource("c")
+title = "Characters"
+creatures = Array[PackedScene]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("morris"), ExtResource("chantal")])

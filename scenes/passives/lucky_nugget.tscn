@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dbh33dmufvmrf"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://deefg8p5b6oym" path="res://scripts/passives/actions/gold_action.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.91, 0.604, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.91, 0.604, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.035
+height = 0.07
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh4"]
+material = SubResource("mat0")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[node name="LuckyNugget" type="Node3D"]
+script = ExtResource("1")
+kind = "Lucky Nugget"
+description = "Enemies sometimes drop more gold"
+color = Color(1, 0.824, 0.227, 1)
+joint = "LegRight"
+trigger = 1
+every = 1.0
+chance = 0.2
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.02, -0.04)
+
+[node name="A" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="B" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.035, -0.01)
+mesh = SubResource("mesh3")
+
+[node name="C" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, -0.03, -0.03)
+mesh = SubResource("mesh4")
+
+[node name="GoldAction" type="Node" parent="."]
+script = ExtResource("2")
+at_target = true
+amount = 2
+amount_per_level = 1

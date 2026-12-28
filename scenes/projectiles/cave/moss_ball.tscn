@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dcmjkrq8xf6b"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+[ext_resource type="Script" uid="uid://5xmd435hc6ew" path="res://scripts/projectiles/motions/fall_motion.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.384, 0.659, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.2
+height = 0.4
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.486, 0.784, 0.361, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh4"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.541, 0.816, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.541, 0.816, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat2")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[node name="MossBall" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.24
+tumble = 1.2
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Moss" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Tuft0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0, -0.04)
+mesh = SubResource("mesh3")
+
+[node name="Tuft1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07464, 0.1301, 0.04)
+mesh = SubResource("mesh4")
+
+[node name="Tuft2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07573, 0.1295, -0.04)
+mesh = SubResource("mesh5")
+
+[node name="Tuft3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.001261, 0.04)
+mesh = SubResource("mesh6")
+
+[node name="Tuft4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07354, -0.1307, -0.04)
+mesh = SubResource("mesh7")
+
+[node name="Tuft5" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07681, -0.1288, 0.04)
+mesh = SubResource("mesh8")
+
+[node name="Bloom" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, -0.1)
+mesh = SubResource("mesh10")
+
+[node name="FallMotion" type="Node" parent="."]
+script = ExtResource("2")
+gravity = 16.0
+lift = 4.5

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Powerup" format=3 uid="uid://xrndtvcudckm"]
+
+[ext_resource type="Script" uid="uid://bkrn8t50e8c83" path="res://scripts/powerups/powerup.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Iron Skin"
+stat = 5
+common_amount = 0.12
+rare_amount = 0.2
+epic_amount = 0.35

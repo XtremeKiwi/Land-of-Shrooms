@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c8ul6dg7qjfsg"]
+
+[ext_resource type="Script" uid="uid://0d8ebpo8fcgy" path="res://scripts/passives/wild_root.gd" id="1"]
+[ext_resource type="Resource" uid="uid://blsfy6yjqxmyo" path="res://resources/status/hasty.tres" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.541, 0.353, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh1"]
+material = SubResource("mat0")
+inner_radius = 0.29
+outer_radius = 0.34
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.663, 0.455, 0.247, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.3
+outer_radius = 0.335
+rings = 20
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.02
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.02
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.02
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.02
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.02
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 0.541, 0.29, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.541, 0.29, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat2")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[node name="WildRoot" type="Node3D"]
+script = ExtResource("1")
+kind = "Wild Root"
+description = "Defeating someone makes you fast"
+color = Color(1, 0.541, 0.29, 1)
+joint = "Body"
+status = ExtResource("2")
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.02)
+
+[node name="RootA" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1022, 0.9728, -0.2079, 0.02173, 0.2068, 0.9781, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="RootB" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.9903, 0.1392, 0, -0.1371, 0.9752, 0.1736, 0.02417, -0.172, 0.9848, 0, 0.03, 0)
+mesh = SubResource("mesh3")
+
+[node name="Twig0" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, 0.33, 0.05, 0)
+mesh = SubResource("mesh4")
+
+[node name="Twig1" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.9902, 0.1396, 0, -0.1222, 0.8668, -0.4834, -0.06748, 0.4787, 0.8754, 0.08827, 0.05, 0.318)
+mesh = SubResource("mesh5")
+
+[node name="Twig2" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.901, -0.4338, 0, 0.4181, 0.8684, -0.2667, 0.1157, 0.2403, 0.9638, -0.2828, 0.05, 0.1701)
+mesh = SubResource("mesh6")
+
+[node name="Twig3" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.9286, -0.371, 0, 0.3472, 0.8691, 0.3524, -0.1307, -0.3272, 0.9359, -0.2396, 0.05, -0.227)
+mesh = SubResource("mesh7")
+
+[node name="Twig4" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.9701, 0.2429, 0, -0.2173, 0.8681, 0.4463, 0.1084, -0.4329, 0.8949, 0.1546, 0.05, -0.2915)
+mesh = SubResource("mesh8")
+
+[node name="Bud" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.06, -0.24)
+mesh = SubResource("mesh10")

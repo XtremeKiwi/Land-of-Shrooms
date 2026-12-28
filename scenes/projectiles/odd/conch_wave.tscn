@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dl0dhia7cp0nm"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+[ext_resource type="Script" uid="uid://i5yxipt45on6" path="res://scripts/projectiles/motions/grow_motion.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(1, 0.816, 0.878, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.816, 0.878, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="TorusMesh" id="mesh1"]
+material = SubResource("mat0")
+inner_radius = 0.36
+outer_radius = 0.42
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.604, 0.761, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.604, 0.761, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.24
+outer_radius = 0.29
+rings = 20
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh4"]
+material = SubResource("mat0")
+inner_radius = 0.12
+outer_radius = 0.16
+rings = 20
+ring_segments = 8
+
+[node name="ConchWave" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.45
+tumble = 0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="WaveA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="WaveB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.14)
+mesh = SubResource("mesh3")
+
+[node name="WaveC" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.28)
+mesh = SubResource("mesh4")
+
+[node name="GrowMotion" type="Node" parent="."]
+script = ExtResource("2")
+growth_per_second = 1.6
+maximum = 2.4

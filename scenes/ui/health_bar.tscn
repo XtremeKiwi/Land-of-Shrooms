@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dc7rr3vvtghqi"]
+
+[ext_resource type="Script" uid="uid://dul1wqnif7yuy" path="res://scripts/ui/health_bar.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://stlkdrb2ps12" path="res://resources/ui/art/sap_red.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://c8h5gr8i3p7p7" path="res://resources/ui/art/bar_frame.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://cyw52hjiyavh3" path="res://resources/ui/art/health_cap.svg" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="fill"]
+texture = ExtResource("2")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+
+[node name="HealthBar" type="ProgressBar"]
+offset_left = 66.0
+offset_top = 20.0
+offset_right = 262.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/fill = SubResource("fill")
+value = 100.0
+show_percentage = false
+script = ExtResource("1")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = -9.0
+offset_top = -6.0
+offset_right = 9.0
+offset_bottom = 6.0
+texture = ExtResource("3")
+draw_center = false
+patch_margin_left = 34
+patch_margin_top = 14
+patch_margin_right = 34
+patch_margin_bottom = 14
+
+[node name="HealthLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 14
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cap" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -56.0
+offset_top = -14.0
+offset_right = 4.0
+offset_bottom = 46.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1

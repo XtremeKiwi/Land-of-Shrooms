@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://myahq4ilvtkf"]
+
+[ext_resource type="Script" uid="uid://dg0qgys1e75sk" path="res://scripts/projectiles/bouncing_projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.851, 0.541, 0.239, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.24
+height = 0.48
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.42, 0.239, 0.118, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.132
+outer_radius = 0.204
+rings = 20
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh4"]
+material = SubResource("mat1")
+inner_radius = 0.132
+outer_radius = 0.204
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.91, 0.851, 0.659, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.096
+height = 0.192
+radial_segments = 20
+rings = 10
+
+[node name="SnailShell" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.24
+tumble = 2.5
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Shell" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Swirl" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.1488, 0, 0)
+mesh = SubResource("mesh3")
+
+[node name="Swirl2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.1488, 0, 0)
+mesh = SubResource("mesh4")
+
+[node name="Head" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.144, -0.18)
+mesh = SubResource("mesh6")

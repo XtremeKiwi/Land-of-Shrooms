@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="UpgradePool" format=3 uid="uid://prpiy1p31i5c"]
+
+[ext_resource type="Script" uid="uid://c7kumq3rbbxmq" path="res://scripts/loot/upgrade_pool.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dosrc5ijp5tg3" path="res://scenes/companions/companion_pickup.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://dlrf67wcfii40" path="res://scenes/companions/brawler_companion.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://qmbbd1r2624" path="res://scenes/companions/ranged_companion.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://c3smdcrwfidav" path="res://scenes/companions/support_companion.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://c5vbdqmm0xtgb" path="res://scenes/companions/puffling.tscn" id="20"]
+[ext_resource type="PackedScene" uid="uid://cr4twjhxl1hef" path="res://scenes/companions/magpie.tscn" id="21"]
+[ext_resource type="PackedScene" uid="uid://clh6k7vpncd0h" path="res://scenes/companions/old_tortoise.tscn" id="22"]
+[ext_resource type="PackedScene" uid="uid://2slvb67mflj" path="res://scenes/companions/weaver.tscn" id="23"]
+[ext_resource type="PackedScene" uid="uid://dm830yhux5f0y" path="res://scenes/companions/gardener.tscn" id="24"]
+[ext_resource type="PackedScene" uid="uid://d0xoheekaivf6" path="res://scenes/companions/geode_golem.tscn" id="40"]
+[ext_resource type="PackedScene" uid="uid://cn8d8q5slfky5" path="res://scenes/companions/bat_pup.tscn" id="41"]
+[ext_resource type="PackedScene" uid="uid://wr1221klnodj" path="res://scenes/companions/glow_slug_friend.tscn" id="42"]
+[ext_resource type="PackedScene" uid="uid://cpyfl1tifsvhp" path="res://scenes/companions/gem_crab_friend.tscn" id="43"]
+[ext_resource type="PackedScene" uid="uid://qall77pjqdnv" path="res://scenes/companions/olm_buddy.tscn" id="44"]
+[ext_resource type="PackedScene" uid="uid://c3v7ykcay0fs0" path="res://scenes/companions/shardling.tscn" id="45"]
+[ext_resource type="PackedScene" uid="uid://27427jy1q2h2" path="res://scenes/companions/pebble_pal.tscn" id="46"]
+[ext_resource type="PackedScene" uid="uid://cj6if0samludl" path="res://scenes/companions/mimic_pal.tscn" id="47"]
+[ext_resource type="PackedScene" uid="uid://clwjoa3g5tsj2" path="res://scenes/companions/canary_pal.tscn" id="48"]
+[ext_resource type="PackedScene" uid="uid://bu7mlupmwondx" path="res://scenes/companions/digby.tscn" id="49"]
+[ext_resource type="PackedScene" uid="uid://ccy6rm68xje04" path="res://scenes/companions/wick.tscn" id="50"]
+[ext_resource type="PackedScene" uid="uid://b675d6k8aipoy" path="res://scenes/companions/prisma.tscn" id="51"]
+[ext_resource type="PackedScene" uid="uid://dqigc7jvr7r77" path="res://scenes/companions/sniper_shelly.tscn" id="52"]
+[ext_resource type="PackedScene" uid="uid://0j4b38425mm" path="res://scenes/companions/spindle.tscn" id="53"]
+[ext_resource type="PackedScene" uid="uid://ds1i52adnct7k" path="res://scenes/companions/cinder.tscn" id="54"]
+[ext_resource type="PackedScene" uid="uid://b6klb1clgliah" path="res://scenes/companions/hurry_wisp.tscn" id="55"]
+[ext_resource type="PackedScene" uid="uid://diaup4k7qqnix" path="res://scenes/companions/drummer_toad.tscn" id="56"]
+[ext_resource type="PackedScene" uid="uid://wf85hknu74vl" path="res://scenes/companions/wiggle.tscn" id="57"]
+[ext_resource type="PackedScene" uid="uid://b3t8rhe5jcgik" path="res://scenes/companions/cave_cub.tscn" id="58"]
+[ext_resource type="PackedScene" uid="uid://bt6v6ktwhu7tx" path="res://scenes/companions/kaboom.tscn" id="59"]
+
+[resource]
+script = ExtResource("1")
+contents = Array[PackedScene]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("40"), ExtResource("41"), ExtResource("42"), ExtResource("43"), ExtResource("44"), ExtResource("45"), ExtResource("46"), ExtResource("47"), ExtResource("48"), ExtResource("49"), ExtResource("50"), ExtResource("51"), ExtResource("52"), ExtResource("53"), ExtResource("54"), ExtResource("55"), ExtResource("56"), ExtResource("57"), ExtResource("58"), ExtResource("59")])
+pickup_scene = ExtResource("9")
+prefers_new = true
+base_price = 130

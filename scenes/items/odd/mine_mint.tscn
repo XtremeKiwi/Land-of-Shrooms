@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cybb63pcdaeyn"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://335jvh8ai12s" path="res://scenes/projectiles/odd/mint_mine.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://335jvh8ai12s" path="res://scenes/projectiles/odd/mint_mine.tscn" id="5"]
+[ext_resource type="Resource" uid="uid://cr4ylod3odaxy" path="res://resources/sounds/launch.tres" id="snd_launch"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.847, 0.784, 0.627, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.18
+height = 0.36
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.663, 0.455, 0.247, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.08
+outer_radius = 0.13
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.29, 0.875, 0.604, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.29, 0.875, 0.604, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.11
+height = 0.22
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat2")
+radius = 0.11
+height = 0.22
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat2")
+radius = 0.11
+height = 0.22
+radial_segments = 20
+rings = 10
+
+[node name="MineMint" type="Node3D"]
+script = ExtResource("1")
+item_name = "Mine Mint"
+description = "Throws mint leaves that lie on the ground until somebody comes close. The special attack puts down eight around you."
+hint = "Fresh ground"
+use_text = "Drop"
+special_text = "Mint field"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Bag" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0.02, -0.15)
+mesh = SubResource("mesh1")
+
+[node name="Tie" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.15)
+mesh = SubResource("mesh3")
+
+[node name="Leaf0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1.088, -0.1057, 0, 0.5071, 0.2266, 0, 0, 0, 0.7, 0.1, 0.24, -0.15)
+mesh = SubResource("mesh5")
+
+[node name="Leaf1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.5438, 0.05283, -0.6062, 0.5071, 0.2266, 0, 0.9419, -0.0915, -0.35, -0.05048, 0.24, -0.06368)
+mesh = SubResource("mesh6")
+
+[node name="Leaf2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.5438, 0.05283, 0.6062, 0.5071, 0.2266, 0, -0.9419, 0.0915, -0.35, -0.04903, 0.24, -0.2372)
+mesh = SubResource("mesh7")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 12.0
+damage = 32
+attack_range = 60.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.62
+knockback = 6.0
+explosion_radius = 2.4
+sound = ExtResource("snd_launch")
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+projectile_scene = ExtResource("5")
+speed = 6.0
+damage = 34
+attack_range = 60.0
+arc = 8.0
+windup = 0.1
+cooldown = 7.0
+knockback = 6.0
+explosion_radius = 2.6
+count = 8
+spread = 360.0
+sound = ExtResource("snd_launch")

@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://c2jvs0v8uga5n"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://ctdvxy2uapveauid://116q3co2u6y3" path="res://scenes/projectiles/cave/gem_shot.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bsbejde835jp4" path="res://scripts/items/effects/power_rule.gd" id="4"]
+[ext_resource type="Script" uid="uid://uiy610bxmtev" path="res://scripts/items/effects/gold_effect.gd" id="5"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://ctdvxy2uapveauid://116q3co2u6y3" path="res://scenes/projectiles/cave/gem_shot.tscn" id="7"]
+[ext_resource type="Script" uid="uid://uiy610bxmtev" path="res://scripts/items/effects/gold_effect.gd" id="8"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.878, 0.659, 0.227, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.3
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+material = SubResource("mat0")
+top_radius = 0.025
+bottom_radius = 0.035
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat0")
+top_radius = 0.025
+bottom_radius = 0.035
+height = 0.28
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.753, 0.125, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+material = SubResource("mat1")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.36
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.29, 1, 0.69, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.29, 1, 0.69, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat2")
+top_radius = 0
+bottom_radius = 0.09
+height = 0.1
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.165, 0.878, 0.541, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.165, 0.878, 0.541, 1)
+emission_energy_multiplier = 1
+
+[sub_resource type="CylinderMesh" id="mesh9"]
+material = SubResource("mat3")
+top_radius = 0.09
+bottom_radius = 0
+height = 0.13
+radial_segments = 16
+rings = 1
+
+[node name="GemSlingshot" type="Node3D"]
+script = ExtResource("1")
+item_name = "Gem Slingshot"
+description = "Shoots emeralds. The more gold you carry, the harder they hit, and whoever they defeat drops some more. The special attack is a shower of them."
+hint = "Rich people problems"
+use_text = "Shoot"
+special_text = "Jackpot"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Fork" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("mesh1")
+
+[node name="ArmL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.848, -0.5299, 0, 0.5299, 0.848, 0, 0, 0, 1, -0.1, 0.18, 0)
+mesh = SubResource("mesh2")
+
+[node name="ArmR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.848, 0.5299, 0, -0.5299, 0.848, 0, 0, 0, 1, 0.1, 0.18, 0)
+mesh = SubResource("mesh3")
+
+[node name="Band" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.28, 0.04)
+mesh = SubResource("mesh5")
+
+[node name="GemA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.06)
+mesh = SubResource("mesh7")
+
+[node name="GemB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.185, -0.06)
+mesh = SubResource("mesh9")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 38.0
+damage = 24
+attack_range = 34.0
+arc = 8.0
+windup = 0.03
+cooldown = 0.38
+knockback = 2.0
+
+[node name="PowerRule" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+depends_on = 1
+lowest = 0.8
+highest = 2.2
+
+[node name="GoldEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("5")
+moment = 2
+chance = 0.5
+amount = 1
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("6")
+projectile_scene = ExtResource("7")
+speed = 34.0
+damage = 18
+attack_range = 30.0
+arc = 8.0
+windup = 0.08
+cooldown = 5.0
+knockback = 2.0
+count = 14
+spread = 80.0
+
+[node name="GoldEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("8")
+moment = 2
+amount = 2

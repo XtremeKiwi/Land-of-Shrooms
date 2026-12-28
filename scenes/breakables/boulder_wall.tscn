@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://8uyv3ht5y06c"]
+
+[ext_resource type="Script" uid="uid://dddwtsmff0t2u" path="res://scripts/breakables/boulder_wall.gd" id="1"]
+[ext_resource type="Script" uid="uid://b41v5jigy48ml" path="res://scripts/components/health_component.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="r1"]
+size = Vector3(4.2, 4, 1.7)
+
+[node name="BoulderWall" type="StaticBody3D" node_paths=PackedStringArray("visual")]
+collision_layer = 3
+script = ExtResource("1")
+visual = NodePath("Visual")
+shard_color = Color(0.420, 0.416, 0.400, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 2, 0.35)
+shape = SubResource("r1")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2")
+max_health = 110

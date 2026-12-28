@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cpwtx4c1n1qqe"]
+
+[ext_resource type="Script" uid="uid://d2yv4a1lyqqo6" path="res://scripts/ui/character_card.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b87gtk5eustxd" path="res://scenes/wiki/model_viewer.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://dmi6xuiqc1puk" path="res://resources/ui/art/card.svg" id="n"]
+[ext_resource type="Texture2D" uid="uid://b3og1r50imtrq" path="res://resources/ui/art/card_chosen.svg" id="c"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("n")
+texture_margin_left = 48.0
+texture_margin_top = 50.0
+texture_margin_right = 34.0
+texture_margin_bottom = 34.0
+expand_margin_top = 16.0
+
+[sub_resource type="StyleBoxTexture" id="chosen"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("c")
+texture_margin_left = 48.0
+texture_margin_top = 50.0
+texture_margin_right = 34.0
+texture_margin_bottom = 34.0
+expand_margin_top = 16.0
+
+[node name="CharacterCard" type="PanelContainer"]
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("normal")
+script = ExtResource("1")
+normal_style = SubResource("normal")
+chosen_style = SubResource("chosen")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Viewer" parent="Rows" instance=ExtResource("2")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 170)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="NameButton" type="Button" parent="Rows"]
+unique_name_in_owner = true
+layout_mode = 2

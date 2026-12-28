@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://b11870j404oqx"]
+
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Crystal skin"
+color = Color(0.78, 0.55, 1, 1)
+duration = 4.5
+damage_share = 0
+max_stacks = 1
+stats = Dictionary[int, float]({5: 1.0})
+stops = false
+size = 1.0

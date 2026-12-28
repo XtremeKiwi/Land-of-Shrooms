@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://csb0iy411hjm4"]
+
+[ext_resource type="Script" uid="uid://2n4682yswn1j" path="res://scripts/devmap/loot_gallery.gd" id="1"]
+
+
+[node name="LootGallery" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+billboard = 1
+font_size = 160
+outline_size = 40

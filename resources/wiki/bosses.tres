@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://bx6uu7swkaufe"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="Script" uid="uid://bq3n1bikubrs3" path="res://scripts/wiki/wiki_page.gd" id="p"]
+[ext_resource type="PackedScene" uid="uid://ch3o3mfffo1ek" path="res://scenes/npcs/bosses/elder_rotcap.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bc1hdj5nqnvas" path="res://scenes/npcs/bosses/lord_buzz.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cdvygoybq18uq" path="res://scenes/npcs/bosses/old_wriggler.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://d1mlbky74w2n7" path="res://scenes/npcs/bosses/king_croak.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dklmr3ogegijc" path="res://scenes/npcs/bosses/mother_bramble.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://bqt8cvfy5wmnr" path="res://scenes/npcs/bosses/grandmother_geode.tscn" id="c_grandmother_geode"]
+[ext_resource type="PackedScene" uid="uid://b7011cc8n5fi6" path="res://scenes/npcs/bosses/baron_fang.tscn" id="c_baron_fang"]
+[ext_resource type="PackedScene" uid="uid://fhrce8klil87" path="res://scenes/npcs/bosses/madame_silk.tscn" id="c_madame_silk"]
+[ext_resource type="PackedScene" uid="uid://coajs83s767og" path="res://scenes/npcs/bosses/old_king_olm.tscn" id="c_old_king_olm"]
+[ext_resource type="PackedScene" uid="uid://cdo4wvvaq6jce" path="res://scenes/npcs/bosses/lady_lumina.tscn" id="c_lady_lumina"]
+
+[sub_resource type="Resource" id="page0"]
+script = ExtResource("p")
+title = "About bosses"
+text = "Every level ends with one of these: the first five live in the forest, and the others in the caves. A boss has three phases. At two thirds of its health it gets angry, and at one third furious. Each time it calls for help and attacks more often, and spores rain down where you are going, so change direction. You have 270 seconds."
+
+[resource]
+script = ExtResource("c")
+title = "Bosses"
+creatures = Array[PackedScene]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("c_grandmother_geode"), ExtResource("c_baron_fang"), ExtResource("c_madame_silk"), ExtResource("c_old_king_olm"), ExtResource("c_lady_lumina")])
+pages = Array[ExtResource("p")]([SubResource("page0")])

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dkm3dwflke2nj"]
+
+[ext_resource type="Script" uid="uid://dxyuhnbxnq2yu" path="res://scripts/passives/static_moss.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.353, 0.604, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.13
+height = 0.26
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.478, 0.722, 0.353, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.561, 0.91, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.561, 0.91, 1, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="BoxMesh" id="mesh5"]
+material = SubResource("mat2")
+size = Vector3(0.02, 0.13, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh6"]
+material = SubResource("mat2")
+size = Vector3(0.02, 0.13, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh7"]
+material = SubResource("mat2")
+size = Vector3(0.02, 0.13, 0.02)
+
+[node name="StaticMoss" type="Node3D"]
+script = ExtResource("1")
+kind = "Static Moss"
+description = "Lightning jumps between enemies every few hits"
+color = Color(0.561, 0.91, 1, 1)
+joint = "Body/CapJoint"
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.62, -0.28)
+
+[node name="Moss" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1.2, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="MossB" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1.2, 0, 0, 0, 0.7, 0, 0, 0, 1, 0.1, 0.03, 0.04)
+mesh = SubResource("mesh3")
+
+[node name="Bolt0" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, -0.07, 0.12, 0)
+mesh = SubResource("mesh5")
+
+[node name="Bolt1" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("mesh6")
+
+[node name="Bolt2" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.07, 0.12, 0)
+mesh = SubResource("mesh7")

@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://d1x1co5cl338s"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3lhijnlep72d" path="res://scripts/passives/actions/recharge_action.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.875, 0.988, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.875, 0.988, 1, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.055
+bottom_radius = 0.012
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0.012
+bottom_radius = 0.055
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+material = SubResource("mat2")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.02
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+material = SubResource("mat2")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.02
+radial_segments = 16
+rings = 1
+
+[node name="Hourglass" type="Node3D"]
+script = ExtResource("1")
+kind = "Hourglass"
+description = "Hitting enemies makes your special attack ready sooner"
+color = Color(1, 0.878, 0.627, 1)
+joint = "Body"
+trigger = 0
+every = 4.0
+pause = 0.4
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.309, 0.3, -0.027)
+
+[node name="Top" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+mesh = SubResource("mesh1")
+
+[node name="Low" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+mesh = SubResource("mesh3")
+
+[node name="LidA" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, 0)
+mesh = SubResource("mesh5")
+
+[node name="LidB" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.095, 0)
+mesh = SubResource("mesh6")
+
+[node name="RechargeAction" type="Node" parent="."]
+script = ExtResource("2")
+seconds = 0.35
+seconds_per_level = 0.12

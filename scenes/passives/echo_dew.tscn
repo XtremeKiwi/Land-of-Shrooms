@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://wwmfhu2ndi7h"]
+
+[ext_resource type="Script" uid="uid://bvjx4j7o0l5aa" path="res://scripts/passives/echo_dew.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.435, 0.749, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.17
+height = 0.34
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+transparency = 1
+albedo_color = Color(0.659, 0.847, 1, 0.7)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.659, 0.847, 1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh4"]
+material = SubResource("mat1")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[node name="EchoDew" type="Node3D"]
+script = ExtResource("1")
+kind = "Echo Dew"
+description = "Now and then an attack happens twice"
+color = Color(0.541, 0.722, 1, 1)
+joint = "Body/CapJoint"
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0.02)
+
+[node name="Leaf" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1.117, -0.02092, 0.2736, 0.167, 0.1584, 0, -0.4064, 0.007616, 0.7518, 0, -0.02, 0)
+mesh = SubResource("mesh1")
+
+[node name="DewA" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.06, 0)
+mesh = SubResource("mesh3")
+
+[node name="DewB" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.03, 0.05)
+mesh = SubResource("mesh4")

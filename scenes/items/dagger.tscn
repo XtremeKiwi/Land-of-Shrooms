@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bclf8mb3nutmx"]
+
+[ext_resource type="Script" uid="uid://b1l047yv2lu4y" path="res://scripts/items/dagger.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+[ext_resource type="Script" uid="uid://d2e0u4sx3a31j" path="res://scripts/components/dash_attack_component.gd" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.75, 0.8, 0.88, 1)
+metallic = 0.3
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.15, 0.55, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="grip"]
+albedo_color = Color(0.12, 0.1, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="blade_mesh"]
+material = SubResource("steel")
+size = Vector3(0.035, 0.36, 0.09)
+
+[sub_resource type="PrismMesh" id="tip_mesh"]
+material = SubResource("steel")
+size = Vector3(0.09, 0.14, 0.035)
+
+[sub_resource type="BoxMesh" id="guard_mesh"]
+material = SubResource("trim")
+size = Vector3(0.07, 0.05, 0.22)
+
+[sub_resource type="CylinderMesh" id="grip_mesh"]
+material = SubResource("grip")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.18
+
+[node name="Dagger" type="Node3D"]
+script = ExtResource("1")
+item_name = "Dagger"
+description = "Very fast, with a short reach. The dash strike cuts through everything in its path, and is also a good way out."
+use_text = "Attack"
+special_text = "Dash strike"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("grip_mesh")
+
+[node name="Guard" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("guard_mesh")
+
+[node name="Blade" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+mesh = SubResource("blade_mesh")
+
+[node name="Tip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.56, 0)
+mesh = SubResource("tip_mesh")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+billboard = 1
+text = "Dagger"
+font_size = 72
+outline_size = 20
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 16
+attack_range = 2.0
+arc = 110.0
+windup = 0.05
+cooldown = 0.19
+knockback = 2.0
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("3")
+damage = 38
+attack_range = 2.0
+arc = 200.0
+windup = 0.18
+cooldown = 2.0
+knockback = 4.0
+dash_speed = 18.0

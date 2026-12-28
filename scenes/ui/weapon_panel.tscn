@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://bkes3w7p6o3li"]
+
+[ext_resource type="Script" uid="uid://d04iltgsj4svv" path="res://scripts/ui/weapon_panel.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c4eqwp45a44ub" path="res://resources/ui/art/mouse_left.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://76p2jvr4hvqo" path="res://resources/ui/art/mouse_right.svg" id="3"]
+[ext_resource type="PackedScene" uid="uid://dvpw1vmucd2s6" path="res://scenes/ui/cooldown_slot.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://b87gtk5eustxd" path="res://scenes/wiki/model_viewer.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://8oatbyn7fqep" path="res://resources/ui/art/mouse_wheel.svg" id="6"]
+
+[node name="WeaponPanel" type="HBoxContainer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -112.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+script = ExtResource("1")
+
+[node name="Texts" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="NameLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+
+[node name="AttackRow" type="HBoxContainer" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="AttackLabel" type="Label" parent="Texts/AttackRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 14
+
+[node name="Icon" type="TextureRect" parent="Texts/AttackRow"]
+custom_minimum_size = Vector2(18, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpecialRow" type="HBoxContainer" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="SpecialLabel" type="Label" parent="Texts/SpecialRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 14
+
+[node name="Icon" type="TextureRect" parent="Texts/SpecialRow"]
+custom_minimum_size = Vector2(18, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StowedSlot" parent="." instance=ExtResource("4")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 8
+has_ring = false
+
+[node name="StowedViewer" parent="StowedSlot" instance=ExtResource("5")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+is_transparent = true
+
+[node name="Wheel" type="TextureRect" parent="StowedSlot"]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 38.0
+offset_right = 10.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="HeldSlot" parent="." instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HeldViewer" parent="HeldSlot" instance=ExtResource("5")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 81.0
+offset_bottom = 81.0
+mouse_filter = 2
+is_transparent = true

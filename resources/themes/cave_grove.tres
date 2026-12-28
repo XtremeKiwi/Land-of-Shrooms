@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="CaveTheme" format=3 uid="uid://dd5ceemaj0ixt"]
+
+[ext_resource type="Script" uid="uid://djh6icf0aqhuf" path="res://scripts/themes/cave_theme.gd" id="1"]
+[ext_resource type="Environment" uid="uid://mawhwnttauof" path="res://resources/environments/cave_grove.tres" id="2"]
+[ext_resource type="Shader" uid="uid://cowjpp4w0dujh" path="res://resources/materials/cave_floor.gdshader" id="3"]
+[ext_resource type="Script" uid="uid://cmdqxxjtpw634" path="res://scripts/themes/enemy_entry.gd" id="entry"]
+[ext_resource type="PackedScene" uid="uid://cg24ovm3reqf6" path="res://scenes/npcs/cave/pebblin.tscn" id="pebblin"]
+[ext_resource type="PackedScene" uid="uid://xs667d8qk61i" path="res://scenes/npcs/cave/echo_bat.tscn" id="echo_bat"]
+[ext_resource type="PackedScene" uid="uid://ckb81v3wp0yxk" path="res://scenes/npcs/cave/dripstone.tscn" id="dripstone"]
+[ext_resource type="PackedScene" uid="uid://b33da414wt8ba" path="res://scenes/npcs/cave/glow_slug.tscn" id="glow_slug"]
+[ext_resource type="PackedScene" uid="uid://daj5is0nyarvs" path="res://scenes/npcs/cave/puffling.tscn" id="puffling"]
+[ext_resource type="PackedScene" uid="uid://bxvnvd1rtrv6p" path="res://scenes/npcs/cave/silkweaver.tscn" id="silkweaver"]
+[ext_resource type="PackedScene" uid="uid://b3f7hytmt3ig4" path="res://scenes/npcs/cave/gem_crab.tscn" id="gem_crab"]
+[ext_resource type="PackedScene" uid="uid://cnob0ejonlyns" path="res://scenes/npcs/cave/olm.tscn" id="olm"]
+[ext_resource type="PackedScene" uid="uid://21he6861grn5" path="res://scenes/npcs/cave/shard_shaman.tscn" id="shard_shaman"]
+[ext_resource type="PackedScene" uid="uid://c7bxctti6oxeo" path="res://scenes/npcs/cave/prism.tscn" id="prism"]
+[ext_resource type="PackedScene" uid="uid://ci7ssmig5jn28" path="res://scenes/npcs/cave/ramhorn.tscn" id="ramhorn"]
+[ext_resource type="PackedScene" uid="uid://cx0lf85fhdid1" path="res://scenes/npcs/cave/gloomcap.tscn" id="gloomcap"]
+[ext_resource type="PackedScene" uid="uid://dbci6n51c20st" path="res://scenes/npcs/cave/geode_hen.tscn" id="geode_hen"]
+[ext_resource type="PackedScene" uid="uid://bgfhcsdh2yc45" path="res://scenes/npcs/cave/mossback.tscn" id="mossback"]
+[ext_resource type="PackedScene" uid="uid://bqt8cvfy5wmnr" path="res://scenes/npcs/bosses/grandmother_geode.tscn" id="grandmother_geode"]
+[ext_resource type="PackedScene" uid="uid://b7011cc8n5fi6" path="res://scenes/npcs/bosses/baron_fang.tscn" id="baron_fang"]
+[ext_resource type="PackedScene" uid="uid://fhrce8klil87" path="res://scenes/npcs/bosses/madame_silk.tscn" id="madame_silk"]
+[ext_resource type="PackedScene" uid="uid://coajs83s767og" path="res://scenes/npcs/bosses/old_king_olm.tscn" id="old_king_olm"]
+[ext_resource type="PackedScene" uid="uid://cdo4wvvaq6jce" path="res://scenes/npcs/bosses/lady_lumina.tscn" id="lady_lumina"]
+[ext_resource type="PackedScene" uid="uid://cv461rnqno7ml" path="res://scenes/npcs/cave/glowling.tscn" id="animal"]
+[ext_resource type="AudioStream" uid="uid://yoh0l2qle20p" path="res://resources/music/crystals.ogg" id="m_crystals"]
+[ext_resource type="AudioStream" uid="uid://o5ys1gmyr3ry" path="res://resources/music/echoes.ogg" id="m_echoes"]
+[ext_resource type="AudioStream" uid="uid://c4433ucstq55e" path="res://resources/music/undertow.ogg" id="m_undertow"]
+[ext_resource type="AudioStream" uid="uid://cu2qcktytsc7w" path="res://resources/music/grotto.ogg" id="m_grotto"]
+[ext_resource type="AudioStream" uid="uid://bsxlejg15cxhn" path="res://resources/music/mountain.ogg" id="m_mountain"]
+[ext_resource type="PackedScene" uid="uid://byhvmkdn318ye" path="res://scenes/npcs/cave/geode_chick.tscn" id="young"]
+
+[sub_resource type="Resource" id="e_pebblin"]
+script = ExtResource("entry")
+scene = ExtResource("pebblin")
+cost = 1
+weight = 3.5
+from = 1
+
+[sub_resource type="Resource" id="e_echo_bat"]
+script = ExtResource("entry")
+scene = ExtResource("echo_bat")
+cost = 2
+weight = 2.4
+from = 1
+
+[sub_resource type="Resource" id="e_dripstone"]
+script = ExtResource("entry")
+scene = ExtResource("dripstone")
+cost = 2
+weight = 2.0
+from = 1
+
+[sub_resource type="Resource" id="e_glow_slug"]
+script = ExtResource("entry")
+scene = ExtResource("glow_slug")
+cost = 2
+weight = 2.2
+from = 1
+
+[sub_resource type="Resource" id="e_puffling"]
+script = ExtResource("entry")
+scene = ExtResource("puffling")
+cost = 2
+weight = 2.0
+from = 1
+can_be_elite = false
+
+[sub_resource type="Resource" id="e_silkweaver"]
+script = ExtResource("entry")
+scene = ExtResource("silkweaver")
+cost = 3
+weight = 2.2
+from = 1
+
+[sub_resource type="Resource" id="e_gem_crab"]
+script = ExtResource("entry")
+scene = ExtResource("gem_crab")
+cost = 3
+weight = 2.2
+from = 1
+
+[sub_resource type="Resource" id="e_olm"]
+script = ExtResource("entry")
+scene = ExtResource("olm")
+cost = 3
+weight = 1.8
+from = 1
+
+[sub_resource type="Resource" id="e_shard_shaman"]
+script = ExtResource("entry")
+scene = ExtResource("shard_shaman")
+cost = 2
+weight = 1.4
+from = 2
+can_be_elite = false
+
+[sub_resource type="Resource" id="e_prism"]
+script = ExtResource("entry")
+scene = ExtResource("prism")
+cost = 3
+weight = 1.8
+from = 2
+
+[sub_resource type="Resource" id="e_ramhorn"]
+script = ExtResource("entry")
+scene = ExtResource("ramhorn")
+cost = 3
+weight = 2.0
+from = 2
+
+[sub_resource type="Resource" id="e_gloomcap"]
+script = ExtResource("entry")
+scene = ExtResource("gloomcap")
+cost = 3
+weight = 1.8
+from = 2
+
+[sub_resource type="Resource" id="e_geode_hen"]
+script = ExtResource("entry")
+scene = ExtResource("geode_hen")
+cost = 3
+weight = 1.5
+from = 2
+
+[sub_resource type="Resource" id="e_mossback"]
+script = ExtResource("entry")
+scene = ExtResource("mossback")
+cost = 4
+weight = 2.0
+from = 2
+
+[resource]
+script = ExtResource("1")
+environment = ExtResource("2")
+floor_shader = ExtResource("3")
+title = "Cave Grove"
+question = "Who goes into the cave?"
+description = "Watch where you step: there are bear traps down here"
+sun_color = Color(0.62, 0.86, 0.95, 1)
+sun_energy = 0.26
+echo = 0.24
+extra_tiles = 4
+wall_height = 15.0
+wall_color = Color(0.12, 0.135, 0.16, 1)
+ground_color = Color(0.17, 0.35, 0.2, 1)
+dark_ground_color = Color(0.09, 0.2, 0.15, 1)
+bear_traps = Vector2i(3, 6)
+health_factor = 2.0
+damage_factor = 1.5
+enemies = Array[ExtResource("entry")]([SubResource("e_pebblin"), SubResource("e_echo_bat"), SubResource("e_dripstone"), SubResource("e_glow_slug"), SubResource("e_puffling"), SubResource("e_silkweaver"), SubResource("e_gem_crab"), SubResource("e_olm"), SubResource("e_shard_shaman"), SubResource("e_prism"), SubResource("e_ramhorn"), SubResource("e_gloomcap"), SubResource("e_geode_hen"), SubResource("e_mossback")])
+bosses = Array[PackedScene]([ExtResource("grandmother_geode"), ExtResource("baron_fang"), ExtResource("madame_silk"), ExtResource("old_king_olm"), ExtResource("lady_lumina")])
+offspring = Array[PackedScene]([ExtResource("young")])
+animal = ExtResource("animal")
+combat_songs = Array[AudioStream]([ExtResource("m_crystals"), ExtResource("m_echoes"), ExtResource("m_undertow")])
+calm_song = ExtResource("m_grotto")
+boss_song = ExtResource("m_mountain")

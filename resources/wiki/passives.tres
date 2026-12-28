@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://c01hl6l3vm8wn"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="Script" uid="uid://bq3n1bikubrs3" path="res://scripts/wiki/wiki_page.gd" id="p"]
+[ext_resource type="Resource" uid="uid://dcowvbnp83guw" path="res://resources/loot/passive_pool.tres" id="1"]
+[ext_resource type="Script" uid="uid://h4ev8std7axy" path="res://scripts/loot/loot_pool.gd" id="l"]
+
+[sub_resource type="Resource" id="page0"]
+script = ExtResource("p")
+title = "Carrying them"
+text = "You can have every passive item at the same time, and they stay with you for the whole run. Finding one that you already have makes it stronger."
+
+[resource]
+script = ExtResource("c")
+title = "Passives"
+pools = Array[ExtResource("l")]([ExtResource("1")])
+pages = Array[ExtResource("p")]([SubResource("page0")])

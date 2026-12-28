@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://v0vjbk3df2kp"]
+
+[ext_resource type="Script" uid="uid://drohujpyojyhu" path="res://scripts/passives/passive_pickup.gd" id="1"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+albedo_color = Color(0.8, 0.55, 1, 1)
+emission_enabled = true
+emission = Color(0.8, 0.55, 1, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="TorusMesh" id="ring"]
+material = SubResource("glow")
+inner_radius = 0.55
+outer_radius = 0.62
+
+[node name="PassivePickup" type="Area3D"]
+script = ExtResource("1")
+spin_speed = 1.6
+display_size = 1.7
+looks_path = "Looks"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("ring")
+
+[node name="Display" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(0.85, 0.65, 1, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+billboard = 1
+text = "Passive item"
+font_size = 64
+outline_size = 20
+vertical_alignment = 2
+autowrap_mode = 3
+width = 760.0

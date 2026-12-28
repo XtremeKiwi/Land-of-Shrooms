@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://u7ofo2lkmqnp"]
+
+[ext_resource type="Script" uid="uid://bblhiy3tavwpn" path="res://scripts/items/melee_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+[ext_resource type="Script" uid="uid://bfmmpnofvu2lf" path="res://scripts/items/effects/pull_effect.gd" id="3"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
+[ext_resource type="Script" uid="uid://bfmmpnofvu2lf" path="res://scripts/items/effects/pull_effect.gd" id="5"]
+[ext_resource type="Resource" uid="uid://d2e41hrcf3et" path="res://resources/sounds/zap.tres" id="snd_zap"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.04
+bottom_radius = 0.046
+height = 0.5
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.847, 0.196, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.17
+outer_radius = 0.27
+rings = 20
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="mesh4"]
+material = SubResource("mat1")
+size = Vector3(0.1, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.227, 0.353, 0.847, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh6"]
+material = SubResource("mat2")
+size = Vector3(0.1, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.91, 0.933, 0.957, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh8"]
+material = SubResource("mat3")
+size = Vector3(0.11, 0.08, 0.11)
+
+[sub_resource type="BoxMesh" id="mesh9"]
+material = SubResource("mat3")
+size = Vector3(0.11, 0.08, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.435, 0.659, 0.235, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh11"]
+material = SubResource("mat4")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[node name="MagnetRoot" type="Node3D"]
+script = ExtResource("1")
+item_name = "Magnet Root"
+description = "Every hit pulls enemies towards you instead of away. The special attack pulls in the whole room, and then blasts."
+hint = "Opposites attract"
+use_text = "Attract"
+special_text = "Big crunch"
+ground_height = 0.0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Handle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("mesh1")
+
+[node name="Bow" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.52, 0)
+mesh = SubResource("mesh3")
+
+[node name="PoleL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.65, 0)
+mesh = SubResource("mesh4")
+
+[node name="PoleR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.65, 0)
+mesh = SubResource("mesh6")
+
+[node name="TipL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.78, 0)
+mesh = SubResource("mesh8")
+
+[node name="TipR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.78, 0)
+mesh = SubResource("mesh9")
+
+[node name="Moss" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1.2, 0, 0, 0, 0.5, 0, 0, 0, 1, 0.04, 0.36, 0.05)
+mesh = SubResource("mesh11")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 33
+attack_range = 3.2
+arc = 150.0
+windup = 0.12
+cooldown = 0.5
+knockback = 0.0
+
+[node name="PullEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("3")
+moment = 0
+radius = 4.0
+strength = 6.0
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+damage = 44
+attack_range = 3.2
+arc = 360.0
+windup = 0.45
+cooldown = 6.0
+knockback = 14.0
+sound = ExtResource("snd_zap")
+
+[node name="PullEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("5")
+moment = 0
+radius = 3.0
+strength = 0.0

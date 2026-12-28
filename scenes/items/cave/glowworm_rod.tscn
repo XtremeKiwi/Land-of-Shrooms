@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bnagcfgpjadup"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bb7nrjoyejvw1" path="res://scenes/projectiles/cave/silk_drop.tscn" id="3"]
+[ext_resource type="Resource" uid="uid://jxigdvcwxcwn" path="res://resources/status/webbed.tres" id="4"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="5"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://bb7nrjoyejvw1" path="res://scenes/projectiles/cave/silk_drop.tscn" id="7"]
+[ext_resource type="Resource" uid="uid://jxigdvcwxcwn" path="res://resources/status/webbed.tres" id="8"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="9"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.018
+bottom_radius = 0.035
+height = 0.85
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.788, 0.824, 0.863, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.875, 0.988, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.875, 0.988, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+material = SubResource("mat2")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.3
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.498, 0.91, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.498, 0.91, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat3")
+radius = 0.05
+height = 0.1
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat4")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat4")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh11"]
+material = SubResource("mat4")
+radius = 0.018
+height = 0.036
+radial_segments = 20
+rings = 10
+
+[node name="GlowwormRod" type="Node3D"]
+script = ExtResource("1")
+item_name = "Glowworm Rod"
+description = "Sticky threads with a light at the end. Whoever is hit gets stuck and is pulled towards you. The special attack casts the whole net."
+hint = "Gone fishing"
+use_text = "Cast"
+special_text = "Big catch"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Rod" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 0.12, -0.3)
+mesh = SubResource("mesh1")
+
+[node name="Reel" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.05, 0.03, -0.02)
+mesh = SubResource("mesh3")
+
+[node name="Line" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.7)
+mesh = SubResource("mesh5")
+
+[node name="Worm" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, -0.08, -0.7)
+mesh = SubResource("mesh7")
+
+[node name="Bead0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+mesh = SubResource("mesh9")
+
+[node name="Bead1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.7)
+mesh = SubResource("mesh10")
+
+[node name="Bead2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.7)
+mesh = SubResource("mesh11")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 30.0
+damage = 19
+attack_range = 26.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.42
+knockback = -5.0
+
+[node name="StatusEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("5")
+status = ExtResource("4")
+chance = 0.5
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("6")
+projectile_scene = ExtResource("7")
+speed = 28.0
+damage = 18
+attack_range = 26.0
+arc = 8.0
+windup = 0.1
+cooldown = 5.0
+knockback = -11.0
+count = 11
+spread = 110.0
+
+[node name="StatusEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("9")
+status = ExtResource("8")

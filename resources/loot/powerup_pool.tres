@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PowerupPool" format=3 uid="uid://cfa20qqaoyev1"]
+
+[ext_resource type="Script" uid="uid://co0jxx3vk7jvt" path="res://scripts/powerups/powerup_pool.gd" id="1"]
+[ext_resource type="Script" uid="uid://bkrn8t50e8c83" path="res://scripts/powerups/powerup.gd" id="2"]
+[ext_resource type="Resource" uid="uid://crclgcnnqphss" path="res://resources/powerups/vitality.tres" id="3"]
+[ext_resource type="Resource" uid="uid://cchw8abpx6fj1" path="res://resources/powerups/swiftness.tres" id="4"]
+[ext_resource type="Resource" uid="uid://d3lgjvmgeo4qq" path="res://resources/powerups/strength.tres" id="5"]
+[ext_resource type="Resource" uid="uid://clq2x27ggn5ob" path="res://resources/powerups/fury.tres" id="6"]
+[ext_resource type="Resource" uid="uid://mhu3unim76tg" path="res://resources/powerups/springs.tres" id="7"]
+[ext_resource type="Resource" uid="uid://xrndtvcudckm" path="res://resources/powerups/iron_skin.tres" id="8"]
+[ext_resource type="Resource" uid="uid://detig6315wv30" path="res://resources/powerups/focus.tres" id="9"]
+[ext_resource type="Resource" uid="uid://dkp3m7ajdn8k0" path="res://resources/powerups/vampirism.tres" id="10"]
+
+[resource]
+script = ExtResource("1")
+powerups = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+base_price = 95

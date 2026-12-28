@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bfdg8mtd0akjf"]
+
+[ext_resource type="Script" uid="uid://bqqhgnf8ef8dl" path="res://scripts/items/sword.gd" id="1"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.75, 0.8, 0.88, 1)
+metallic = 0.3
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.8, 0.6, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="grip"]
+albedo_color = Color(0.25, 0.14, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="blade_mesh"]
+material = SubResource("steel")
+size = Vector3(0.05, 0.9, 0.12)
+
+[sub_resource type="PrismMesh" id="tip_mesh"]
+material = SubResource("steel")
+size = Vector3(0.12, 0.15, 0.05)
+
+[sub_resource type="BoxMesh" id="guard_mesh"]
+material = SubResource("gold")
+size = Vector3(0.09, 0.07, 0.36)
+
+[sub_resource type="CylinderMesh" id="grip_mesh"]
+material = SubResource("grip")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.24
+
+[node name="Sword" type="Node3D"]
+script = ExtResource("1")
+item_name = "Sword"
+description = "A good weapon for beginners: quick, wide swings. The spin attack hits everything around you."
+use_text = "Attack"
+special_text = "Spin attack"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("grip_mesh")
+
+[node name="Guard" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("guard_mesh")
+
+[node name="Blade" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("blade_mesh")
+
+[node name="Tip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.145, 0)
+mesh = SubResource("tip_mesh")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+billboard = 1
+text = "Sword"
+font_size = 72
+outline_size = 20
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 32
+attack_range = 2.4
+arc = 150.0
+windup = 0.1
+cooldown = 0.4
+knockback = 7.0
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 48
+attack_range = 3.4
+arc = 360.0
+windup = 0.15
+cooldown = 3.0
+knockback = 8.0

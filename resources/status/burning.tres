@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://bl6nlxdm4fbqb"]
+
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Burning"
+color = Color(1, 0.541, 0.165, 1)
+duration = 2.5
+damage_share = 0.35
+max_stacks = 2
+stats = Dictionary[int, float]({})
+stops = false
+size = 1.0

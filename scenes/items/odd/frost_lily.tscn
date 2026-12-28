@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://mnqse1dhltlm"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bts533hcd00uo" path="res://scenes/projectiles/odd/frost_shard.tscn" id="3"]
+[ext_resource type="Resource" uid="uid://bq2yuquaqe5sp" path="res://resources/status/chilled.tres" id="4"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="5"]
+[ext_resource type="Resource" uid="uid://b3870h7wq8krn" path="res://resources/status/frozen.tres" id="6"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="7"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="8"]
+[ext_resource type="PackedScene" uid="uid://bts533hcd00uo" path="res://scenes/projectiles/odd/frost_shard.tscn" id="9"]
+[ext_resource type="Resource" uid="uid://b3870h7wq8krn" path="res://resources/status/frozen.tres" id="10"]
+[ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="11"]
+[ext_resource type="Resource" uid="uid://btmp7jhjxhv81" path="res://resources/sounds/sparkle.tres" id="snd_sparkle"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.365, 0.541, 0.604, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.5
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.875, 0.957, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.875, 0.957, 1, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh4"]
+material = SubResource("mat1")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat1")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh6"]
+material = SubResource("mat1")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat1")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat1")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.561, 0.863, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.561, 0.863, 1, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="CylinderMesh" id="mesh10"]
+material = SubResource("mat2")
+top_radius = 0.02
+bottom_radius = 0.07
+height = 0.22
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.353, 0.416, 0.478, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh12"]
+material = SubResource("mat3")
+size = Vector3(0.06, 0.18, 0.08)
+
+[node name="FrostLily" type="Node3D"]
+script = ExtResource("1")
+item_name = "Frost Lily"
+description = "Quick shards that chill and now and then freeze. The special attack freezes a line of enemies."
+hint = "Chill out"
+use_text = "Chill"
+special_text = "Deep freeze"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Stem" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.1)
+mesh = SubResource("mesh1")
+
+[node name="P0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.6, 0, 0, 0, 1.1, 0, 0, 0, 0.25, 0, 0.16, -0.42)
+mesh = SubResource("mesh3")
+
+[node name="P1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.3, 0.9526, 0, -0.5196, 0.55, 0, 0, 0, 0.25, 0.1126, 0.095, -0.42)
+mesh = SubResource("mesh4")
+
+[node name="P2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.3, 0.9526, 0, -0.5196, -0.55, 0, 0, 0, 0.25, 0.1126, -0.035, -0.42)
+mesh = SubResource("mesh5")
+
+[node name="P3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.6, 0, 0, 0, -1.1, 0, 0, 0, 0.25, 0, -0.1, -0.42)
+mesh = SubResource("mesh6")
+
+[node name="P4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-0.3, -0.9526, 0, 0.5196, -0.55, 0, 0, 0, 0.25, -0.1126, -0.035, -0.42)
+mesh = SubResource("mesh7")
+
+[node name="P5" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.3, -0.9526, 0, 0.5196, 0.55, 0, 0, 0, 0.25, -0.1126, 0.095, -0.42)
+mesh = SubResource("mesh8")
+
+[node name="Core" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.03, -0.5)
+mesh = SubResource("mesh10")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.05)
+mesh = SubResource("mesh12")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 32.0
+damage = 12
+attack_range = 24.0
+arc = 8.0
+windup = 0.03
+cooldown = 0.24
+knockback = 0.5
+sound = ExtResource("snd_sparkle")
+
+[node name="StatusEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("5")
+status = ExtResource("4")
+
+[node name="StatusEffect2" type="Node" parent="AttackComponent"]
+script = ExtResource("7")
+status = ExtResource("6")
+chance = 0.06
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("8")
+projectile_scene = ExtResource("9")
+speed = 40.0
+damage = 40
+attack_range = 30.0
+arc = 8.0
+windup = 0.1
+cooldown = 6.0
+knockback = 1.0
+pierce = 99
+sound = ExtResource("snd_sparkle")
+
+[node name="StatusEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("11")
+status = ExtResource("10")

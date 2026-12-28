@@ -1,0 +1,198 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://1ryyf7rfdlpo"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="Script" uid="uid://bq3n1bikubrs3" path="res://scripts/wiki/wiki_page.gd" id="p"]
+[ext_resource type="PackedScene" uid="uid://dc7tt8oyrxscy" path="res://scenes/pickups/health_pickup.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://b80nnh0n4gh3o" path="res://scenes/pickups/gold_pickup.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://d3gbnyj3hsqc3" path="res://scenes/rooms/loot_chest.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://3w82miuq6jbl" path="res://scenes/rooms/ranged_chest.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://xv7elce688c6" path="res://scenes/rooms/powerup_chest.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://dmbaghixey210" path="res://scenes/rooms/companion_chest.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://cu0tasblnohgm" path="res://scenes/rooms/passive_chest.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://5tx4f61m16c3" path="res://scenes/platforms/jump_pad.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://cg3onf1exbsjr" path="res://scenes/hazards/damage_zone.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://c7xaqoua7rkkh" path="res://scenes/rooms/door.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://b0cs883la6cpp" path="res://scenes/breakables/pot.tscn" id="21"]
+[ext_resource type="PackedScene" uid="uid://cl6lpb7prqagc" path="res://scenes/breakables/blast_pot.tscn" id="31"]
+[ext_resource type="PackedScene" uid="uid://y7kcwuufio53" path="res://scenes/hazards/bear_trap.tscn" id="trap"]
+[ext_resource type="PackedScene" uid="uid://djxaetkvveg6s" path="res://scenes/rooms/level_exit.tscn" id="exit"]
+
+[sub_resource type="Resource" id="page0"]
+script = ExtResource("p")
+title = "Health"
+text = "Heals 10, 25 or 50, depending on its size. It stays where it is when you are not hurt."
+scene = ExtResource("1")
+
+[sub_resource type="Resource" id="page1"]
+script = ExtResource("p")
+title = "Gold"
+text = "Enemies drop it, and you get a bonus for clearing a room quickly. It flies to you when you are close. Spend it in the shop."
+scene = ExtResource("2")
+
+[sub_resource type="Resource" id="page2"]
+script = ExtResource("p")
+title = "Weapon chest"
+text = "Holds a random weapon: common, rare or epic."
+scene = ExtResource("3")
+
+[sub_resource type="Resource" id="page3"]
+script = ExtResource("p")
+title = "Ranged weapon chest"
+text = "Holds a weapon that shoots."
+scene = ExtResource("4")
+
+[sub_resource type="Resource" id="page4"]
+script = ExtResource("p")
+title = "Powerup chest"
+text = "Holds a powerup that lasts for the whole run."
+scene = ExtResource("5")
+
+[sub_resource type="Resource" id="page5"]
+script = ExtResource("p")
+title = "Companion chest"
+text = "Holds a friend. It prefers kinds that you do not have yet."
+scene = ExtResource("6")
+
+[sub_resource type="Resource" id="page6"]
+script = ExtResource("p")
+title = "Passive item chest"
+text = "Holds a passive item."
+scene = ExtResource("7")
+
+[sub_resource type="Resource" id="page7"]
+script = ExtResource("p")
+title = "Springy mushroom"
+text = "Jump while standing on it to fly high into the air, up to the platforms."
+scene = ExtResource("8")
+
+[sub_resource type="Resource" id="page8"]
+script = ExtResource("p")
+title = "Fire pit"
+text = "Hurts anyone who stands in it, again and again."
+scene = ExtResource("9")
+
+[sub_resource type="Resource" id="page9"]
+script = ExtResource("p")
+title = "Cave entrance"
+text = "Leads to the next room. Boulders block it until every enemy is defeated. The sign above it shows what is behind it."
+scene = ExtResource("10")
+
+[sub_resource type="Resource" id="page10"]
+script = ExtResource("p")
+title = "Rooms"
+text = "White is the start, orange a normal fight, purple an elite fight, yellow a treasure, green a place to rest, blue the shop, pink the fortune teller, green-yellow the lucky wheel, dark red the sacrifice, light orange a secret and bright red the boss. A fight ends when the time runs out, and not in your favor."
+
+[sub_resource type="Resource" id="page11"]
+script = ExtResource("p")
+title = "Statuses"
+text = "Colored lights around somebody show what is wrong with them.
+
+Poisoned: Loses health for 4 seconds. Adds up to five times.
+Burning: Loses a lot of health for a short time.
+Sticky: Less than half as fast.
+Webbed: Can hardly move.
+Chilled: Slower in everything.
+Frozen: Cannot do anything for a moment.
+Asleep: Cannot do anything for a while.
+Shrunk: Half the damage, and easier to hurt.
+Cursed: Takes half again as much damage from everything.
+Dizzy: Half the damage, and slow.
+
+Bosses and other big ones shake off sleep and ice quickly."
+
+[sub_resource type="Resource" id="page12"]
+script = ExtResource("p")
+title = "Moving fast"
+text = "Wall jump: jump in the air next to a wall, a rock, a tree or the edge of a platform to leap away from it. Up to four in a row, each a bit lower, until you touch the ground. Pressing against a wall slows your fall.
+
+Dodge: tap Shift while walking. Nothing can hurt you during the dodge.
+
+Swarms: after a hit nothing can hurt you for 0.3 seconds. Use it to get out, enemies love to surround you."
+
+[sub_resource type="Resource" id="page13"]
+script = ExtResource("p")
+title = "Pots"
+text = "Hit them with anything. Most of them hold a few coins, and some a lot. Enemies walk right through them."
+scene = ExtResource("21")
+
+[sub_resource type="Resource" id="page14"]
+script = ExtResource("p")
+title = "Secret rooms"
+text = "Every level has two or three. Look for a pile of cracked boulders at the wall of a room. Defeat everyone first: then the cracks light up, and you can break the boulders with your weapon. Behind them is a passive item, a rare weapon, a rare powerup or a heap of gold."
+
+[sub_resource type="Resource" id="page15"]
+script = ExtResource("p")
+title = "Fortune teller"
+text = "Madame Morel looks into her crystal ball for you. The first look is free, the second costs 20 gold and the third 45. Six out of ten cards are good. Both the good and the bad ones last for the whole run.
+
+Good: The Sun, The Hare, The Wasp, The Oak, The Beetle, The Frog, The Leech, The Lightning, The Magpie, The Spring and The Twins.
+
+Bad: The Snail, The Blunt Thorn, The Dying Leaf, The Fog, The Cracked Shell, The Thief, The Nettle and The Drought.
+
+Not every forest has her."
+
+[sub_resource type="Resource" id="page16"]
+script = ExtResource("p")
+title = "Sacrifice"
+text = "The old stone wants a companion, and it does not give them back. In return both weapons you carry do 30 % more damage for every level the companion had. Carry the weapons you want to keep before you choose.
+
+Not every forest has one."
+
+[sub_resource type="Resource" id="page17"]
+script = ExtResource("p")
+title = "Explosive pots"
+text = "Dark pots with glowing cracks. Hit one and it hisses for a moment, and then it blows up. Enemies close to it lose 65 health, you and your companions 18. They set each other off, and they break boulders too. Lure a swarm next to one."
+scene = ExtResource("31")
+
+[sub_resource type="Resource" id="page18"]
+script = ExtResource("p")
+title = "Lucky wheel"
+text = "Lucky Lou lets you spin his wheel as often as you can pay for it. The first spin costs 35 gold, and every next one 30 % more. All twelve fields are equally big:
+
+5 x nothing
+2 x gold, twice what the spin cost
+1 x 40 health
+1 x a powerup
+1 x a passive item
+1 x a rare weapon, or better
+1 x the jackpot: a lot of gold and an epic powerup
+
+Not every forest has him."
+
+[sub_resource type="Resource" id="page19"]
+script = ExtResource("p")
+title = "Signs"
+text = "The picture above a cave shows what is behind it, and the map uses the same ones.
+
+Mushroom: the start
+Sword: a fight
+Skull with two swords: an elite fight
+Chest: a treasure
+Campfire: a place to rest
+Bag of gold: the shop
+Crystal ball: the fortune teller
+Heart with a dagger: the sacrifice
+Wheel: the lucky wheel
+Key: a secret room
+Skull with a crown: the boss
+
+The small picture next to it is what you win: a heart is health, a bottle a powerup, a purple star a passive item and a yellow mushroom a companion. With a golden star it is rare. A dark sign means that you have been there."
+
+[sub_resource type="Resource" id="page20"]
+script = ExtResource("p")
+title = "Bear trap"
+text = "Lies on the ground in the caves. Its jaws snap shut around the first one who steps on it: that hurts, and slows you down for about two seconds. After a while it opens again. Enemies walk around it, but you can knock them in."
+scene = ExtResource("trap")
+
+[sub_resource type="Resource" id="page21"]
+script = ExtResource("p")
+title = "Levels"
+text = "Level 1 is the Forest. Level 2 is the Cave Grove: larger caves full of rocks and moss under a ceiling of spikes, with bear traps, and with enemies and bosses of its own. They have twice as much health and hit half as hard again as those in the forest.
+When the boss of a level is beaten, a hole opens in the ground. Pick up everything you want first, because there is no way back. You keep all you carry, and half of your missing health comes back. Beating the last boss wins the run.
+You can also choose the level to start in when you pick a character."
+scene = ExtResource("exit")
+
+[resource]
+script = ExtResource("c")
+title = "World"
+pages = Array[ExtResource("p")]([SubResource("page0"), SubResource("page1"), SubResource("page2"), SubResource("page3"), SubResource("page4"), SubResource("page5"), SubResource("page6"), SubResource("page7"), SubResource("page8"), SubResource("page9"), SubResource("page10"), SubResource("page11"), SubResource("page12"), SubResource("page13"), SubResource("page14"), SubResource("page15"), SubResource("page16"), SubResource("page17"), SubResource("page18"), SubResource("page19"), SubResource("page20"), SubResource("page21")])

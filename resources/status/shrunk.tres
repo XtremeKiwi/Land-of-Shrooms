@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://bxctdws7uetm3"]
+
+[ext_resource type="Script" uid="uid://b5shvgjfcu6qp" path="res://scripts/status/status.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Shrunk"
+color = Color(0.816, 0.478, 1, 1)
+duration = 5.0
+damage_share = 0
+max_stacks = 1
+stats = Dictionary[int, float]({2: -0.5, 5: -0.3, 1: -0.15})
+stops = false
+size = 0.55

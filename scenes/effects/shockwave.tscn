@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bvftr8s01f2hd"]
+
+[ext_resource type="Script" uid="uid://4wu8xbnban22" path="res://scripts/effects/shockwave.gd" id="1"]
+
+[sub_resource type="TorusMesh" id="ring"]
+inner_radius = 0.86
+outer_radius = 1.0
+rings = 48
+ring_segments = 6
+
+[node name="Shockwave" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("ring")
+script = ExtResource("1")

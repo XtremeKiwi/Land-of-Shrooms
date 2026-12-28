@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://ceq7uf5bbo1cs"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://yldvdjg7ovr4" path="res://scenes/projectiles/cave/dynamite.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://yldvdjg7ovr4" path="res://scenes/projectiles/cave/dynamite.tscn" id="5"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.878, 0.251, 0.184, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+material = SubResource("mat0")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat0")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.227, 0.165, 0.165, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh5"]
+material = SubResource("mat1")
+inner_radius = 0.11
+outer_radius = 0.15
+rings = 20
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh6"]
+material = SubResource("mat1")
+inner_radius = 0.11
+outer_radius = 0.15
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.953, 0.902, 0.812, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat2")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.18
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.824, 0.227, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.824, 0.227, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.045
+height = 0.09
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh12"]
+material = SubResource("mat4")
+size = Vector3(0.07, 0.2, 0.09)
+
+[node name="DynamiteBundle" type="Node3D"]
+script = ExtResource("1")
+item_name = "Dynamite Bundle"
+description = "Sticks that bounce, and explode after a moment, or when they hit someone. Big, loud, and slow. The special attack is what the sign warned you about."
+hint = "What is this string for?"
+use_text = "Light it"
+special_text = "Demolition"
+ground_height = 0.6
+recoil = 0.3
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Stick0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 5.972e-05, 0.125, -0.18)
+mesh = SubResource("mesh1")
+
+[node name="Stick1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.06515, 0.01284, -0.18)
+mesh = SubResource("mesh2")
+
+[node name="Stick2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.06459, 0.01188, -0.18)
+mesh = SubResource("mesh3")
+
+[node name="BandA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.05, -0.08)
+mesh = SubResource("mesh5")
+
+[node name="BandB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.05, -0.28)
+mesh = SubResource("mesh6")
+
+[node name="Fuse" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6428, 0.766, 0, -0.766, 0.6428, 0, 0.14, -0.42)
+mesh = SubResource("mesh8")
+
+[node name="Spark" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.5)
+mesh = SubResource("mesh10")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.02)
+mesh = SubResource("mesh12")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 17.0
+damage = 50
+attack_range = 40.0
+arc = 8.0
+windup = 0.06
+cooldown = 1.0
+knockback = 9.0
+explosion_radius = 3.3
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+projectile_scene = ExtResource("5")
+speed = 13.0
+damage = 44
+attack_range = 40.0
+arc = 8.0
+windup = 0.12
+cooldown = 6.0
+knockback = 9.0
+explosion_radius = 3.3
+count = 6
+spread = 360.0

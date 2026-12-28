@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://1lpm2t4halh7"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dnboqrklwsnro" path="res://scenes/projectiles/odd/blueberry.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://dnboqrklwsnro" path="res://scenes/projectiles/odd/blueberry.tscn" id="5"]
+[ext_resource type="Script" uid="uid://c5bv5a353caki" path="res://scripts/items/effects/burst_effect.gd" id="6"]
+[ext_resource type="Resource" uid="uid://cr4ylod3odaxy" path="res://resources/sounds/launch.tres" id="snd_launch"]
+[ext_resource type="Resource" uid="uid://cjnm3wp3mjeec" path="res://resources/sounds/mystic.tres" id="snd_mystic"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.11, 0.102, 0.353, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.11, 0.102, 0.353, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.18
+height = 0.36
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0, 0, 0.0314, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.478, 0.416, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.478, 0.416, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="TorusMesh" id="mesh5"]
+material = SubResource("mat2")
+inner_radius = 0.22
+outer_radius = 0.31
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat3")
+top_radius = 0.03
+bottom_radius = 0.035
+height = 0.35
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.365, 0.659, 0.263, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat4")
+radius = 0.1
+height = 0.2
+radial_segments = 20
+rings = 10
+
+[node name="BlackHoleBlueberry" type="Node3D"]
+script = ExtResource("1")
+item_name = "Black Hole Blueberry"
+description = "A slow berry that pulls everyone towards it. The special attack is a big one that hardly moves, and then collapses."
+hint = "Do not eat"
+use_text = "Roll"
+special_text = "Collapse"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Berry" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.25)
+mesh = SubResource("mesh1")
+
+[node name="Core" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.38)
+mesh = SubResource("mesh3")
+
+[node name="DiskA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.4226, -0.9063, 0, 0.9063, 0.4226, 0, 0.05, -0.25)
+mesh = SubResource("mesh5")
+
+[node name="Twig" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("mesh7")
+
+[node name="Leaf" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1.2, 0, 0, 0, 0.2, 0, 0, 0, 0.7, 0.1, 0.12, -0.05)
+mesh = SubResource("mesh9")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 9.0
+damage = 38
+attack_range = 18.0
+arc = 8.0
+windup = 0.06
+cooldown = 0.9
+knockback = 0.0
+pierce = 99
+sound = ExtResource("snd_launch")
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+projectile_scene = ExtResource("5")
+speed = 2.2
+damage = 34
+attack_range = 9.0
+arc = 8.0
+windup = 0.15
+cooldown = 7.0
+knockback = 0.0
+pierce = 99
+sound = ExtResource("snd_mystic")
+
+[node name="BurstEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("6")
+moment = 3
+radius = 4.5
+damage_share = 1.5
+knockback = 16.0
+color = Color(0.478, 0.416, 1, 1)

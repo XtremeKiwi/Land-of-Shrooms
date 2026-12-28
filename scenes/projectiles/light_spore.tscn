@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://csjxtp58g4ths"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.24
+height = 0.48
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.949, 0.753, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.949, 0.753, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.26
+outer_radius = 0.32
+rings = 20
+ring_segments = 8
+
+[node name="LightSpore" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.28
+tumble = 0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Spore" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Halo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0, 0)
+mesh = SubResource("mesh3")

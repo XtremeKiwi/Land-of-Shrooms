@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://h6hkjcvt3nk8"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://duejujfre0pgv" path="res://scripts/passives/actions/beam_action.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.91, 0.973, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.91, 0.973, 1, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0
+bottom_radius = 0.07
+height = 0.12
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.827, 0.416, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.07
+outer_radius = 0.095
+rings = 20
+ring_segments = 8
+
+[node name="PrismLens" type="Node3D"]
+script = ExtResource("1")
+kind = "Prism Lens"
+description = "Hits collect light, and then it shoots out"
+color = Color(1, 0.827, 0.416, 1)
+joint = "Body"
+trigger = 0
+every = 6.0
+pause = 1.0
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.27)
+
+[node name="Prism" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="Ring" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("mesh3")
+
+[node name="BeamAction" type="Node" parent="."]
+script = ExtResource("2")
+damage = 13.0
+damage_per_level = 5.0
+color = Color(1, 0.878, 0.541, 1)

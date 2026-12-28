@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dqodhhn7ny3ic"]
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+albedo_color = Color(1, 0.78, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.1, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("glow")
+radius = 0.085
+height = 0.17
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="trail_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.6, 0.12, 0.45)
+
+[sub_resource type="SphereMesh" id="trail_ball"]
+material = SubResource("trail_mat")
+radius = 0.06
+height = 0.12
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.05), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Firefly" type="Node3D"]
+physics_interpolation_mode = 2
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ball")
+
+[node name="Trail" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 12
+lifetime = 0.4
+mesh = SubResource("trail_ball")
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.1
+scale_amount_curve = SubResource("shrink")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.82, 0.35, 1)
+light_energy = 0.5
+omni_range = 2.2

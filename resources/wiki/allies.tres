@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://btdxr0qg1ktlx"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="Script" uid="uid://bq3n1bikubrs3" path="res://scripts/wiki/wiki_page.gd" id="p"]
+[ext_resource type="PackedScene" uid="uid://dujnlitn1rg6" path="res://scenes/npcs/neutral_mob.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://bguqrf3gkh7st" path="res://scenes/npcs/shopkeeper.tscn" id="10"]
+[ext_resource type="Resource" uid="uid://prpiy1p31i5c" path="res://resources/loot/companion_pool.tres" id="1"]
+[ext_resource type="Script" uid="uid://h4ev8std7axy" path="res://scripts/loot/loot_pool.gd" id="l"]
+
+[sub_resource type="Resource" id="page0"]
+script = ExtResource("p")
+title = "Shopkeeper"
+text = "Sells two weapons, a powerup, a passive item and health. Always happy to see gold."
+scene = ExtResource("10")
+
+[resource]
+script = ExtResource("c")
+title = "Allies"
+creatures = Array[PackedScene]([ExtResource("9")])
+pools = Array[ExtResource("l")]([ExtResource("1")])
+pages = Array[ExtResource("p")]([SubResource("page0")])

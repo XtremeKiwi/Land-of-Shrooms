@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://bw75gse4u1o7p"]
+
+[ext_resource type="Script" uid="uid://bblhiy3tavwpn" path="res://scripts/items/melee_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://8g2tvacg4ist" path="res://scripts/components/repeat_attack_component.gd" id="2"]
+[ext_resource type="Script" uid="uid://bsbejde835jp4" path="res://scripts/items/effects/power_rule.gd" id="3"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
+[ext_resource type="Script" uid="uid://n17ji765s6ht" path="res://scripts/items/effects/heal_effect.gd" id="5"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.42, 0.29, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.2
+height = 0.4
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.847, 0.604, 0.541, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh3"]
+material = SubResource("mat1")
+radius = 0.11
+height = 0.22
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.49, 0.353, 0.259, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.075
+height = 0.15
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(1, 0.941, 0.847, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+material = SubResource("mat3")
+top_radius = 0
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh8"]
+material = SubResource("mat2")
+radius = 0.075
+height = 0.15
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="mesh9"]
+material = SubResource("mat3")
+top_radius = 0
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat2")
+radius = 0.075
+height = 0.15
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="mesh11"]
+material = SubResource("mat3")
+top_radius = 0
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh12"]
+material = SubResource("mat2")
+radius = 0.075
+height = 0.15
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="mesh13"]
+material = SubResource("mat3")
+top_radius = 0
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.29, 0.2, 0.141, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh15"]
+material = SubResource("mat4")
+inner_radius = 0.12
+outer_radius = 0.18
+rings = 20
+ring_segments = 8
+
+[node name="CaveBearClaw" type="Node3D"]
+script = ExtResource("1")
+item_name = "Cave Bear Claw"
+description = "Three scratches in a row, and the less health you have, the wilder they get. The special attack is a hug that heals you."
+hint = "Found it like this"
+use_text = "Scratch"
+special_text = "Bear hug"
+ground_height = 0.0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Paw" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("mesh1")
+
+[node name="Pad" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.12, -0.14)
+mesh = SubResource("mesh3")
+
+[node name="Toe0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.32, -0.03)
+mesh = SubResource("mesh5")
+
+[node name="Claw0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, -0.14, 0.48, -0.08)
+mesh = SubResource("mesh7")
+
+[node name="Toe1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.047, 0.32, -0.03)
+mesh = SubResource("mesh8")
+
+[node name="Claw1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, -0.047, 0.48, -0.08)
+mesh = SubResource("mesh9")
+
+[node name="Toe2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046, 0.32, -0.03)
+mesh = SubResource("mesh10")
+
+[node name="Claw2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, 0.046, 0.48, -0.08)
+mesh = SubResource("mesh11")
+
+[node name="Toe3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.139, 0.32, -0.03)
+mesh = SubResource("mesh12")
+
+[node name="Claw3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, 0.139, 0.48, -0.08)
+mesh = SubResource("mesh13")
+
+[node name="Cuff" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("mesh15")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+damage = 11
+attack_range = 2.4
+arc = 100.0
+windup = 0.05
+cooldown = 0.55
+knockback = 2.0
+hits = 3
+interval = 0.1
+
+[node name="PowerRule" type="Node" parent="AttackComponent"]
+script = ExtResource("3")
+depends_on = 0
+lowest = 1.0
+highest = 2.4
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+damage = 44
+attack_range = 3.0
+arc = 360.0
+windup = 0.2
+cooldown = 5.0
+knockback = 2.0
+
+[node name="HealEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("5")
+moment = 1
+amount = 4

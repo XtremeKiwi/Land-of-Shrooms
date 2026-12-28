@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b64epw542aecn"]
+
+[ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
+[ext_resource type="Script" uid="uid://ddsae7w4flnuu" path="res://scripts/passives/actions/status_action.gd" id="2"]
+[ext_resource type="Resource" uid="uid://blsfy6yjqxmyo" path="res://resources/status/hasty.tres" id="3"]
+[ext_resource type="Script" uid="uid://c3lhijnlep72d" path="res://scripts/passives/actions/recharge_action.gd" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.427, 0.459, 0.486, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.09
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.478, 0.69, 1, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.478, 0.69, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("mat1")
+size = Vector3(0.015, 0.09, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh4"]
+material = SubResource("mat1")
+size = Vector3(0.015, 0.06, 0.02)
+
+[node name="RuneStone" type="Node3D"]
+script = ExtResource("1")
+kind = "Rune Stone"
+description = "Using your ability makes you fast and your special attack ready sooner"
+color = Color(0.478, 0.69, 1, 1)
+joint = "Body/CapJoint"
+trigger = 10
+every = 1.0
+
+[node name="Looks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.237, 0.32, 0.199)
+
+[node name="Stone" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 0.6, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="RuneA" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 0, 0, 1, -0.015, 0, -0.055)
+mesh = SubResource("mesh3")
+
+[node name="RuneB" type="MeshInstance3D" parent="Looks"]
+transform = Transform3D(0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0, 1, 0.015, 0.015, -0.055)
+mesh = SubResource("mesh4")
+
+[node name="StatusAction" type="Node" parent="."]
+script = ExtResource("2")
+status = ExtResource("3")
+on_user = true
+
+[node name="RechargeAction" type="Node" parent="."]
+script = ExtResource("4")
+seconds = 1.5
+seconds_per_level = 0.5

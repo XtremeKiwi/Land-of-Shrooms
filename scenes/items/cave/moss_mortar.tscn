@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://dn5pjkqk0g7iw"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dcmjkrq8xf6b" path="res://scenes/projectiles/cave/moss_ball.tscn" id="3"]
+[ext_resource type="Script" uid="uid://byj3is25utpcw" path="res://scripts/items/effects/zone_effect.gd" id="4"]
+[ext_resource type="Script" uid="uid://4y8ljnhsobv8" path="res://scripts/components/trigger_attack_component.gd" id="5"]
+[ext_resource type="Resource" uid="uid://dctn6uxiciwnq" path="res://resources/status/sticky.tres" id="6"]
+[ext_resource type="Script" uid="uid://byj3is25utpcw" path="res://scripts/items/effects/zone_effect.gd" id="7"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.722, 0.408, 0.227, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("mat0")
+top_radius = 0.17
+bottom_radius = 0.12
+height = 0.3
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.847, 0.541, 0.353, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.13
+outer_radius = 0.19
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.384, 0.659, 0.29, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.14
+height = 0.28
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.486, 0.784, 0.361, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat3")
+radius = 0.07
+height = 0.14
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(1, 0.541, 0.816, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.541, 0.816, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat4")
+radius = 0.04
+height = 0.08
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+albedo_color = Color(0.478, 0.322, 0.188, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh11"]
+material = SubResource("mat5")
+size = Vector3(0.07, 0.2, 0.09)
+
+[node name="MossMortar" type="Node3D"]
+script = ExtResource("1")
+item_name = "Moss Mortar"
+description = "Balls of moss that heal you and your friends where they land, and hurt enemies there. The special attack makes a big lawn right here."
+hint = "Good for the garden"
+use_text = "Plop"
+special_text = "Lawn party"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Pot" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 0.05, -0.24)
+mesh = SubResource("mesh1")
+
+[node name="Rim" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.866, -0.5, 0, 0.5, 0.866, 0, 0.13, -0.37)
+mesh = SubResource("mesh3")
+
+[node name="Moss" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.37)
+mesh = SubResource("mesh5")
+
+[node name="Tuft" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.22, -0.4)
+mesh = SubResource("mesh7")
+
+[node name="Bloom" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.27, -0.4)
+mesh = SubResource("mesh9")
+
+[node name="Grip" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.02)
+mesh = SubResource("mesh11")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 18.0
+damage = 13
+attack_range = 34.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.62
+knockback = 3.0
+
+[node name="ZoneEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("4")
+moment = 3
+radius = 2.3
+duration = 3.5
+damage_share = 0.5
+heal_per_second = 4.0
+color = Color(0.486, 0.784, 0.361, 1)
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+damage = 26
+windup = 0.15
+cooldown = 8.0
+
+[node name="ZoneEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("7")
+moment = 0
+radius = 5.0
+duration = 6.0
+damage_share = 0.7
+heal_per_second = 7.0
+status = ExtResource("6")
+color = Color(0.486, 0.784, 0.361, 1)

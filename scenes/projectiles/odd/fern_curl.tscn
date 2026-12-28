@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bfq5x52dkdc1r"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+[ext_resource type="Script" uid="uid://gl0odjxbf4qh" path="res://scripts/projectiles/motions/wave_motion.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.435, 0.812, 0.29, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.435, 0.812, 0.29, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="TorusMesh" id="mesh1"]
+material = SubResource("mat0")
+inner_radius = 0.09
+outer_radius = 0.15
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.718, 0.941, 0.478, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.718, 0.941, 0.478, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("mat1")
+inner_radius = 0.03
+outer_radius = 0.07
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.31, 0.604, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+material = SubResource("mat2")
+top_radius = 0.0
+bottom_radius = 0.04
+height = 0.35
+radial_segments = 16
+rings = 1
+
+[node name="FernCurl" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.2
+tumble = 0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="CurlA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh1")
+
+[node name="CurlB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh3")
+
+[node name="Tail" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.02, 0.28)
+mesh = SubResource("mesh5")
+
+[node name="WaveMotion" type="Node" parent="."]
+script = ExtResource("2")
+angle = 48.0
+frequency = 2.2
+is_spiral = true
+alternates = true

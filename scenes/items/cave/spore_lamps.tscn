@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://b6twub7uiturk"]
+
+[ext_resource type="Script" uid="uid://ctfs412pycfcv" path="res://scripts/items/ranged_weapon.gd" id="1"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://drba470bep23a" path="res://scenes/projectiles/cave/spore_mine.tscn" id="3"]
+[ext_resource type="Resource" uid="uid://dl7eo321eo4k2" path="res://resources/status/poison.tres" id="4"]
+[ext_resource type="Script" uid="uid://byj3is25utpcw" path="res://scripts/items/effects/zone_effect.gd" id="5"]
+[ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://drba470bep23a" path="res://scenes/projectiles/cave/spore_mine.tscn" id="7"]
+[ext_resource type="Resource" uid="uid://dl7eo321eo4k2" path="res://resources/status/poison.tres" id="8"]
+[ext_resource type="Script" uid="uid://byj3is25utpcw" path="res://scripts/items/effects/zone_effect.gd" id="9"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.416, 0.29, 0.204, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="mesh1"]
+material = SubResource("mat0")
+radius = 0.16
+height = 0.32
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.953, 0.902, 0.812, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("mat1")
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.541, 0.29, 0.847, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.541, 0.29, 0.847, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="SphereMesh" id="mesh5"]
+material = SubResource("mat2")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.847, 1, 0.478, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.847, 1, 0.478, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="mesh7"]
+material = SubResource("mat3")
+radius = 0.022
+height = 0.044
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+material = SubResource("mat1")
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh9"]
+material = SubResource("mat2")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh10"]
+material = SubResource("mat3")
+radius = 0.022
+height = 0.044
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="mesh11"]
+material = SubResource("mat1")
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh12"]
+material = SubResource("mat2")
+radius = 0.08
+height = 0.16
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="mesh13"]
+material = SubResource("mat3")
+radius = 0.022
+height = 0.044
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(1, 0.827, 0.416, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="mesh15"]
+material = SubResource("mat4")
+inner_radius = 0.09
+outer_radius = 0.14
+rings = 20
+ring_segments = 8
+
+[node name="SporeLamps" type="Node3D"]
+script = ExtResource("1")
+item_name = "Spore Lamps"
+description = "Small glowing mushrooms that wait on the ground until somebody comes close, and then burst into poison. The special attack plants nine."
+hint = "Please do not step on them"
+use_text = "Plant"
+special_text = "Glowing field"
+ground_height = 0.6
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Bag" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1.1, 0, 0, -0.14)
+mesh = SubResource("mesh1")
+
+[node name="Stem0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.15, -0.18)
+mesh = SubResource("mesh3")
+
+[node name="Cap0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, -0.08, 0.23, -0.18)
+mesh = SubResource("mesh5")
+
+[node name="Dot0" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.27, -0.21)
+mesh = SubResource("mesh7")
+
+[node name="Stem1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.23)
+mesh = SubResource("mesh8")
+
+[node name="Cap1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0, 0.23, -0.23)
+mesh = SubResource("mesh9")
+
+[node name="Dot1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.26)
+mesh = SubResource("mesh10")
+
+[node name="Stem2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.15, -0.18)
+mesh = SubResource("mesh11")
+
+[node name="Cap2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.08, 0.23, -0.18)
+mesh = SubResource("mesh12")
+
+[node name="Dot2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.27, -0.21)
+mesh = SubResource("mesh13")
+
+[node name="Tie" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.15)
+mesh = SubResource("mesh15")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+font_size = 60
+outline_size = 18
+
+[node name="AttackComponent" type="Node" parent="."]
+script = ExtResource("2")
+projectile_scene = ExtResource("3")
+speed = 13.0
+damage = 16
+attack_range = 60.0
+arc = 8.0
+windup = 0.05
+cooldown = 0.62
+knockback = 5.0
+explosion_radius = 2.3
+
+[node name="ZoneEffect" type="Node" parent="AttackComponent"]
+script = ExtResource("5")
+moment = 3
+radius = 2.2
+duration = 3.0
+damage_share = 0.4
+status = ExtResource("4")
+color = Color(0.659, 0.878, 0.29, 1)
+
+[node name="SpecialAttackComponent" type="Node" parent="."]
+script = ExtResource("6")
+projectile_scene = ExtResource("7")
+speed = 7.0
+damage = 28
+attack_range = 60.0
+arc = 8.0
+windup = 0.1
+cooldown = 7.0
+knockback = 5.0
+explosion_radius = 2.4
+count = 9
+spread = 360.0
+
+[node name="ZoneEffect" type="Node" parent="SpecialAttackComponent"]
+script = ExtResource("9")
+moment = 3
+radius = 2.2
+duration = 3.0
+damage_share = 0.4
+status = ExtResource("8")
+color = Color(0.659, 0.878, 0.29, 1)
