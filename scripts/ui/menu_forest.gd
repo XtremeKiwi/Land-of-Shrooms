@@ -23,6 +23,7 @@ func _ready() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	var data := RoomData.new()
+	data.theme = LevelRoster.get_theme(0)
 	# This kind has no trees in the middle that could stand in front of the camera.
 	data.type = RoomData.Type.SECRET
 	data.shape = RoomShape.create(RoomData.Type.REST, RoomData.DIRECTIONS, rng)

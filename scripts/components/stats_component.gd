@@ -47,11 +47,3 @@ func add(stat: Stat, amount: float) -> void:
 ## The bonus on a stat in words, also when it is still zero.
 func get_text(stat: Stat) -> String:
 	return describe(stat, _bonuses.get(stat, 0.0)).get_slice(" " + STAT_NAMES[stat], 0)
-
-
-## One line for each bonus.
-func get_summary() -> PackedStringArray:
-	var lines := PackedStringArray()
-	for stat in _bonuses:
-		lines.append(describe(stat, _bonuses[stat]))
-	return lines

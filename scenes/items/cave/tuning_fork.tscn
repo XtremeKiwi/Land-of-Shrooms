@@ -8,73 +8,7 @@
 [ext_resource type="Script" uid="uid://6tqo65e8535n" path="res://scripts/items/effects/chain_effect.gd" id="6"]
 [ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="7"]
 [ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="8"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.875, 0.988, 1, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.035
-bottom_radius = 0.04025
-height = 0.4
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.498, 0.91, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.498, 0.91, 1, 1)
-emission_energy_multiplier = 0.8
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.07
-height = 0.14
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.875, 0.988, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.875, 0.988, 1, 1)
-emission_energy_multiplier = 0.5
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat2")
-top_radius = 0.03
-bottom_radius = 0.04
-height = 0.62
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat2")
-top_radius = 0.03
-bottom_radius = 0.04
-height = 0.62
-radial_segments = 16
-rings = 1
-
-[sub_resource type="BoxMesh" id="mesh7"]
-material = SubResource("mat2")
-size = Vector3(0.26, 0.06, 0.06)
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.498, 0.91, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.498, 0.91, 1, 1)
-emission_energy_multiplier = 1.5
-
-[sub_resource type="TorusMesh" id="mesh9"]
-material = SubResource("mat3")
-inner_radius = 0.16
-outer_radius = 0.18
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/tuning_fork.res" id="mesh_item"]
 
 [node name="TuningFork" type="Node3D"]
 script = ExtResource("1")
@@ -87,29 +21,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Joint" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-mesh = SubResource("mesh3")
-
-[node name="ProngL" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.6, 0)
-mesh = SubResource("mesh5")
-
-[node name="ProngR" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.6, 0)
-mesh = SubResource("mesh6")
-
-[node name="Bridge" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0)
-mesh = SubResource("mesh7")
-
-[node name="Hum" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

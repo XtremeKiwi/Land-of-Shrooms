@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://2qbgkjysgv64"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bmxa20170g6rr" path="res://scripts/npcs/deep/sporeling.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/sporeling/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/sporeling/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/sporeling/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/sporeling/leg_right.res" id="mesh_leg_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.22
+height = 0.55
+
+[node name="Sporeling" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Sporeling"
+description = "One of the children of a Broodcap. Small, quick and just as angry as its mother."
+gold = 1
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.13, 0)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.13, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 17
+
+[node name="MovementComponent" parent="."]
+walk_speed = 3.2
+sprint_speed = 6.8
+turn_speed = 12.0
+knockback_multiplier = 1.5
+
+[node name="AttackComponent" parent="."]
+damage = 9
+attack_range = 1.3
+windup = 0.22
+cooldown = 0.8
+knockback = 3.0
+
+[node name="BodyAnimationComponent" parent="."]
+stride = 0.5
+leg_swing = 50.0

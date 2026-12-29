@@ -18,6 +18,12 @@ var _freezes := 0
 @onready var model: Node3D = $Model
 
 
+## Before any script looks for its nodes.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_SCENE_INSTANTIATED:
+		ModelMerger.merge(self)
+
+
 func _ready() -> void:
 	health.died.connect(_die)
 

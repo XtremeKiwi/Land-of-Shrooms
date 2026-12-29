@@ -93,9 +93,7 @@ func _crouch(time: float) -> void:
 
 ## Aims at where the target will be. The ring shows where it comes down.
 func _leap(target: Node3D) -> void:
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * 0.45
+	var spot := WorldQuery.predict_spot(target, 0.45)
 	var way := (spot - global_position).limit_length(maximum_leap)
 	_air_time = 0.0
 	_go(State.LEAPING, 0.0)
@@ -107,9 +105,8 @@ func _leap(target: Node3D) -> void:
 func _warn_of_landing(spot: Vector3) -> void:
 	var marker := Node3D.new()
 	get_parent().add_child(marker)
-	var ground: Variant = WorldQuery.find_ground(marker, spot + Vector3.UP * 2.0)
-	marker.global_position = ground if ground != null else spot
-	Shockwave.spawn(marker, slam.attack_range, WARNING_COLOR, 0.12, 0.85, false)
+	marker.global_position = WorldQuery.to_ground(marker, spot, 2.0)
+	Shockwave.announce(marker, slam.attack_range, 0.85)
 	marker.create_tween().tween_callback(marker.queue_free).set_delay(1.2)
 
 
@@ -132,7 +129,7 @@ func _land(target: Node3D) -> void:
 func _aim_tongue(target: Node3D) -> void:
 	_direction = chasing.direction_to(target)
 	movement.face(_direction)
-	Rope.flash(self, mouth.global_position, _get_tongue_end(), WARNING_COLOR, tongue_warning)
+	Rope.flash(self, mouth.global_position, _get_tongue_end(), Shockwave.WARNING_COLOR, tongue_warning)
 	_go(State.LICKING, tongue_warning * (1.0 - 0.15 * phase))
 
 
@@ -181,7 +178,7 @@ func _show_tongue(end: Vector3) -> void:
 ## There is just enough time to dodge.
 func _bite(target: Node3D) -> void:
 	attack.attack(self, chasing.direction_to(target))
-	Shockwave.spawn(self, attack.attack_range, WARNING_COLOR, 0.1, attack.windup, false)
+	Shockwave.announce(self, attack.attack_range, attack.windup)
 	_go(State.BITING, attack.windup + 0.35)
 
 
@@ -190,14 +187,13 @@ func _bite(target: Node3D) -> void:
 ## One blob falls where the target is going. Every one leaves a puddle.
 func _spit(target: Node3D) -> void:
 	volley.attack_started.emit()
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * 0.7
+	var spot := WorldQuery.predict_spot(target, 0.7)
 	for i in 3 + 2 * phase:
 		var offset := Vector3.ZERO if i == 0 else Vector3(randf_range(-6.0, 6.0), 0.0, randf_range(-6.0, 6.0))
 		var delay := 0.95 + 0.1 * i
 		FallingBlob.drop(self, spot + offset, slime_radius, _scale_damage(slime_damage), delay, SLIME_COLOR, attack.target_group)
-		create_tween().tween_callback(GroundZone.spawn_hostile.bind(self, spot + offset, slime_radius * 0.9, slime_time, SLIME_COLOR, _scale_damage(3))).set_delay(delay)
+		create_tween().tween_callback(GroundZone.spawn_hostile.bind(self, spot + offset, slime_radius * 0.9, slime_time,
+				SLIME_COLOR, _scale_damage(3))).set_delay(delay)
 	_go(State.BITING, 0.7)
 
 

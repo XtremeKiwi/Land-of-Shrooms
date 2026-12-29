@@ -32,6 +32,20 @@ static func find_ground(source: Node3D, point: Vector3, depth := 50.0) -> Varian
 	return null
 
 
+## The ground at a spot. The search starts this much above it. Without any ground it is the spot itself.
+static func to_ground(source: Node3D, spot: Vector3, above := 3.0) -> Vector3:
+	var ground: Variant = find_ground(source, spot + Vector3.UP * above)
+	return ground if ground != null else spot
+
+
+## Where someone will be soon if they keep walking like now.
+static func predict_spot(target: Node3D, seconds: float) -> Vector3:
+	var body := target as CharacterBody3D
+	if body == null:
+		return target.global_position
+	return target.global_position + Vector3(body.velocity.x, 0.0, body.velocity.z) * seconds
+
+
 ## Returns the direction away from the surface that a ball touches, or Vector3.ZERO.
 ## Creatures do not count.
 static func find_normal(source: Node3D, center: Vector3, radius: float) -> Vector3:

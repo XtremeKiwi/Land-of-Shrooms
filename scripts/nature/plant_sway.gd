@@ -72,6 +72,8 @@ func _find_nearest(player: Node3D) -> Array[Node3D]:
 		for creature: Node3D in get_tree().get_nodes_in_group(group):
 			if creature is CollisionObject3D and creature.global_position.distance_to(player.global_position) < MAX_DISTANCE:
 				found.append(creature)
+	if found.size() <= MAX_WALKERS:
+		return found
 	found.sort_custom(func(a: Node3D, b: Node3D) -> bool:
 		return a.global_position.distance_squared_to(player.global_position) < b.global_position.distance_squared_to(player.global_position))
 	return found.slice(0, MAX_WALKERS)

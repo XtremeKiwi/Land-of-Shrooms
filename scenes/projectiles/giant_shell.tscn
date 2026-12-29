@@ -1,46 +1,7 @@
 [gd_scene format=3 uid="uid://byji1mwx0cbng"]
 
 [ext_resource type="Script" uid="uid://dg0qgys1e75sk" path="res://scripts/projectiles/bouncing_projectile.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.722, 0.353, 0.478, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.75
-height = 1.5
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.353, 0.141, 0.251, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.41250000000000003
-outer_radius = 0.6375
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat1")
-inner_radius = 0.41250000000000003
-outer_radius = 0.6375
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.91, 0.851, 0.659, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.30000000000000004
-height = 0.6000000000000001
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_giant_shell.res" id="mesh_shot_giant_shell"]
 
 [node name="GiantShell" type="Node3D"]
 physics_interpolation_mode = 1
@@ -53,18 +14,5 @@ seek_distance = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Shell" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Swirl" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.465, 0, 0)
-mesh = SubResource("mesh3")
-
-[node name="Swirl2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.465, 0, 0)
-mesh = SubResource("mesh4")
-
-[node name="Head" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -0.5625)
-mesh = SubResource("mesh6")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_giant_shell")

@@ -1,0 +1,146 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://chsdtki6r3k87"
+path="res://.godot/imported/silkweaver.glb-5aa31b72c82b2f674740c9b59c8912c6.scn"
+
+[deps]
+
+source_file="res://resources/models/enemies/silkweaver/silkweaver.glb"
+dest_files=["res://.godot/imported/silkweaver.glb-5aa31b72c82b2f674740c9b59c8912c6.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/enemies/silkweaver/silkweaver_painted.tres",
+"use_external/path": "uid://bjordr7apkkba"
+}
+},
+"meshes": {
+"silkweaver_BackLegLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/back_leg_left.res",
+"save_to_file/path": "uid://cxcx17gcmvtxx"
+},
+"silkweaver_BackLegRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/back_leg_right.res",
+"save_to_file/path": "uid://dcj3tpxi3d0pm"
+},
+"silkweaver_Body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/body.res",
+"save_to_file/path": "uid://b00jcndsri1ye"
+},
+"silkweaver_CapJoint": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/cap_joint.res",
+"save_to_file/path": "uid://c0md7hbqiysd1"
+},
+"silkweaver_Extra2Left": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/extra2_left.res",
+"save_to_file/path": "uid://dxr8pfqyugsj6"
+},
+"silkweaver_Extra2Right": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/extra2_right.res",
+"save_to_file/path": "uid://b17euq1pf5pai"
+},
+"silkweaver_Extra3Left": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/extra3_left.res",
+"save_to_file/path": "uid://dglsa2ynoegce"
+},
+"silkweaver_Extra3Right": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/extra3_right.res",
+"save_to_file/path": "uid://drijhf5q1xula"
+},
+"silkweaver_LegLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/leg_left.res",
+"save_to_file/path": "uid://b4aeanitdiov3"
+},
+"silkweaver_LegRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/silkweaver/leg_right.res",
+"save_to_file/path": "uid://cbw5at0bueuxf"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

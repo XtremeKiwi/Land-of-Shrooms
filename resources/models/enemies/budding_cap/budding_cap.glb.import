@@ -1,0 +1,110 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://fr85kha8h1dp"
+path="res://.godot/imported/budding_cap.glb-55a082b819e5f037d8c88ab7243d6dd8.scn"
+
+[deps]
+
+source_file="res://resources/models/enemies/budding_cap/budding_cap.glb"
+dest_files=["res://.godot/imported/budding_cap.glb-55a082b819e5f037d8c88ab7243d6dd8.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/enemies/budding_cap/budding_cap_painted.tres",
+"use_external/path": "uid://bdnqgrl1det1x"
+}
+},
+"meshes": {
+"budding_cap_ArmLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/budding_cap/arm_left.res",
+"save_to_file/path": "uid://cvsg1qmw46wl"
+},
+"budding_cap_ArmRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/budding_cap/arm_right.res",
+"save_to_file/path": "uid://ckd5n7jb8lsk6"
+},
+"budding_cap_Body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/budding_cap/body.res",
+"save_to_file/path": "uid://behj2dvqoti5p"
+},
+"budding_cap_CapJoint": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/budding_cap/cap_joint.res",
+"save_to_file/path": "uid://cddcu1x6sww8t"
+},
+"budding_cap_LegLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/budding_cap/leg_left.res",
+"save_to_file/path": "uid://7ob4gl06clju"
+},
+"budding_cap_LegRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/budding_cap/leg_right.res",
+"save_to_file/path": "uid://cbfplsvn0p5v7"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cbpywmq0hs8wh" path="res://scripts/powerups/powerup_pickup.gd" id="1"]
 
-[sub_resource type="PrismMesh" id="gem_mesh"]
-size = Vector3(0.4, 0.35, 0.4)
-
 [sub_resource type="SphereShape3D" id="shape"]
 radius = 0.6
+
+[sub_resource type="TorusMesh" id="ring"]
+inner_radius = 0.55
+outer_radius = 0.62
+rings = 32
+ring_segments = 6
 
 [node name="PowerupPickup" type="Area3D"]
 script = ExtResource("1")
@@ -16,13 +19,12 @@ spin_speed = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("shape")
 
-[node name="Gem" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("gem_mesh")
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("ring")
 
-[node name="GemBottom" type="MeshInstance3D" parent="Gem"]
-transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -0.35, 0)
-mesh = SubResource("gem_mesh")
+[node name="Shape" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0.8, 0)
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

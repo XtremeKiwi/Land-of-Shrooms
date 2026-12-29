@@ -5,73 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dyol634r6g71i" path="res://scenes/projectiles/cave/ammonite.tscn" id="3"]
 [ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="4"]
 [ext_resource type="PackedScene" uid="uid://dyol634r6g71i" path="res://scenes/projectiles/cave/ammonite.tscn" id="5"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.847, 0.706, 0.541, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.22
-height = 0.44
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.541, 0.353, 0.227, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.05
-outer_radius = 0.08
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat1")
-inner_radius = 0.1
-outer_radius = 0.13
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh5"]
-material = SubResource("mat1")
-inner_radius = 0.15000000000000002
-outer_radius = 0.18
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.788, 0.824, 0.863, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat2")
-top_radius = 0.02
-bottom_radius = 0.02
-height = 0.2
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.878, 0.251, 0.184, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat3")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh11"]
-material = SubResource("mat4")
-size = Vector3(0.07, 0.2, 0.09)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/ammonite_spinner.res" id="mesh_item"]
 
 [node name="AmmoniteSpinner" type="Node3D"]
 script = ExtResource("1")
@@ -84,33 +18,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Shell" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.25)
-mesh = SubResource("mesh1")
-
-[node name="Ring0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -7.6, 0, 1, 0, 0, 0, 0, 1, 0, 0.08, -0.25)
-mesh = SubResource("mesh3")
-
-[node name="Ring1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -7, 0, 1, 0, 0, 0, 0, 1, 0, 0.08, -0.25)
-mesh = SubResource("mesh4")
-
-[node name="Ring2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -5, 0, 1, 0, 0, 0, 0, 1, 0, 0.08, -0.25)
-mesh = SubResource("mesh5")
-
-[node name="Crank" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.13, 0.08, -0.25)
-mesh = SubResource("mesh7")
-
-[node name="Knob" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.08, -0.25)
-mesh = SubResource("mesh9")
-
-[node name="Grip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -0.08)
-mesh = SubResource("mesh11")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

@@ -17,8 +17,7 @@ var _time_to_strike := 0.3
 func gather(attacker: Node3D, spot: Vector3, damage: int) -> void:
 	_attacker = attacker
 	_damage = damage
-	var ground: Variant = WorldQuery.find_ground(self, spot)
-	global_position = (ground if ground != null else spot) + Vector3.UP * height
+	global_position = WorldQuery.to_ground(self, spot, 0.0) + Vector3.UP * height
 	scale = Vector3.ONE * 0.1
 	create_tween().tween_property(self, "scale", Vector3.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 

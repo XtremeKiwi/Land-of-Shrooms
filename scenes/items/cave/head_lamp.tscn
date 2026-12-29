@@ -8,60 +8,7 @@
 [ext_resource type="Script" uid="uid://bo6rg3u7xieu5" path="res://scripts/items/effects/beam_effect.gd" id="6"]
 [ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="7"]
 [ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="8"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(1, 0.784, 0.227, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.19
-height = 0.38
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.878, 0.659, 0.165, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh3"]
-material = SubResource("mat1")
-size = Vector3(0.36, 0.03, 0.44)
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.29, 0.29, 0.329, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat2")
-top_radius = 0.09
-bottom_radius = 0.07
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.984, 0.878, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.984, 0.878, 1)
-emission_energy_multiplier = 3
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat3")
-top_radius = 0.07
-bottom_radius = 0.07
-height = 0.03
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh9"]
-material = SubResource("mat4")
-size = Vector3(0.07, 0.2, 0.09)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/head_lamp.res" id="mesh_item"]
 
 [node name="HeadLamp" type="Node3D"]
 script = ExtResource("1")
@@ -74,25 +21,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Helmet" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1.15, 0, 0.08, -0.1)
-mesh = SubResource("mesh1")
-
-[node name="Brim" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14)
-mesh = SubResource("mesh3")
-
-[node name="Lamp" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.1, -0.34)
-mesh = SubResource("mesh5")
-
-[node name="Light" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.1, -0.41)
-mesh = SubResource("mesh7")
-
-[node name="Grip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, -0.05)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

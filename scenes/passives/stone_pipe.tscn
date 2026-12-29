@@ -3,34 +3,7 @@
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://c6jqbab6c5nby" path="res://scripts/passives/actions/shot_action.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://cw7ks4xj4huo8" path="res://scenes/projectiles/cave/echo.tscn" id="3"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.659, 0.698, 0.745, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.018
-bottom_radius = 0.022
-height = 0.14
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh2"]
-material = SubResource("mat0")
-top_radius = 0.018
-bottom_radius = 0.022
-height = 0.18000000000000002
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat0")
-top_radius = 0.018
-bottom_radius = 0.022
-height = 0.22000000000000003
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/stone_pipe.res" id="mesh_item"]
 
 [node name="StonePipe" type="Node3D"]
 script = ExtResource("1")
@@ -45,17 +18,8 @@ pause = 1.5
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.191, 0.6, -0.11)
 
-[node name="Pipe0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Pipe1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
-mesh = SubResource("mesh2")
-
-[node name="Pipe2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0.04, 0)
-mesh = SubResource("mesh3")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="ShotAction" type="Node" parent="."]
 script = ExtResource("2")

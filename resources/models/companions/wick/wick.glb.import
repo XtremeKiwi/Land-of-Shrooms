@@ -1,0 +1,92 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dh362g8hp7r1n"
+path="res://.godot/imported/wick.glb-7a989e0a1269c811c86ac61f62cea0c4.scn"
+
+[deps]
+
+source_file="res://resources/models/companions/wick/wick.glb"
+dest_files=["res://.godot/imported/wick.glb-7a989e0a1269c811c86ac61f62cea0c4.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/companions/wick/wick_painted.tres",
+"use_external/path": "uid://ncl1mvfcwoau"
+}
+},
+"meshes": {
+"wick_Body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/companions/wick/body.res",
+"save_to_file/path": "uid://cjlxv7x25ov8o"
+},
+"wick_CapJoint": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/companions/wick/cap_joint.res",
+"save_to_file/path": "uid://1lv46t8lg1cr"
+},
+"wick_WingLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/companions/wick/wing_left.res",
+"save_to_file/path": "uid://df5w012rk2foj"
+},
+"wick_WingRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/companions/wick/wing_right.res",
+"save_to_file/path": "uid://byd7bhrm8ryp3"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

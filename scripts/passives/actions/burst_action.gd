@@ -15,7 +15,8 @@ func get_radius(item: PassiveItem) -> float:
 func act(item: PassiveItem, _target: Node3D, spot: Vector3) -> void:
 	var center := get_spot(item, spot)
 	Shockwave.spawn_at(item.user, center, get_radius(item), color)
-	for enemy in AttackComponent.hurt_area(item.user, item.user, center + Vector3.UP * 0.5, get_radius(item), get_damage(item), knockback, AggressiveMob.GROUP):
+	for enemy in AttackComponent.hurt_area(item.user, item.user, center + Vector3.UP * 0.5, get_radius(item),
+			get_damage(item), knockback, AggressiveMob.GROUP):
 		StatusComponent.give(enemy, status, item.user, get_damage(item))
 
 

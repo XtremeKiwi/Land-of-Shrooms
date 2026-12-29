@@ -6,17 +6,20 @@ A 3D rogue-lite shooter about small mushrooms with big weapons, made with Godot.
 
 ## What is in it
 
-- **2 levels:** a dark forest and a glowing cave grove, each with its own enemies, bosses and music
+- **3 levels:** a dark forest, a glowing cave grove and the Emberwood with its rivers of lava, each with its own enemies, bosses and music
 - **5 characters**, each with an ability of their own
 - **124 weapons**, from a Bat Box to a Mine Cart Cannon
 - **81 passive items** that change how you fight, and how you look
 - **28 companions** who follow you and help
-- **28 kinds of enemies and 10 bosses**
+- **42 kinds of enemies and 11 bosses**
+- A painted look: all creatures, weapons, items, trees and rocks were modelled in Blender
 - Shops, secret rooms, a fortune teller, a lucky wheel and an altar that wants something from you
 
 | Forest | Cave Grove |
 | --- | --- |
-| ![Lord Buzz, a boss of the forest](docs/forest-boss.jpg) | ![A fight in the cave with the Prism Pistol](docs/cave-fight.jpg) |
+| ![A fight in the forest with the Crystal Crossbow](docs/forest-fight.jpg) | ![A fight in the cave with the Prism Pistol](docs/cave-fight.jpg) |
+
+![King Grimcap, the last boss, in the Emberwood](docs/emberwood-boss.jpg)
 
 ![Ten of the companions](docs/companions.jpg)
 
@@ -63,7 +66,7 @@ The **Wiki** in the main menu explains every weapon, item, companion and enemy. 
 | --- | --- |
 | `scenes/` | The levels, creatures, weapons, items and menus |
 | `scripts/` | The code, mostly small components that can be reused |
-| `resources/` | Music, sounds, loot lists, level themes and settings |
+| `resources/` | Models, music, sounds, loot lists, level themes and settings |
 | `addons/auto_reload/` | A small editor plugin that helps while working on the game |
 
 To add a weapon, passive item or companion to the game, make its scene and add it to a list in `resources/loot/`. It then shows up in the game, the wiki and the Dev Map by itself.
@@ -71,5 +74,7 @@ To add a weapon, passive item or companion to the game, make its scene and add i
 ## License
 
 Copyright 2026 Kiwi Mai. Land of Shrooms is available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). In short: you may play it, learn from it, change it and share it, as long as it is not commercial and you pass the license and the copyright notice along. The license text is what counts, not this summary.
+
+The music is by **Eric Matyas**, [www.soundimage.org](https://soundimage.org). It has its own license, the Soundimage International Public License, and the license of the game does not apply to it. The songs and the changes made to them are listed in [`resources/music/CREDITS.md`](resources/music/CREDITS.md).
 
 The fonts Grandstander and Kavoon belong to their own authors and have their own licenses, which are in `resources/ui/fonts/`.

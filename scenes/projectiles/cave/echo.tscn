@@ -2,34 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
 [ext_resource type="Script" uid="uid://dvn6mw130sa6w" path="res://scripts/projectiles/motions/bounce_motion.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.706, 0.549, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.706, 0.549, 1, 1)
-emission_energy_multiplier = 1.5
-
-[sub_resource type="TorusMesh" id="mesh1"]
-material = SubResource("mat0")
-inner_radius = 0.3
-outer_radius = 0.37
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.902, 0.831, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.902, 0.831, 1, 1)
-emission_energy_multiplier = 1.3
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.16
-outer_radius = 0.21
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_echo.res" id="mesh_shot_echo"]
 
 [node name="Echo" type="Node3D"]
 physics_interpolation_mode = 1
@@ -39,13 +12,8 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="A" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="B" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.12)
-mesh = SubResource("mesh3")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_echo")
 
 [node name="BounceMotion" type="Node" parent="."]
 script = ExtResource("2")

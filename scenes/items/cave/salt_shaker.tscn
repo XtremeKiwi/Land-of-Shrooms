@@ -9,91 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dk0vbjrmcic2u" path="res://scenes/projectiles/cave/salt.tscn" id="7"]
 [ext_resource type="Resource" uid="uid://xq2yonl4svoh" path="res://resources/status/cursed.tres" id="8"]
 [ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="9"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.91, 0.973, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.91, 0.973, 1, 1)
-emission_energy_multiplier = 0.2
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.11
-bottom_radius = 0.14
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.788, 0.824, 0.863, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.1
-bottom_radius = 0.12
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.165, 0.165, 0.204, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.015
-height = 0.03
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.015
-height = 0.03
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat2")
-radius = 0.015
-height = 0.03
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat2")
-radius = 0.015
-height = 0.03
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat2")
-radius = 0.015
-height = 0.03
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 1, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="BoxMesh" id="mesh11"]
-material = SubResource("mat3")
-size = Vector3(0.17, 0.12, 0.2)
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh13"]
-material = SubResource("mat4")
-size = Vector3(0.07, 0.2, 0.09)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/salt_shaker.res" id="mesh_item"]
 
 [node name="SaltShaker" type="Node3D"]
 script = ExtResource("1")
@@ -107,41 +23,8 @@ recoil = 0.3
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Glass" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.05, -0.22)
-mesh = SubResource("mesh1")
-
-[node name="Lid" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.05, -0.43)
-mesh = SubResource("mesh3")
-
-[node name="Hole0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.05, -0.49)
-mesh = SubResource("mesh5")
-
-[node name="Hole1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01529, 0.0976, -0.49)
-mesh = SubResource("mesh6")
-
-[node name="Hole2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04065, 0.07912, -0.49)
-mesh = SubResource("mesh7")
-
-[node name="Hole3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04015, 0.0202, -0.49)
-mesh = SubResource("mesh8")
-
-[node name="Hole4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01609, 0.002659, -0.49)
-mesh = SubResource("mesh9")
-
-[node name="Salt" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
-mesh = SubResource("mesh11")
-
-[node name="Grip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0.02)
-mesh = SubResource("mesh13")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

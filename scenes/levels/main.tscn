@@ -59,6 +59,25 @@
 [ext_resource type="PackedScene" uid="uid://fhrce8klil87" path="res://scenes/npcs/bosses/madame_silk.tscn" id="cv_madame_silk"]
 [ext_resource type="PackedScene" uid="uid://coajs83s767og" path="res://scenes/npcs/bosses/old_king_olm.tscn" id="cv_old_king_olm"]
 [ext_resource type="PackedScene" uid="uid://cdo4wvvaq6jce" path="res://scenes/npcs/bosses/lady_lumina.tscn" id="cv_lady_lumina"]
+[ext_resource type="PackedScene" uid="uid://d1id8crtkt3ao" path="res://scenes/npcs/deep/emberling.tscn" id="dp_emberling"]
+[ext_resource type="PackedScene" uid="uid://dgtpv0j0xgaqa" path="res://scenes/npcs/deep/cinder_moth.tscn" id="dp_cinder_moth"]
+[ext_resource type="PackedScene" uid="uid://dbr7w3uih5qq2" path="res://scenes/npcs/deep/ghost_cap.tscn" id="dp_ghost_cap"]
+[ext_resource type="PackedScene" uid="uid://d6gd2e4to10u" path="res://scenes/npcs/deep/ink_weeper.tscn" id="dp_ink_weeper"]
+[ext_resource type="PackedScene" uid="uid://w3mfgvharxxa" path="res://scenes/npcs/deep/rattlecap.tscn" id="dp_rattlecap"]
+[ext_resource type="PackedScene" uid="uid://c5p0pldgnkofu" path="res://scenes/npcs/deep/magma_toad.tscn" id="dp_magma_toad"]
+[ext_resource type="PackedScene" uid="uid://c1i3qbdyjw2xe" path="res://scenes/npcs/deep/watcher.tscn" id="dp_watcher"]
+[ext_resource type="PackedScene" uid="uid://d0l8rsmhsemwv" path="res://scenes/npcs/deep/rootmaw.tscn" id="dp_rootmaw"]
+[ext_resource type="PackedScene" uid="uid://8a4n5uml2ubk" path="res://scenes/npcs/deep/puppeteer.tscn" id="dp_puppeteer"]
+[ext_resource type="PackedScene" uid="uid://dgm6fprdh2lmd" path="res://scenes/npcs/deep/grave_bell.tscn" id="dp_grave_bell"]
+[ext_resource type="PackedScene" uid="uid://bcrootbvyymqt" path="res://scenes/npcs/deep/lantern_keeper.tscn" id="dp_lantern_keeper"]
+[ext_resource type="PackedScene" uid="uid://bwi1ao74vfuxc" path="res://scenes/npcs/deep/broodcap.tscn" id="dp_broodcap"]
+[ext_resource type="PackedScene" uid="uid://2qbgkjysgv64" path="res://scenes/npcs/deep/sporeling.tscn" id="dp_sporeling"]
+[ext_resource type="PackedScene" uid="uid://d2c0eqv62qoy3" path="res://scenes/npcs/deep/obsidian_golem.tscn" id="dp_obsidian_golem"]
+[ext_resource type="PackedScene" uid="uid://dqs0knk4xm0c5" path="res://scenes/npcs/deep/reaper_morel.tscn" id="dp_reaper_morel"]
+[ext_resource type="PackedScene" uid="uid://d3em4758lfvl" path="res://scenes/npcs/deep/sootling.tscn" id="dp_sootling"]
+[ext_resource type="PackedScene" uid="uid://cmsqpsb8fcb7x" path="res://scenes/npcs/bosses/king_grimcap.tscn" id="dp_king"]
+[ext_resource type="Script" uid="uid://bcogm4ken0ofy" path="res://scripts/hazards/lava.gd" id="lava"]
+[ext_resource type="Script" uid="uid://cp1jfttvnqfpe" path="res://scripts/hazards/lava_bridge.gd" id="bridge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 
@@ -94,10 +113,10 @@ shader = SubResource("ground_shader")
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
 material = SubResource("ground_mat")
-size = Vector2(230, 170)
+size = Vector2(230, 250)
 
 [sub_resource type="BoxShape3D" id="ground_shape"]
-size = Vector3(230, 1, 170)
+size = Vector3(230, 1, 250)
 
 [node name="Main" type="Node3D" unique_id=1225133171]
 physics_interpolation_mode = 2
@@ -290,6 +309,39 @@ text = "Cave enemies"
 font_size = 160
 outline_size = 40
 
+[node name="DeepArena" parent="." instance=ExtResource("130")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -92)
+creatures = Array[PackedScene]([ExtResource("dp_emberling"), ExtResource("dp_cinder_moth"), ExtResource("dp_ghost_cap"), ExtResource("dp_ink_weeper"), ExtResource("dp_rattlecap"), ExtResource("dp_magma_toad"), ExtResource("dp_watcher"), ExtResource("dp_rootmaw"), ExtResource("dp_puppeteer"), ExtResource("dp_grave_bell"), ExtResource("dp_lantern_keeper"), ExtResource("dp_broodcap"), ExtResource("dp_sporeling"), ExtResource("dp_obsidian_golem"), ExtResource("dp_reaper_morel"), ExtResource("dp_sootling"), ExtResource("dp_king")])
+
+[node name="DeepArenaSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -116)
+billboard = 1
+text = "Emberwood enemies"
+font_size = 160
+outline_size = 40
+
+[node name="DeepGallery" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 90)
+script = ExtResource("132")
+home = 2
+
+[node name="DeepSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 110)
+billboard = 1
+text = "Emberwood"
+font_size = 160
+outline_size = 40
+
+[node name="LavaRiver" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 114)
+script = ExtResource("lava")
+points = PackedVector2Array(-20, 0, -15, 1, -10, 0.5, -5, -0.5, 0, 0, 5, 0.8, 10, 0.4, 15, -0.8, 20, 0)
+widths = PackedFloat32Array(1.6, 1.8, 1.5, 1.7, 1.6, 1.9, 1.5, 1.7, 1.5)
+
+[node name="LavaBridge" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 114)
+script = ExtResource("bridge")
+
 [node name="NatureGallery" type="Node3D" parent="." unique_id=1605964815]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 34)
 script = ExtResource("132")
@@ -297,7 +349,7 @@ script = ExtResource("132")
 [node name="CaveGallery" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 62)
 script = ExtResource("132")
-shows_caves = true
+home = 1
 
 [node name="CaveSign" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 74)

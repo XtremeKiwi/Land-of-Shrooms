@@ -23,13 +23,13 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	# It breathes, as a warning.
-	glow.scale = Vector3.ONE * (1.0 + 0.12 * sin(Time.get_ticks_msec() * 0.006))
+	glow.scale = Vector3.ONE * (1.05 + 0.06 * sin(Time.get_ticks_msec() * 0.006))
 
 
 ## Swells up before it bursts.
 func _break() -> void:
 	Sounds.play_at(Sounds.FUSE, self)
-	Shockwave.spawn(self, radius, Boss.WARNING_COLOR, 0.12, fuse, false)
+	Shockwave.announce(self, radius, fuse)
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(visual, "scale", Vector3(1.35, 1.2, 1.35), fuse).set_trans(Tween.TRANS_ELASTIC)
 	tween.parallel().tween_property(light, "light_energy", 5.0, fuse)

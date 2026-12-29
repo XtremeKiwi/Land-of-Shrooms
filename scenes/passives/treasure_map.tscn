@@ -2,48 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://deefg8p5b6oym" path="res://scripts/passives/actions/gold_action.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.91, 0.816, 0.627, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.035
-bottom_radius = 0.035
-height = 0.22
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.878, 0.251, 0.184, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.038
-bottom_radius = 0.038
-height = 0.03
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.784, 0.659, 0.439, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh5"]
-material = SubResource("mat2")
-inner_radius = 0.01
-outer_radius = 0.03
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh6"]
-material = SubResource("mat2")
-inner_radius = 0.01
-outer_radius = 0.03
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/treasure_map.res" id="mesh_item"]
 
 [node name="TreasureMap" type="Node3D"]
 script = ExtResource("1")
@@ -57,21 +16,8 @@ every = 1.0
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277, 0.42, 0.16)
 
-[node name="Roll" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6428, -0.766, 0, 0.766, 0.6428, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Band" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6428, -0.766, 0, 0.766, 0.6428, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh3")
-
-[node name="EndA" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6428, -0.766, 0, 0.766, 0.6428, 0, 0, 0, 1, -0.085, 0.07, 0)
-mesh = SubResource("mesh5")
-
-[node name="EndB" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6428, -0.766, 0, 0.766, 0.6428, 0, 0, 0, 1, 0.085, -0.07, 0)
-mesh = SubResource("mesh6")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="GoldAction" type="Node" parent="."]
 script = ExtResource("2")

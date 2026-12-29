@@ -1,0 +1,389 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bb47jbbglbtcq"
+path="res://.godot/imported/shots_2.glb-327798252415c607fdc8171c3d8365ea.scn"
+
+[deps]
+
+source_file="res://resources/models/projectiles/shots_2.glb"
+dest_files=["res://.godot/imported/shots_2.glb-327798252415c607fdc8171c3d8365ea.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/projectiles/shots_2_painted.tres",
+"use_external/path": "uid://dkkqakv20cms8"
+}
+},
+"meshes": {
+"shots_2_shot_fern_curl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_fern_curl.res",
+"save_to_file/path": "uid://ymuc5ds3ryyx"
+},
+"shots_2_shot_firebug": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_firebug.res",
+"save_to_file/path": "uid://dvg3ugwx2yq4x"
+},
+"shots_2_shot_frog": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_frog.res",
+"save_to_file/path": "uid://d3jrwfnkcer2s"
+},
+"shots_2_shot_frost_shard": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_frost_shard.res",
+"save_to_file/path": "uid://dcykx4u2rslbv"
+},
+"shots_2_shot_giant_frog": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_giant_frog.res",
+"save_to_file/path": "uid://d1ai73ehor2lv"
+},
+"shots_2_shot_hermit_bolt": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_hermit_bolt.res",
+"save_to_file/path": "uid://bn1u8mdkyddtd"
+},
+"shots_2_shot_lava_radish": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_lava_radish.res",
+"save_to_file/path": "uid://q0wnlcacxjr"
+},
+"shots_2_shot_mint_mine": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_mint_mine.res",
+"save_to_file/path": "uid://c61hd82qg03bu"
+},
+"shots_2_shot_molehill": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_molehill.res",
+"save_to_file/path": "uid://x4oqyen30nbw"
+},
+"shots_2_shot_moon": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_moon.res",
+"save_to_file/path": "uid://bgrnovmp5igj1"
+},
+"shots_2_shot_pea": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_pea.res",
+"save_to_file/path": "uid://hc56vcgvcvhx"
+},
+"shots_2_shot_pearl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_pearl.res",
+"save_to_file/path": "uid://yby7o7xa004d"
+},
+"shots_2_shot_pellet": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_pellet.res",
+"save_to_file/path": "uid://csfpat1r6hw62"
+},
+"shots_2_shot_petal": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_petal.res",
+"save_to_file/path": "uid://ceijxshqd4lid"
+},
+"shots_2_shot_pine_needle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_pine_needle.res",
+"save_to_file/path": "uid://b78u2vlt8bsc6"
+},
+"shots_2_shot_plum": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_plum.res",
+"save_to_file/path": "uid://dpx8pb4djq431"
+},
+"shots_2_shot_pollen": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_pollen.res",
+"save_to_file/path": "uid://cc37ymu5gv0fb"
+},
+"shots_2_shot_pumpkin": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_pumpkin.res",
+"save_to_file/path": "uid://b0e5biefqgvee"
+},
+"shots_2_shot_rhubarb_seed": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_rhubarb_seed.res",
+"save_to_file/path": "uid://djxnm35c4aipn"
+},
+"shots_2_shot_root_seed": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_root_seed.res",
+"save_to_file/path": "uid://dknbqahiyqdbl"
+},
+"shots_2_shot_shard": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_shard.res",
+"save_to_file/path": "uid://dbqva2rnr33dc"
+},
+"shots_2_shot_silk": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_silk.res",
+"save_to_file/path": "uid://depk3gv2vbvxo"
+},
+"shots_2_shot_small_petal": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_small_petal.res",
+"save_to_file/path": "uid://bg3ida530762u"
+},
+"shots_2_shot_snail_shell": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_snail_shell.res",
+"save_to_file/path": "uid://bqs0ii3pwhsdu"
+},
+"shots_2_shot_spine": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_spine.res",
+"save_to_file/path": "uid://be037lcwuu4ga"
+},
+"shots_2_shot_spit": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_spit.res",
+"save_to_file/path": "uid://bravfegoousw4"
+},
+"shots_2_shot_squirrel": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_squirrel.res",
+"save_to_file/path": "uid://cseddodev7i8e"
+},
+"shots_2_shot_storm_drop": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_storm_drop.res",
+"save_to_file/path": "uid://3a1vo8045ff8"
+},
+"shots_2_shot_sunbeam": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_sunbeam.res",
+"save_to_file/path": "uid://3i42f85dkny3"
+},
+"shots_2_shot_swap_root": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_swap_root.res",
+"save_to_file/path": "uid://d0e8d3jofmpwn"
+},
+"shots_2_shot_thistle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_thistle.res",
+"save_to_file/path": "uid://d35iomh5bq1rm"
+},
+"shots_2_shot_thistle_bit": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_thistle_bit.res",
+"save_to_file/path": "uid://bsfj13jwbq80h"
+},
+"shots_2_shot_throwing_knife": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_throwing_knife.res",
+"save_to_file/path": "uid://dcnuibuxw4j6t"
+},
+"shots_2_shot_thrown_spear": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_thrown_spear.res",
+"save_to_file/path": "uid://bbkau4bwbudy"
+},
+"shots_2_shot_truffle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_truffle.res",
+"save_to_file/path": "uid://citmdsf7wa5cb"
+},
+"shots_2_shot_vine_hook": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_vine_hook.res",
+"save_to_file/path": "uid://dbtpfmgbuyr4j"
+},
+"shots_2_shot_web": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/projectiles/meshes/shot_web.res",
+"save_to_file/path": "uid://cuv1teolgysxo"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

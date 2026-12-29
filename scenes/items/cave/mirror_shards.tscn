@@ -9,45 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b0aupdius1qkw" path="res://scenes/projectiles/cave/mirror.tscn" id="7"]
 [ext_resource type="PackedScene" uid="uid://b0aupdius1qkw" path="res://scenes/projectiles/cave/mirror.tscn" id="8"]
 [ext_resource type="Script" uid="uid://cka3o4hqe06cp" path="res://scripts/items/effects/extra_shot_effect.gd" id="9"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.91, 0.973, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.91, 0.973, 1, 1)
-emission_energy_multiplier = 0.6
-
-[sub_resource type="BoxMesh" id="mesh1"]
-material = SubResource("mat0")
-size = Vector3(0.3, 0.38, 0.03)
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.541, 0.478, 0.659, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh3"]
-material = SubResource("mat1")
-size = Vector3(0.36, 0.44, 0.025)
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.353, 0.29, 0.471, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh5"]
-material = SubResource("mat2")
-size = Vector3(0.012, 0.3, 0.035)
-
-[sub_resource type="BoxMesh" id="mesh6"]
-material = SubResource("mat2")
-size = Vector3(0.012, 0.22, 0.035)
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat1")
-top_radius = 0.03
-bottom_radius = 0.035
-height = 0.25
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/mirror_shards.res" id="mesh_item"]
 
 [node name="MirrorShards" type="Node3D"]
 script = ExtResource("1")
@@ -60,25 +22,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Glass" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0, 0, 1, 0, 0.1, -0.3)
-mesh = SubResource("mesh1")
-
-[node name="Frame" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0, 0, 1, 0, 0.1, -0.275)
-mesh = SubResource("mesh3")
-
-[node name="CrackA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.8192, -0.5736, 0, 0.5736, 0.8192, 0, 0, 0, 1, 0.03, 0.12, -0.3)
-mesh = SubResource("mesh5")
-
-[node name="CrackB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.6428, 0.766, 0, -0.766, 0.6428, 0, 0, 0, 1, -0.05, 0.06, -0.3)
-mesh = SubResource("mesh6")
-
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, -0.27)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

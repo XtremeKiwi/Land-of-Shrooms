@@ -37,7 +37,8 @@ func _physics_process(delta: float) -> void:
 	if _flight_time > 0.12 and _user.is_on_floor():
 		_is_flying = false
 		Shockwave.spawn(_user, slam_radius, ROPE_COLOR)
-		AttackComponent.hurt_area(_user, _user, _user.global_position + Vector3.UP * 0.5, slam_radius, special_attack.get_damage_of(_user), special_attack.knockback)
+		AttackComponent.hurt_area(_user, _user, _user.global_position + Vector3.UP * 0.5, slam_radius,
+				special_attack.get_damage_of(_user), special_attack.knockback)
 
 
 func _on_caught(target: Node3D) -> void:

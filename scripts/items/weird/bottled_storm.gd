@@ -8,8 +8,8 @@ const CLOUD := preload("res://scenes/items/weird/storm_cloud.tscn")
 
 func _ready() -> void:
 	super()
-	(attack as ProjectileAttackComponent).fired.connect(func(drop: Projectile) -> void:
-		drop.landed.connect(func(spot: Vector3, _touched: bool) -> void: _make_cloud(spot)))
+	(attack as ProjectileAttackComponent).fired.connect(func(bottle: Projectile) -> void:
+		bottle.landed.connect(func(spot: Vector3, _touched: bool) -> void: _make_cloud(spot)))
 
 
 func _make_cloud(spot: Vector3) -> void:

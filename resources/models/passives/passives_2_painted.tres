@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dx7n844f1e6xc"]
+
+[ext_resource type="Texture2D" path="res://resources/models/passives/passives_2_painted.png" id="1"]
+[ext_resource type="Texture2D" path="res://resources/models/passives/passives_2_glow.png" id="2"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+metallic_specular = 0.25
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("2")
+texture_filter = 5

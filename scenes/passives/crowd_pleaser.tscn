@@ -1,94 +1,7 @@
 [gd_scene format=3 uid="uid://cfvq8jpdopama"]
 
 [ext_resource type="Script" uid="uid://by0da5sk2ubmv" path="res://scripts/passives/stat_passive.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.561, 0.863, 0.416, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.384, 0.659, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh4"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh8"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh9"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh10"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh11"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.02
-height = 0.13
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/crowd_pleaser.res" id="mesh_item"]
 
 [node name="CrowdPleaser" type="Node3D"]
 script = ExtResource("1")
@@ -99,46 +12,10 @@ joint = "Body"
 condition = 6
 stats = Dictionary[int, float]({5: 0.05, 2: 0.02})
 stats_per_level = Dictionary[int, float]({5: 0.02, 2: 0.01})
+sits_on_surface = false
 
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
-[node name="N0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.2347, 0.9721, 0, -0.8905, 0.215, -0.401, -0.3898, 0.09411, 0.9161, 0.2866, 0, 0.08866)
-mesh = SubResource("mesh1")
-
-[node name="N1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6697, 0.7426, 0, -0.3251, 0.2932, -0.8991, -0.6677, 0.6021, 0.4378, 0.1798, 0.02, 0.2401)
-mesh = SubResource("mesh3")
-
-[node name="N2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9998, 0.02066, 0, -0.00359, 0.1738, -0.9848, -0.02034, 0.9846, 0.1738, 0.004439, 0.04, 0.3)
-mesh = SubResource("mesh4")
-
-[node name="N3" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6942, -0.7198, 0, 0.2994, 0.2887, -0.9094, 0.6546, 0.6313, 0.4159, -0.1726, 0, 0.2453)
-mesh = SubResource("mesh5")
-
-[node name="N4" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.2471, -0.969, 0, 0.8717, 0.2223, -0.4367, 0.4231, 0.1079, 0.8996, -0.2839, 0.02, 0.0971)
-mesh = SubResource("mesh6")
-
-[node name="N5" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.234, -0.9722, 0, 0.8915, 0.2146, 0.3991, -0.388, -0.0934, 0.9169, -0.2867, 0.04, -0.0882)
-mesh = SubResource("mesh7")
-
-[node name="N6" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6684, -0.7438, 0, 0.3266, 0.2935, 0.8985, -0.6683, -0.6005, 0.439, -0.1802, 0, -0.2398)
-mesh = SubResource("mesh8")
-
-[node name="N7" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9997, -0.02288, 0, 0.003977, 0.1738, 0.9848, -0.02253, -0.9845, 0.1738, -0.004916, 0.02, -0.3)
-mesh = SubResource("mesh9")
-
-[node name="N8" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.6955, 0.7186, 0, -0.298, 0.2884, 0.9099, 0.6538, -0.6328, 0.4147, 0.1723, 0.04, -0.2456)
-mesh = SubResource("mesh10")
-
-[node name="N9" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.2478, 0.9688, 0, -0.8707, 0.2227, 0.4386, 0.4249, -0.1087, 0.8987, 0.2837, 0, -0.09755)
-mesh = SubResource("mesh11")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")

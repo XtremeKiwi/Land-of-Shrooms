@@ -1,0 +1,200 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://yh8yduugf6nv"
+path="res://.godot/imported/weapons_6.glb-e1939c226728a703ed3d9bf21ed91c09.scn"
+
+[deps]
+
+source_file="res://resources/models/weapons/weapons_6.glb"
+dest_files=["res://.godot/imported/weapons_6.glb-e1939c226728a703ed3d9bf21ed91c09.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/weapons/weapons_6_painted.tres",
+"use_external/path": "uid://df2a0ralx28y5"
+}
+},
+"meshes": {
+"weapons_6_leech_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/leech_rod.res",
+"save_to_file/path": "uid://csgx7d6s6i5oc"
+},
+"weapons_6_lightning_bug_jar": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/lightning_bug_jar.res",
+"save_to_file/path": "uid://cfhpffby5ormo"
+},
+"weapons_6_lily_paddle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/lily_paddle.res",
+"save_to_file/path": "uid://bgipwbpubnxrd"
+},
+"weapons_6_lucky_clover": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/lucky_clover.res",
+"save_to_file/path": "uid://didt2sckuol4v"
+},
+"weapons_6_magnet_root": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/magnet_root.res",
+"save_to_file/path": "uid://kwgbg7212p77"
+},
+"weapons_6_mine_mint": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/mine_mint.res",
+"save_to_file/path": "uid://c5s1obpl0l8kg"
+},
+"weapons_6_mole_mail": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/mole_mail.res",
+"save_to_file/path": "uid://d3td2kfrsoev2"
+},
+"weapons_6_moon_slicer": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/moon_slicer.res",
+"save_to_file/path": "uid://dvo517xg2g5fy"
+},
+"weapons_6_nettle_whip": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/nettle_whip.res",
+"save_to_file/path": "uid://c4dv18wrreq70"
+},
+"weapons_6_patient_hermit": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/patient_hermit.res",
+"save_to_file/path": "uid://cm0j61o8d1ces"
+},
+"weapons_6_pea_planter": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/pea_planter.res",
+"save_to_file/path": "uid://ddn8enwqnx3c3"
+},
+"weapons_6_pine_needler": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/pine_needler.res",
+"save_to_file/path": "uid://nkiwv30cptof"
+},
+"weapons_6_pollen_puffer": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/pollen_puffer.res",
+"save_to_file/path": "uid://eh7eddro8se8"
+},
+"weapons_6_praying_mantis": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/praying_mantis.res",
+"save_to_file/path": "uid://cc6ctnqme3i58"
+},
+"weapons_6_procrastinating_plum": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/procrastinating_plum.res",
+"save_to_file/path": "uid://dkoj62gbmdng4"
+},
+"weapons_6_raincaller": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/raincaller.res",
+"save_to_file/path": "uid://b427kp6mycxrt"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

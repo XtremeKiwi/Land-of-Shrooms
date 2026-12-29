@@ -12,10 +12,14 @@ uniform float sway = 0.05;
 uniform float sway_speed = 1.4;
 uniform float bend = 1.0;
 uniform float wobble_speed = 13.0;
-// Above 0 it shines in its own color.
+// How bright the lights are, for those that light up a room.
 uniform float glow = 0.0;
-// The same, but only for colors that are see-through.
+// The same for those with small lights.
 uniform float shine = 0.0;
+// Painted models bring a picture. Without one, only the colors of the mesh count.
+uniform sampler2D picture : source_color, hint_default_white, filter_linear_mipmap_anisotropic;
+// Where it lights up by itself.
+uniform sampler2D lights : source_color, hint_default_black, filter_linear_mipmap;
 uniform float fade_start = 3.2;
 uniform float fade_end = 1.2;
 
@@ -63,10 +67,10 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = pow(COLOR.rgb, vec3(2.0));
+	ALBEDO = pow(COLOR.rgb, vec3(2.0)) * texture(picture, UV).rgb;
 	ROUGHNESS = 0.85;
 	BACKLIGHT = ALBEDO * 0.35 * (1.0 - step(0.001, glow));
-	EMISSION = ALBEDO * (glow + (1.0 - COLOR.a) * shine);
+	EMISSION = texture(lights, UV).rgb * max(glow, shine);
 	float near = smoothstep(fade_end, fade_start, -VERTEX.z);
 	// A fixed dot pattern looks transparent without the cost of sorting.
 	float dots = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));

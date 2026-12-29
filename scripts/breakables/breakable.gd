@@ -65,7 +65,8 @@ func _throw_shards(count: int, size: float, center := Vector3.UP * 0.35, reach :
 		tween.tween_property(shard, "position:z", landing.z, 0.45)
 		tween.tween_property(shard, "rotation", Vector3(randf(), randf(), randf()) * 9.0, 0.45)
 		var up := shard.create_tween()
-		up.tween_property(shard, "position:y", shard.position.y + randf_range(0.3, 0.8), 0.17).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		up.tween_property(shard, "position:y", shard.position.y + randf_range(0.3, 0.8),
+				0.17).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 		up.tween_property(shard, "position:y", global_position.y + 0.04, 0.28).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		up.tween_interval(0.8)
 		up.tween_property(shard, "scale", Vector3.ONE * 0.01, 0.35)

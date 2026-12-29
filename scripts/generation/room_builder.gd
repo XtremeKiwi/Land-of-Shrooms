@@ -1,7 +1,7 @@
 class_name RoomBuilder
 extends RefCounted
 ## Fills a room with a random layout: uneven ground, walls, doors, obstacles, trees,
-## jump pads, fire pits and bear traps. The theme of the level decides what it all looks like. The room is divided into tiles of 2 x 2 m.
+## jump pads, fire pits, bear traps and lava. The theme of the level decides what it all looks like. The room is divided into tiles of 2 x 2 m.
 ##
 ## Everything solid keeps at least one free tile to its neighbors and to the walls,
 ## so no part of the floor can ever be closed off.
@@ -54,6 +54,17 @@ const STAGES := {
 	RoomData.Type.GAMBLE: Vector2i(3, 3),
 }
 
+## Rooms with lava, if the level has any: how many rivers there are at most, and how far away
+## from the middle in meters they stay. In fighting rooms the theme decides how many.
+const LAVA_ROOMS := {
+	RoomData.Type.COMBAT: { "center": 6.5 },
+	RoomData.Type.ELITE: { "center": 7.5 },
+	RoomData.Type.BOSS: { "center": 13.0, "rivers": 2, "pools": 0 },
+	RoomData.Type.START: { "center": 9.5, "rivers": 1, "pools": 1 },
+	RoomData.Type.REST: { "center": 7.0, "rivers": 1, "pools": 1 },
+	RoomData.Type.TREASURE: { "center": 7.0, "rivers": 1, "pools": 0 },
+}
+
 const DOOR := preload("res://scenes/rooms/door.tscn")
 const JUMP_PAD := preload("res://scenes/platforms/jump_pad.tscn")
 const POT := preload("res://scenes/breakables/pot.tscn")
@@ -88,13 +99,18 @@ var _terrain: Terrain = null
 ## Free tiles around everything. The boss is wide and needs more room.
 var _margin := 1
 ## Tiles that creatures have to walk around.
-var _blocked: Array[Vector2i] = []
+var _blocked: Dictionary[Vector2i, bool] = {}
 ## Tiles with pots. No plants grow there.
 var _pot_tiles: Dictionary[Vector2i, bool] = {}
 ## How many of the blocks in this room stand at an angle.
 var _tilt_chance := 0.0
 ## Tiles that must stay free: the center and the paths in front of the doors.
 var _reserved: Dictionary[Vector2i, bool] = {}
+## Everything that burns. No tile close to it is used for anything else.
+var _lava: Array[Lava] = []
+var _bridges: Array[Transform2D] = []
+## Where the ground has to be at height 0.
+var _zero_areas: Array[Rect2] = []
 var _floor_material := ShaderMaterial.new()
 var _wall_material := StandardMaterial3D.new()
 var _nature: NatureBuilder
@@ -125,7 +141,7 @@ func build() -> Dictionary[Vector2i, Door]:
 	var doors := _build_walls()
 	for build_part in _pending:
 		build_part.call()
-	_room.add_child(RoomPaths.new(size, TILE, _blocked))
+	_room.add_child(RoomPaths.new(size, TILE, _blocked.keys()))
 	_decorate()
 	return doors
 
@@ -196,12 +212,18 @@ func _close_outside() -> void:
 		if distance < 0.95:
 			_occupied[tile] = true
 		if distance < 0.7:
-			_blocked.append(tile)
+			_blocked[tile] = true
 
 
 func _reserve(rect: Rect2i) -> void:
 	for tile in _tiles_in(rect):
 		_reserved[tile] = true
+
+
+## Creatures walk around these tiles.
+func _block(rect: Rect2i) -> void:
+	for tile in _tiles_in(rect):
+		_blocked[tile] = true
 
 
 func _build_ground() -> void:
@@ -215,11 +237,10 @@ func _build_ground() -> void:
 	if hill_height <= 0.0:
 		return
 
-	var door_areas: Array[Rect2] = []
 	for direction in _data.doors:
-		door_areas.append(Rect2(Vector2(direction) * half, Vector2.ZERO).grow(DOOR_WIDTH))
+		_zero_areas.append(Rect2(Vector2(direction) * half, Vector2.ZERO).grow(DOOR_WIDTH))
 	_flat_areas.append(Rect2(Vector2.ZERO, Vector2.ZERO).grow(TILE * 1.5))
-	_terrain = Terrain.new(half, hill_height, _flat_areas, door_areas, _rng)
+	_terrain = Terrain.new(half, hill_height, _flat_areas, _zero_areas, _rng)
 	var ground := _terrain.create_body(_floor_material)
 	ground.collision_layer = SCENERY_LAYERS
 	_room.add_child(ground)
@@ -272,6 +293,8 @@ func _to_wall_center(spot: Vector2, along: Vector2) -> Vector3:
 
 func _plan_layout() -> void:
 	_tilt_chance = [0.0, 0.4, 0.8][_rng.randi_range(0, 2)]
+	if _theme.lava_rivers.y > 0 and LAVA_ROOMS.has(_data.type):
+		_add_lava(LAVA_ROOMS[_data.type])
 	match _data.type:
 		RoomData.Type.COMBAT, RoomData.Type.ELITE:
 			_add_jump_tower()
@@ -305,6 +328,86 @@ func _plan_layout() -> void:
 	if _rng.randf() < BLAST_CHANCES.get(_data.type, 0.0):
 		for i in _rng.randi_range(1, 3):
 			_add_blast_pots()
+
+
+## Rivers with bridges, and round pools. They come first, because they need the most space.
+func _add_lava(plan: Dictionary) -> void:
+	var planner := LavaPlanner.new(_shape, _rng, func(spot: Vector2) -> bool:
+		return _tiles_in(Rect2i(_to_tile(Vector3(spot.x, 0.0, spot.y)) - Vector2i.ONE, Vector2i(3, 3))).any(func(tile: Vector2i) -> bool: return _reserved.has(tile)))
+	var rivers: Array[LavaPlanner.River] = []
+	for i in plan.get("rivers", _rng.randi_range(_theme.lava_rivers.x, _theme.lava_rivers.y)):
+		var river := planner.plan_river(plan.center, rivers)
+		if river == null:
+			break
+		rivers.append(river)
+		_claim_lava(Lava.create(river.points, river.widths))
+		for bridge in river.bridges:
+			_claim_bridge(bridge)
+		var start := river.points[0]
+		_pending.append(_build_lava_fall.bind(start))
+	for i in plan.get("pools", _rng.randi_range(_theme.lava_pools.x, _theme.lava_pools.y)):
+		var rect := _find_place(Vector2i(3, 3))
+		if rect.has_area():
+			var middle := _to_position(rect.position + Vector2i.ONE)
+			_claim_lava(Lava.create([Vector2(middle.x, middle.z)], [_rng.randf_range(1.7, 2.7)]))
+
+
+func _claim_lava(lava: Lava) -> void:
+	_lava.append(lava)
+	for spot in lava.get_spots():
+		_zero_areas.append(Rect2(Vector2(spot.x, spot.y), Vector2.ZERO).grow(spot.z + 0.8))
+	var edge := (size - Vector2i.ONE) / 2
+	for tile in _tiles_in(Rect2i(-edge, size)):
+		if lava.is_near(Vector2(tile) * TILE, 0.9):
+			_occupied[tile] = true
+	_pending.append(func() -> void:
+		_room.add_child(lava)
+		_nature.build_banks(lava, _is_on_bridge))
+
+
+## Both ends of a bridge stay free.
+func _claim_bridge(place: Transform2D) -> void:
+	var half_length := LavaPlanner.WIDE + LavaPlanner.BRIDGE_REACH
+	_bridges.append(place)
+	for side: float in [-1.0, 1.0]:
+		var foot := place.origin + place.x * side * (half_length + 0.8)
+		_reserve(Rect2i(_to_tile(Vector3(foot.x, 0.0, foot.y)) - Vector2i.ONE, Vector2i(3, 3)))
+		_zero_areas.append(Rect2(foot, Vector2.ZERO).grow(1.6))
+	var number := _rng.randi()
+	_pending.append(func() -> void:
+		var bridge := LavaBridge.new()
+		bridge.half_length = half_length
+		bridge.number = number
+		bridge.position = Vector3(place.origin.x, 0.0, place.origin.y)
+		bridge.rotation.y = -place.x.angle()
+		_room.add_child(bridge))
+
+
+func _is_on_bridge(spot: Vector2) -> bool:
+	return _bridges.any(func(bridge: Transform2D) -> bool:
+		var local := bridge.affine_inverse() * spot
+		return absf(local.y) < LavaBridge.WIDTH * 0.5 + 0.45 and absf(local.x) < LavaPlanner.WIDE + LavaPlanner.BRIDGE_REACH + 0.8)
+
+
+## Where a river comes out of the wall.
+func _build_lava_fall(start: Vector2) -> void:
+	var nearest := 0
+	for i in _shape.get_wall_count():
+		if _get_wall_distance(start, i) > _get_wall_distance(start, nearest):
+			nearest = i
+	var outward := _shape.get_outward(nearest)
+	# From behind the wall back onto it.
+	var spot := start + outward * _get_wall_distance(start, nearest) * -1.0
+	var fall := LavaFall.new()
+	fall.setup(LavaPlanner.NARROW, _theme.wall_height * 0.8)
+	fall.position = Vector3(spot.x, 0.0, spot.y)
+	fall.rotation.y = atan2(-outward.x, -outward.y)
+	_room.add_child(fall)
+
+
+## Above 0 is behind it.
+func _get_wall_distance(spot: Vector2, wall: int) -> float:
+	return (spot - _shape.corners[wall]).dot(_shape.get_outward(wall))
 
 
 ## A platform that is too high to jump onto, with a jump pad next to it and health on top.
@@ -364,7 +467,7 @@ func _add_tree() -> void:
 	if rect.has_area():
 		_pending.append(func() -> void:
 			_nature.build_tree(to_ground(_to_position(rect.position)), _roll_tilt(8.0))
-			_blocked.append_array(_tiles_in(rect)))
+			_block(rect))
 
 
 ## A little group of pots. Nobody has to walk around them, so they do not block the tile.
@@ -408,7 +511,7 @@ func _add_damage_zone() -> void:
 			var zone: Node3D = DAMAGE_ZONE.instantiate()
 			zone.position = to_ground(_to_position(rect.position + Vector2i.ONE))
 			_room.add_child(zone)
-			_blocked.append_array(_tiles_in(rect)))
+			_block(rect))
 
 
 ## On one tile, so there is always a way around it.
@@ -422,7 +525,7 @@ func _add_bear_trap() -> void:
 		trap.position = to_ground(_to_position(rect.position))
 		trap.rotation.y = turn
 		_room.add_child(trap)
-		_blocked.append_array(_tiles_in(rect)))
+		_block(rect))
 
 
 func _build_health(amount: int, spot: Vector3) -> void:
@@ -480,7 +583,7 @@ func _build_block(rect: Rect2i, height: float, tilt := Basis.IDENTITY, kind := -
 	var middle := _to_position(Vector2(rect.position) + Vector2(rect.size - Vector2i.ONE) / 2.0)
 	var ground := to_ground(middle)
 	var area := Vector2(rect.size) * TILE
-	_blocked.append_array(_tiles_in(rect))
+	_block(rect)
 	if kind < 0:
 		return _nature.build_block(ground, area, height, tilt)
 	return _nature.build_solid(kind, ground, area, height, tilt)
@@ -493,7 +596,10 @@ func _decorate() -> void:
 
 ## Whether nothing solid, no fire and no reward is at a spot, so plants can grow there.
 func _is_open_ground(spot: Vector3) -> bool:
-	if _to_tile(spot) in _blocked or _pot_tiles.has(_to_tile(spot)) or Vector2(spot.x, spot.z).length() < 1.6:
+	if _blocked.has(_to_tile(spot)) or _pot_tiles.has(_to_tile(spot)) or Vector2(spot.x, spot.z).length() < 1.6:
+		return false
+	var flat_spot := Vector2(spot.x, spot.z)
+	if _lava.any(func(lava: Lava) -> bool: return lava.is_near(flat_spot, 0.35)) or _is_on_bridge(flat_spot):
 		return false
 	var half := get_half_size()
 	# The shop has a rug, and doors need to stay clear.

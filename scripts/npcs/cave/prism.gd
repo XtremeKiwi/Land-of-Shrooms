@@ -35,7 +35,8 @@ func _fly(target: Node3D, delta: float) -> void:
 			flight.fly_to(global_position, 0.5, delta)
 			movement.face(_direction)
 			if _time_left <= 0.0:
-				Beam.fire(self, global_position + Vector3.UP * EYE_HEIGHT + _direction * 0.5, _direction, ray_length, ray_width, attack.damage, LIGHT, attack.target_group)
+				Beam.fire(self, global_position + Vector3.UP * EYE_HEIGHT + _direction * 0.5, _direction, ray_length,
+						ray_width, attack.damage, LIGHT, attack.target_group)
 				_go(State.RESTING, rest_time)
 		State.RESTING:
 			flight.fly_to(global_position - _direction, 1.5, delta)

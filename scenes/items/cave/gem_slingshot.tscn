@@ -8,76 +8,7 @@
 [ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="6"]
 [ext_resource type="PackedScene" uid="uid://ctdvxy2uapveauid://116q3co2u6y3" path="res://scenes/projectiles/cave/gem_shot.tscn" id="7"]
 [ext_resource type="Script" uid="uid://uiy610bxmtev" path="res://scripts/items/effects/gold_effect.gd" id="8"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.878, 0.659, 0.227, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.035
-bottom_radius = 0.045
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh2"]
-material = SubResource("mat0")
-top_radius = 0.025
-bottom_radius = 0.035
-height = 0.28
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat0")
-top_radius = 0.025
-bottom_radius = 0.035
-height = 0.28
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.753, 0.125, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat1")
-top_radius = 0.01
-bottom_radius = 0.01
-height = 0.36
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.29, 1, 0.69, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.29, 1, 0.69, 1)
-emission_energy_multiplier = 1
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat2")
-top_radius = 0
-bottom_radius = 0.09
-height = 0.1
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.165, 0.878, 0.541, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.165, 0.878, 0.541, 1)
-emission_energy_multiplier = 1
-
-[sub_resource type="CylinderMesh" id="mesh9"]
-material = SubResource("mat3")
-top_radius = 0.09
-bottom_radius = 0
-height = 0.13
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/gem_slingshot.res" id="mesh_item"]
 
 [node name="GemSlingshot" type="Node3D"]
 script = ExtResource("1")
@@ -90,29 +21,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Fork" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-mesh = SubResource("mesh1")
-
-[node name="ArmL" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.848, -0.5299, 0, 0.5299, 0.848, 0, 0, 0, 1, -0.1, 0.18, 0)
-mesh = SubResource("mesh2")
-
-[node name="ArmR" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.848, 0.5299, 0, -0.5299, 0.848, 0, 0, 0, 1, 0.1, 0.18, 0)
-mesh = SubResource("mesh3")
-
-[node name="Band" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.28, 0.04)
-mesh = SubResource("mesh5")
-
-[node name="GemA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.06)
-mesh = SubResource("mesh7")
-
-[node name="GemB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.185, -0.06)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

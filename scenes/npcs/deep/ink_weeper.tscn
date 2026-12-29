@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://d6gd2e4to10u"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://d0a36mqirpnsk" path="res://scripts/npcs/deep/ink_weeper.gd" id="2"]
+[ext_resource type="Resource" uid="uid://dctn6uxiciwnq" path="res://resources/status/sticky.tres" id="4"]
+[ext_resource type="Script" uid="uid://cx4r70pv188fr" path="res://scripts/components/keep_distance_component.gd" id="5"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/ink_weeper/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/ink_weeper/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/ink_weeper/arm_left.res" id="mesh_arm_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/ink_weeper/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/ink_weeper/arm_right.res" id="mesh_arm_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/ink_weeper/leg_right.res" id="mesh_leg_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.4
+height = 1.75
+
+[node name="InkWeeper" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Ink Weeper"
+description = "Nobody knows why it is so sad. Its tears fall down where you are going, and leave puddles of ink that you hardly get out of. Turn around often."
+gold = 5
+ink = ExtResource("4")
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+
+[node name="ArmLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.72, 0)
+
+[node name="ArmRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.72, 0)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.2, 0)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.2, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
+mesh = ExtResource("mesh_arm_left")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
+mesh = ExtResource("mesh_arm_right")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 68
+
+[node name="MovementComponent" parent="."]
+walk_speed = 2.2
+sprint_speed = 4.2
+turn_speed = 7.0
+
+[node name="AttackComponent" parent="."]
+damage = 15
+attack_range = 3.0
+arc = 360.0
+windup = 0.3
+cooldown = 1.0
+knockback = 4.0
+
+[node name="BodyAnimationComponent" parent="."]
+stride = 0.8
+
+[node name="KeepDistanceComponent" type="Node" parent="."]
+script = ExtResource("5")
+minimum_distance = 7.0
+maximum_distance = 14.0

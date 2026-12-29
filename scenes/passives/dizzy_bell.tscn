@@ -3,54 +3,7 @@
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://ddsae7w4flnuu" path="res://scripts/passives/actions/status_action.gd" id="2"]
 [ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="3"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(1, 0.827, 0.416, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.827, 0.416, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.025
-bottom_radius = 0.065
-height = 0.08
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.878, 0.659, 0.227, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.05
-outer_radius = 0.072
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.541, 0.353, 0.102, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.018
-height = 0.036
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.788, 0.824, 0.863, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh7"]
-material = SubResource("mat3")
-inner_radius = 0.012
-outer_radius = 0.024
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/dizzy_bell.res" id="mesh_item"]
 
 [node name="DizzyBell" type="Node3D"]
 script = ExtResource("1")
@@ -65,21 +18,8 @@ less_per_level = 0.6
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.29)
 
-[node name="Bell" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Rim" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
-mesh = SubResource("mesh3")
-
-[node name="Clapper" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0)
-mesh = SubResource("mesh5")
-
-[node name="Loop" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.055, 0)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="StatusAction" type="Node" parent="."]
 script = ExtResource("2")

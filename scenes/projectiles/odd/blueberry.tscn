@@ -2,59 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
 [ext_resource type="Script" uid="uid://cqgecod8gvqhy" path="res://scripts/projectiles/motions/pull_motion.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.11, 0.102, 0.353, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.11, 0.102, 0.353, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.26
-height = 0.52
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0, 0, 0.0314, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.12
-height = 0.24
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.478, 0.416, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.478, 0.416, 1, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="TorusMesh" id="mesh5"]
-material = SubResource("mat2")
-inner_radius = 0.32
-outer_radius = 0.44
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.753, 0.627, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.753, 0.627, 1, 1)
-emission_energy_multiplier = 1.8
-
-[sub_resource type="TorusMesh" id="mesh7"]
-material = SubResource("mat3")
-inner_radius = 0.46
-outer_radius = 0.5
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_blueberry.res" id="mesh_shot_blueberry"]
 
 [node name="Blueberry" type="Node3D"]
 physics_interpolation_mode = 1
@@ -64,21 +12,8 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Berry" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Core" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.17)
-mesh = SubResource("mesh3")
-
-[node name="DiskA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.4226, -0.9063, 0, 0.9063, 0.4226, 0, 0, 0)
-mesh = SubResource("mesh5")
-
-[node name="DiskB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.4226, -0.9063, 0, 0.9063, 0.4226, 0, 0, 0)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_blueberry")
 
 [node name="PullMotion" type="Node" parent="."]
 script = ExtResource("2")

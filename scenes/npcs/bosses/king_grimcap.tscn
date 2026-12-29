@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cmsqpsb8fcb7x"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://wvxt0w8nsmrk" path="res://scripts/npcs/bosses/king_grimcap.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://w3mfgvharxxa" path="res://scenes/npcs/deep/rattlecap.tscn" id="4"]
+[ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="5"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/crown.res" id="mesh_crown"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/arm_left.res" id="mesh_arm_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/arm_right.res" id="mesh_arm_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/bosses/king_grimcap/leg_right.res" id="mesh_leg_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 1.35
+height = 4.4
+
+[node name="KingGrimcap" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "King Grimcap"
+description = "The oldest and most evil mushroom in the world. Everything that ever went wrong in the forest was his idea. He leaps, and rings of fire run over the ground. His spores fly in spirals. Lava follows your steps, roots come in rows, and the light of his crown turns around him. When he is furious he does two of those at once and floods his own throne room. Good luck."
+special_interval = 2.2
+enraged_interval = 1.6
+furious_interval = 1.1
+summon_count = 4
+helper = ExtResource("4")
+rain_interval = 6.0
+rain_damage = 14
+rain_drops = 6
+death_slowness = 4.5
+gold = 120
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(2.35, 0, 0, 0, 2.35, 0, 0, 0, 2.35, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
+
+[node name="Crown" type="Node3D" parent="Model/Rig/Body/CapJoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="ArmLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.04, 0)
+
+[node name="ArmRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.04, 0)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.26, 0)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.26, 0)
+
+[node name="Lantern" type="OmniLight3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.7)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="CrownMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint/Crown"]
+mesh = ExtResource("mesh_crown")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
+mesh = ExtResource("mesh_arm_left")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
+mesh = ExtResource("mesh_arm_right")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 1250
+
+[node name="MovementComponent" parent="."]
+walk_speed = 2.4
+sprint_speed = 4.2
+turn_speed = 4.5
+knockback_multiplier = 0.03
+
+[node name="ChaseComponent" parent="."]
+stop_distance = 3.4
+
+[node name="AttackComponent" parent="."]
+damage = 23
+attack_range = 5.0
+arc = 150.0
+windup = 0.55
+cooldown = 1.8
+knockback = 13.0
+
+[node name="BodyAnimationComponent" parent="."]
+flinch_strength = 0.18
+stride = 3.4
+leg_swing = 24.0
+
+[node name="SlamAttackComponent" type="Node" parent="."]
+script = ExtResource("5")
+damage = 24
+attack_range = 5.2
+arc = 360.0
+windup = 0.03
+cooldown = 0.1
+knockback = 14.0
+target_group = &"allies"

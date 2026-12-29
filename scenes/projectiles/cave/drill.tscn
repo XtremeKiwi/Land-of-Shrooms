@@ -2,68 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
 [ext_resource type="Script" uid="uid://c4u4sengkp0sb" path="res://scripts/projectiles/motions/drill_motion.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.788, 0.824, 0.863, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.788, 0.824, 0.863, 1)
-emission_energy_multiplier = 0.2
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.16
-height = 0.42
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.541, 0.576, 0.627, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.03
-outer_radius = 0.06
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat1")
-inner_radius = 0.07
-outer_radius = 0.105
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh5"]
-material = SubResource("mat1")
-inner_radius = 0.11
-outer_radius = 0.15
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.788, 0.541, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat2")
-radius = 0.15
-height = 0.3
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.478, 0.29, 0.125, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh9"]
-material = SubResource("mat3")
-inner_radius = 0.05
-outer_radius = 0.1
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_drill.res" id="mesh_shot_drill"]
 
 [node name="Drill" type="Node3D"]
 physics_interpolation_mode = 1
@@ -73,29 +12,8 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Bit" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.18)
-mesh = SubResource("mesh1")
-
-[node name="Turn0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0, -0.28)
-mesh = SubResource("mesh3")
-
-[node name="Turn1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0, -0.16)
-mesh = SubResource("mesh4")
-
-[node name="Turn2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0, -0.04)
-mesh = SubResource("mesh5")
-
-[node name="Snail" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
-mesh = SubResource("mesh7")
-
-[node name="Swirl" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.29)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_drill")
 
 [node name="DrillMotion" type="Node" parent="."]
 script = ExtResource("2")

@@ -2,121 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b504ea15kh8rt" path="res://scripts/effects/sprout.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cr3s8vovh2r5u" path="res://scenes/projectiles/cave/glow_orb.tscn" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.953, 0.902, 0.812, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.06
-bottom_radius = 0.09
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.384, 0.659, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.18
-height = 0.36
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.541, 0.29, 0.847, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.541, 0.29, 0.847, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.26
-height = 0.52
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat0")
-radius = 0.14
-height = 0.28
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.0941, 0.0627, 0.0941, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat3")
-radius = 0.028
-height = 0.056
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(1, 1, 1, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat4")
-radius = 0.0098
-height = 0.0196
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh11"]
-material = SubResource("mat3")
-radius = 0.028
-height = 0.056
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh12"]
-material = SubResource("mat4")
-radius = 0.0098
-height = 0.0196
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat5"]
-albedo_color = Color(1, 0.827, 0.416, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.827, 0.416, 1)
-emission_energy_multiplier = 2.2
-
-[sub_resource type="SphereMesh" id="mesh14"]
-material = SubResource("mat5")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh15"]
-material = SubResource("mat5")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh16"]
-material = SubResource("mat5")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh17"]
-material = SubResource("mat5")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/lamp_sprout.res" id="mesh_lamp_sprout"]
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/lamp_sprout__head.res" id="mesh_lamp_sprout__head"]
 
 [node name="LampSprout" type="Node3D"]
 script = ExtResource("1")
@@ -125,53 +12,11 @@ interval = 0.8
 distance = 14.0
 speed = 15.0
 
-[node name="Stem" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-mesh = SubResource("mesh1")
-
-[node name="Moss" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.2, 0, 0, 0, 0.4, 0, 0, 0, 1.2, 0, 0.05, 0)
-mesh = SubResource("mesh3")
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh_lamp_sprout")
 
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 
-[node name="Cap" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0, 0.05, 0)
-mesh = SubResource("mesh5")
-
-[node name="Face" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.06)
-mesh = SubResource("mesh6")
-
-[node name="EyeL" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, -0.01, -0.18)
-mesh = SubResource("mesh8")
-
-[node name="GlintL" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0466, 0.0012, -0.201)
-mesh = SubResource("mesh10")
-
-[node name="EyeR" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, -0.01, -0.18)
-mesh = SubResource("mesh11")
-
-[node name="GlintR" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0634, 0.0012, -0.201)
-mesh = SubResource("mesh12")
-
-[node name="Dot0" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.16, 0)
-mesh = SubResource("mesh14")
-
-[node name="Dot1" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001274, 0.16, 0.16)
-mesh = SubResource("mesh15")
-
-[node name="Dot2" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.16, 0.0002548)
-mesh = SubResource("mesh16")
-
-[node name="Dot3" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0003822, 0.16, -0.16)
-mesh = SubResource("mesh17")
+[node name="Model" type="MeshInstance3D" parent="Head"]
+mesh = ExtResource("mesh_lamp_sprout__head")

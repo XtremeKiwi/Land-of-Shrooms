@@ -19,8 +19,7 @@ func grow(sprout_owner: Node3D, spot: Vector3, damage: int, duration: float) -> 
 	_owner = sprout_owner
 	_damage = damage
 	_time_left = duration
-	var ground: Variant = WorldQuery.find_ground(self, spot + Vector3.UP * 0.5)
-	global_position = ground if ground != null else spot
+	global_position = WorldQuery.to_ground(self, spot, 0.5)
 	scale = Vector3.ONE * 0.1
 	create_tween().tween_property(self, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 

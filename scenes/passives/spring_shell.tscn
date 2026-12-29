@@ -3,49 +3,7 @@
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://c6jqbab6c5nby" path="res://scripts/passives/actions/shot_action.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://dk0vbjrmcic2u" path="res://scenes/projectiles/cave/salt.tscn" id="3"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.788, 0.824, 0.863, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh1"]
-material = SubResource("mat0")
-inner_radius = 0.06
-outer_radius = 0.08
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh2"]
-material = SubResource("mat0")
-inner_radius = 0.06
-outer_radius = 0.08
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat0")
-inner_radius = 0.06
-outer_radius = 0.08
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat0")
-inner_radius = 0.06
-outer_radius = 0.08
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.847, 0.706, 0.541, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat1")
-radius = 0.075
-height = 0.15
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/spring_shell.res" id="mesh_item"]
 
 [node name="SpringShell" type="Node3D"]
 script = ExtResource("1")
@@ -60,25 +18,8 @@ pause = 1.2
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.3)
 
-[node name="Coil0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Coil1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0, 0.03)
-mesh = SubResource("mesh2")
-
-[node name="Coil2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0, 0.06)
-mesh = SubResource("mesh3")
-
-[node name="Coil3" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0, 0.09)
-mesh = SubResource("mesh4")
-
-[node name="Shell" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 0, 0.15)
-mesh = SubResource("mesh6")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="ShotAction" type="Node" parent="."]
 script = ExtResource("2")

@@ -5,7 +5,8 @@ extends Node3D
 const SWING_TIME := 0.12
 
 
-func start(attacker: Node3D, looks: Node3D, spot: Vector3, direction: Vector3, wait: float, damage: int, reach: float, arc: float, knockback: float, color: Color) -> void:
+func start(attacker: Node3D, looks: Node3D, spot: Vector3, direction: Vector3, wait: float, damage: int, reach: float,
+		arc: float, knockback: float, color: Color) -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	global_position = spot + Vector3.UP * 0.8
 	rotation.y = atan2(-direction.x, -direction.z)

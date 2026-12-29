@@ -91,7 +91,8 @@ func _spin_to(field: int, user: Node3D) -> void:
 	var start := fposmod(wheel.rotation.z, TAU)
 	wheel.rotation.z = start
 	var tween := create_tween()
-	tween.tween_method(_turn_to, start, start + fposmod(goal - start, TAU) + TAU * full_turns, spin_time).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.tween_method(_turn_to, start, start + fposmod(goal - start, TAU) + TAU * full_turns,
+			spin_time).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(0.25)
 	tween.tween_callback(_stop.bind(field, user))
 	tween.tween_interval(0.5)

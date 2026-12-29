@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c6148mgrciyth"]
+
+[sub_resource type="Gradient" id="soft"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0.15, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_dot"]
+gradient = SubResource("soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.34, 0.2, 0.26, 0.1)
+albedo_texture = SubResource("soft_dot")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 1.5
+distance_fade_mode = 1
+distance_fade_min_distance = 2.0
+distance_fade_max_distance = 8.0
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("mat")
+size = Vector2(11, 3.6)
+
+[sub_resource type="Gradient" id="in_out"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Smoke" type="CPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+physics_interpolation_mode = 2
+cast_shadow = 0
+amount = 30
+lifetime = 16.0
+preprocess = 16.0
+lifetime_randomness = 0.3
+mesh = SubResource("quad")
+emission_shape = 3
+emission_box_extents = Vector3(15, 0.3, 15)
+direction = Vector3(1, 0, 0.3)
+spread = 40.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.15
+initial_velocity_max = 0.5
+scale_amount_min = 0.8
+scale_amount_max = 1.6
+color_ramp = SubResource("in_out")

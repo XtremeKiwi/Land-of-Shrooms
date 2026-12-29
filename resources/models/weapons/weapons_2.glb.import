@@ -1,0 +1,200 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://svviib2ypams"
+path="res://.godot/imported/weapons_2.glb-373cd8187a6ceb6988c6e3a145d67cc2.scn"
+
+[deps]
+
+source_file="res://resources/models/weapons/weapons_2.glb"
+dest_files=["res://.godot/imported/weapons_2.glb-373cd8187a6ceb6988c6e3a145d67cc2.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/weapons/weapons_2_painted.tres",
+"use_external/path": "uid://bhkaeccbs00fp"
+}
+},
+"meshes": {
+"weapons_2_crystal_crossbow": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/crystal_crossbow.res",
+"save_to_file/path": "uid://w07x717q4agv"
+},
+"weapons_2_drill_snail": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/drill_snail.res",
+"save_to_file/path": "uid://bhyns30x7gbu5"
+},
+"weapons_2_drip_ladle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/drip_ladle.res",
+"save_to_file/path": "uid://yw0r28qtfs1c"
+},
+"weapons_2_dripstone_dropper": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/dripstone_dropper.res",
+"save_to_file/path": "uid://be3h1ib42uqi0"
+},
+"weapons_2_dynamite_bundle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/dynamite_bundle.res",
+"save_to_file/path": "uid://butashx6ianel"
+},
+"weapons_2_echo_gong": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/echo_gong.res",
+"save_to_file/path": "uid://bepvxn68hh3xk"
+},
+"weapons_2_echo_horn": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/echo_horn.res",
+"save_to_file/path": "uid://c6licohy63p48"
+},
+"weapons_2_fortune_ball": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/fortune_ball.res",
+"save_to_file/path": "uid://0hlvh13is7tl"
+},
+"weapons_2_fossil_jaw": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/fossil_jaw.res",
+"save_to_file/path": "uid://bjybomqikwxd0"
+},
+"weapons_2_frozen_waterfall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/frozen_waterfall.res",
+"save_to_file/path": "uid://m5j2hsuwyort"
+},
+"weapons_2_gem_slingshot": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/gem_slingshot.res",
+"save_to_file/path": "uid://dv5ndlt6mwhyx"
+},
+"weapons_2_geode_launcher": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/geode_launcher.res",
+"save_to_file/path": "uid://dqr3vpojrg4np"
+},
+"weapons_2_geode_mace": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/geode_mace.res",
+"save_to_file/path": "uid://c27q1dkcsobh6"
+},
+"weapons_2_glow_wand": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/glow_wand.res",
+"save_to_file/path": "uid://dr8k2bimnxvbx"
+},
+"weapons_2_glowworm_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/glowworm_rod.res",
+"save_to_file/path": "uid://bpmnk65hy84n5"
+},
+"weapons_2_grappling_hook": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/grappling_hook.res",
+"save_to_file/path": "uid://cl20yfns6vk8o"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

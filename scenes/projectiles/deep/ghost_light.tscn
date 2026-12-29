@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d0ltab1xt7l2y"]
+
+[ext_resource type="Script" uid="uid://bqwafo8l2g173" path="res://scripts/projectiles/homing_projectile.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_ghost_light.res" id="mesh_shot_ghost_light"]
+
+[node name="GhostLight" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.28
+tumble = 0
+turn_speed = 1.35
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_ghost_light")

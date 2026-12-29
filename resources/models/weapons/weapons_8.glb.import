@@ -1,0 +1,182 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dgdcx8rm2yyfm"
+path="res://.godot/imported/weapons_8.glb-24f1bb15ceb670e986452d8dec68edd9.scn"
+
+[deps]
+
+source_file="res://resources/models/weapons/weapons_8.glb"
+dest_files=["res://.godot/imported/weapons_8.glb-24f1bb15ceb670e986452d8dec68edd9.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/weapons/weapons_8_painted.tres",
+"use_external/path": "uid://80tfcml82ohe"
+}
+},
+"meshes": {
+"weapons_8_angler_vine": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/angler_vine.res",
+"save_to_file/path": "uid://bklw36kk1shre"
+},
+"weapons_8_bottled_storm": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/bottled_storm.res",
+"save_to_file/path": "uid://bctcu8vx370mh"
+},
+"weapons_8_bubble_pipe": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/bubble_pipe.res",
+"save_to_file/path": "uid://dexqxow6h4ylb"
+},
+"weapons_8_heartbeet": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/heartbeet.res",
+"save_to_file/path": "uid://bym0hbbrmklhj"
+},
+"weapons_8_heartbeet_Heart": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/heartbeet__heart.res",
+"save_to_file/path": "uid://cd5ootufbdnje"
+},
+"weapons_8_homesick_spores": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/homesick_spores.res",
+"save_to_file/path": "uid://dnrfks4bu4xy3"
+},
+"weapons_8_hungry_snapper": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/hungry_snapper.res",
+"save_to_file/path": "uid://chrawebuynbcx"
+},
+"weapons_8_hungry_snapper_Head": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/hungry_snapper__head.res",
+"save_to_file/path": "uid://bwmu8jc27y6dt"
+},
+"weapons_8_pogo_stalk": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/pogo_stalk.res",
+"save_to_file/path": "uid://beclvljq1qwcn"
+},
+"weapons_8_ricosnail": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/ricosnail.res",
+"save_to_file/path": "uid://belardw012eue"
+},
+"weapons_8_switcheroot": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/switcheroot.res",
+"save_to_file/path": "uid://csi8vcp60q3f3"
+},
+"weapons_8_throwing_knives": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/throwing_knives.res",
+"save_to_file/path": "uid://chywkk1yr2tb2"
+},
+"weapons_8_war_hammer": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/war_hammer.res",
+"save_to_file/path": "uid://dvnqoyqmni67"
+},
+"weapons_8_yesterblade": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/yesterblade.res",
+"save_to_file/path": "uid://273yef6c3uen"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

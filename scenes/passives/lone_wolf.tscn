@@ -1,46 +1,7 @@
 [gd_scene format=3 uid="uid://bfukge12f2juf"]
 
 [ext_resource type="Script" uid="uid://by0da5sk2ubmv" path="res://scripts/passives/stat_passive.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.478, 0.353, 0.612, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.16
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh2"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.16
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.941, 0.722, 0.816, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh4"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.028
-height = 0.11
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.028
-height = 0.11
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/lone_wolf.res" id="mesh_item"]
 
 [node name="LoneWolf" type="Node3D"]
 script = ExtResource("1")
@@ -55,18 +16,5 @@ stats_per_level = Dictionary[int, float]({2: 0.06, 5: 0.03})
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.42, -0.26)
 
-[node name="EarL" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9511, -0.309, 0, 0.309, 0.9511, 0, 0, 0, 0.5, -0.07, 0.04, 0)
-mesh = SubResource("mesh1")
-
-[node name="EarR" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9511, 0.309, 0, -0.309, 0.9511, 0, 0, 0, 0.5, 0.07, 0.04, 0)
-mesh = SubResource("mesh2")
-
-[node name="InL" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9511, -0.309, 0, 0.309, 0.9511, 0, 0, 0, 0.4, -0.067, 0.035, -0.018)
-mesh = SubResource("mesh4")
-
-[node name="InR" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9511, 0.309, 0, -0.309, 0.9511, 0, 0, 0, 0.4, 0.067, 0.035, -0.018)
-mesh = SubResource("mesh5")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")

@@ -1,25 +1,7 @@
 [gd_scene format=3 uid="uid://b0aupdius1qkw"]
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.91, 0.973, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.91, 0.973, 1, 1)
-emission_energy_multiplier = 0.9
-
-[sub_resource type="BoxMesh" id="mesh1"]
-material = SubResource("mat0")
-size = Vector3(0.26, 0.3, 0.03)
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.541, 0.478, 0.659, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh3"]
-material = SubResource("mat1")
-size = Vector3(0.28, 0.32, 0.02)
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_mirror.res" id="mesh_shot_mirror"]
 
 [node name="Mirror" type="Node3D"]
 physics_interpolation_mode = 1
@@ -29,10 +11,5 @@ tumble = 1
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Glass" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9063, -0.4226, 0, 0.4226, 0.9063, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Back" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9063, -0.4226, 0, 0.4226, 0.9063, 0, 0, 0, 1, 0, 0, 0.025)
-mesh = SubResource("mesh3")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_mirror")

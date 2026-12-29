@@ -31,4 +31,5 @@ func _physics_process(_delta: float) -> void:
 		_was_in_air = false
 		if _peak - height >= MINIMUM_FALL:
 			Shockwave.spawn(user, get_radius(), color)
-			AttackComponent.hurt_area(user, user, user.global_position + Vector3.UP * 0.4, get_radius(), get_damage(_peak - height), 9.0, AggressiveMob.GROUP)
+			AttackComponent.hurt_area(user, user, user.global_position + Vector3.UP * 0.4, get_radius(),
+					get_damage(_peak - height), 9.0, AggressiveMob.GROUP)

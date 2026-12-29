@@ -3,15 +3,14 @@ extends Node3D
 ## Something that drops from above: a blob, or a spike of stone. A ring on the ground shows where, in time to step aside.
 
 const START_HEIGHT := 11.0
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 
 
-static func drop(attacker: Node3D, spot: Vector3, radius: float, damage: int, delay: float, color: Color, target_group: StringName, is_spike := false) -> void:
+static func drop(attacker: Node3D, spot: Vector3, radius: float, damage: int, delay: float, color: Color,
+		target_group: StringName, is_spike := false) -> void:
 	var blob := FallingBlob.new()
 	blob._is_spike = is_spike
 	attacker.get_parent().add_child(blob)
-	var ground: Variant = WorldQuery.find_ground(blob, spot + Vector3.UP * 3.0)
-	blob.global_position = ground if ground != null else spot
+	blob.global_position = WorldQuery.to_ground(blob, spot)
 	blob._fall(attacker, radius, damage, delay, color, target_group)
 
 
@@ -30,7 +29,7 @@ func _fall(attacker: Node3D, radius: float, damage: int, delay: float, color: Co
 		ball.material_override = null
 		ball.scale = Vector3.ONE * radius * 0.42
 	add_child(ball)
-	Shockwave.spawn(self, radius, WARNING_COLOR, 0.12, delay, false)
+	Shockwave.announce(self, radius, delay)
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(ball, "position:y", radius * 1.2 if _is_spike else 0.2, delay).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween.tween_callback(_land.bind(attacker, radius, damage, color, target_group))

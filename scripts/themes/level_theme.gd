@@ -30,9 +30,14 @@ extends Resource
 @export_range(0.0, 1.0) var fire_pit_chance := 0.35
 ## The least and most bear traps in a fighting room.
 @export var bear_traps := Vector2i.ZERO
+## The least and most rivers and pools of lava in a fighting room.
+@export var lava_rivers := Vector2i.ZERO
+@export var lava_pools := Vector2i.ZERO
 ## The switches for how hard a level is: they multiply the health and the damage of all enemies.
 @export var health_factor := 1.0
 @export var damage_factor := 1.0
+## Seconds to defeat the boss.
+@export var boss_time := 270.0
 
 @export_group("Inhabitants")
 ## Everyone who can appear in fighting rooms.
@@ -45,7 +50,7 @@ extends Resource
 @export var animal: PackedScene
 
 @export_group("Music")
-## Songs for fighting. All need the same tempo and key, see Music.
+## Songs for fighting. They play in random order.
 @export var combat_songs: Array[AudioStream] = []
 @export var calm_song: AudioStream
 @export var boss_song: AudioStream
@@ -62,5 +67,6 @@ func create_builder(room: Node3D, rng: RandomNumberGenerator, layers: int) -> Na
 
 
 ## Override this to decorate rooms in another way.
-func create_decorator(_room: Node3D, _shape: RoomShape, _doors: Array[Vector2i], _to_ground: Callable, _is_free: Callable, _rng_seed: int) -> RoomDecorator:
+func create_decorator(_room: Node3D, _shape: RoomShape, _doors: Array[Vector2i], _to_ground: Callable,
+		_is_free: Callable, _rng_seed: int) -> RoomDecorator:
 	return null

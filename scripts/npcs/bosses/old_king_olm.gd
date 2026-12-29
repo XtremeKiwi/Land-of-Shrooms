@@ -48,7 +48,7 @@ func _behave(delta: float) -> void:
 			if burrowing.is_underground and _time_left <= 0.0:
 				_state = State.WARNING
 				_time_left = warning_time
-				Shockwave.spawn(self, slam.attack_range, WARNING_COLOR, 0.12, warning_time, false)
+				Shockwave.announce(self, slam.attack_range, warning_time)
 		State.WARNING:
 			movement.move(Vector3.ZERO, false, delta)
 			movement.face(chasing.direction_to(target))
@@ -112,7 +112,8 @@ func _shine() -> void:
 	var way := 1.0 if randf() < 0.5 else -1.0
 	var angle := model.rotation.y + PI / rays
 	for i in rays:
-		Beam.start_sweep(self, angle + TAU * i / rays, ray_speed * way * (1.0 + 0.12 * phase), ray_time, ray_length, _scale_damage(ray_damage), RAY, attack.target_group)
+		Beam.start_sweep(self, angle + TAU * i / rays, ray_speed * way * (1.0 + 0.12 * phase), ray_time, ray_length,
+				_scale_damage(ray_damage), RAY, attack.target_group)
 
 
 ## They follow slowly and burst when they touch something.

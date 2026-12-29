@@ -3,49 +3,7 @@
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://ddsae7w4flnuu" path="res://scripts/passives/actions/status_action.gd" id="2"]
 [ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="3"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.247, 0.184, 0.4, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.165, 0.122, 0.267, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat0")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat1")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat0")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/shadow_cloak.res" id="mesh_item"]
 
 [node name="ShadowCloak" type="Node3D"]
 script = ExtResource("1")
@@ -56,29 +14,13 @@ joint = "Body"
 trigger = 2
 every = 1.0
 pause = 6.0
+sits_on_surface = false
 
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.24)
 
-[node name="Fold0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.5, 0, 0, 0, 1.663, 0.06237, 0, -0.3534, 0.2934, -0.16, -0.04, -0.06)
-mesh = SubResource("mesh1")
-
-[node name="Fold1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.5, 0, 0, 0, 1.663, 0.06237, 0, -0.3534, 0.2934, -0.08, -0.02, -0.03)
-mesh = SubResource("mesh3")
-
-[node name="Fold2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.5, 0, 0, 0, 1.663, 0.06237, 0, -0.3534, 0.2934, 0, 0, 0)
-mesh = SubResource("mesh4")
-
-[node name="Fold3" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.5, 0, 0, 0, 1.663, 0.06237, 0, -0.3534, 0.2934, 0.08, -0.02, -0.03)
-mesh = SubResource("mesh5")
-
-[node name="Fold4" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.5, 0, 0, 0, 1.663, 0.06237, 0, -0.3534, 0.2934, 0.16, -0.04, -0.06)
-mesh = SubResource("mesh6")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="StatusAction" type="Node" parent="."]
 script = ExtResource("2")

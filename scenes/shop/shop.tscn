@@ -7,13 +7,7 @@
 [ext_resource type="Resource" uid="uid://cfa20qqaoyev1" path="res://resources/loot/powerup_pool.tres" id="5"]
 [ext_resource type="PackedScene" uid="uid://dc7tt8oyrxscy" path="res://scenes/pickups/health_pickup.tscn" id="6"]
 [ext_resource type="Resource" uid="uid://dcowvbnp83guw" path="res://resources/loot/passive_pool.tres" id="7"]
-
-[sub_resource type="StandardMaterial3D" id="rug_mat"]
-albedo_color = Color(0.45, 0.13, 0.16, 1)
-
-[sub_resource type="BoxMesh" id="rug"]
-material = SubResource("rug_mat")
-size = Vector3(13, 0.04, 5.5)
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/rug_shop.res" id="mesh_rug_shop"]
 
 [node name="Shop" type="Node3D"]
 script = ExtResource("1")
@@ -22,9 +16,8 @@ powerups = ExtResource("5")
 passives = ExtResource("7")
 health_pickup = ExtResource("6")
 
-[node name="Rug" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -1.2)
-mesh = SubResource("rug")
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh_rug_shop")
 
 [node name="Shopkeeper" parent="." instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.4)

@@ -76,11 +76,6 @@ func _get_bump(point: Vector3, offset: Vector3) -> Vector3:
 		sin(p.x * 4.3 + p.y * 8.9 + p.z * 5.9 + 4.0)) * 0.5
 
 
-## All points, for making a collision shape.
-func get_points() -> PackedVector3Array:
-	return _vertices
-
-
 ## Everything added so far as one mesh. With glow above 0 it lights up in its own colors.
 ## Give it a material to use that instead of the standard one.
 func build(glow := 0.0, custom_material: Material = null) -> ArrayMesh:

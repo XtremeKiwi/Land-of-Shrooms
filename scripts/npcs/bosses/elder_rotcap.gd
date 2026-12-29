@@ -52,7 +52,7 @@ func _start_special(target: Node3D) -> void:
 	# Not always the obvious choice, so the player has to stay alert.
 	if chasing.distance_to(target) < slam_distance and randf() < 0.65:
 		slam.attack(self, chasing.direction_to(target))
-		Shockwave.spawn(self, slam.attack_range, WARNING_COLOR, 0.1, slam.windup, false)
+		Shockwave.announce(self, slam.attack_range, slam.windup)
 		_crouch(slam.windup)
 	elif randf() < 0.6 and volley.has_clear_shot(self, target):
 		volley.attack(self, chasing.direction_to(target))
@@ -65,7 +65,7 @@ func _start_special(target: Node3D) -> void:
 func _warn_of_charge(time: float) -> void:
 	_charges_left -= 1
 	_charge_warning_left = time
-	Shockwave.spawn(self, 2.5, WARNING_COLOR, 0.1, time, false)
+	Shockwave.announce(self, 2.5, time)
 	_crouch(time)
 
 

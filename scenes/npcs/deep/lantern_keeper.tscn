@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bcrootbvyymqt"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://by3rxw6rn3xws" path="res://scripts/npcs/deep/lantern_keeper.gd" id="2"]
+[ext_resource type="Resource" uid="uid://bl6nlxdm4fbqb" path="res://resources/status/burning.tres" id="4"]
+[ext_resource type="Script" uid="uid://cx4r70pv188fr" path="res://scripts/components/keep_distance_component.gd" id="5"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/lantern_keeper/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/lantern_keeper/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/lantern_keeper/arm_left.res" id="mesh_arm_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/lantern_keeper/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/lantern_keeper/arm_right.res" id="mesh_arm_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/lantern_keeper/leg_right.res" id="mesh_leg_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.42
+height = 1.7
+
+[node name="LanternKeeper" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Lantern Keeper"
+description = "Has walked these tunnels for a hundred years and likes nobody. Three of his lanterns land around you and one right on top of you, and all of them burn. Get out between two of them."
+gold = 7
+burning = ExtResource("4")
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+
+[node name="ArmLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.82, -0.02)
+
+[node name="ArmRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.82, -0.02)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.2, 0)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.2, 0)
+
+[node name="Lantern" type="OmniLight3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.2)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 0.9
+omni_range = 6.0
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
+mesh = ExtResource("mesh_arm_left")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
+mesh = ExtResource("mesh_arm_right")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 80
+
+[node name="MovementComponent" parent="."]
+walk_speed = 2.1
+sprint_speed = 4.0
+turn_speed = 7.0
+
+[node name="AttackComponent" parent="."]
+damage = 17
+attack_range = 2.0
+arc = 360.0
+windup = 0.3
+cooldown = 1.0
+knockback = 6.0
+
+[node name="BodyAnimationComponent" parent="."]
+stride = 0.8
+
+[node name="KeepDistanceComponent" type="Node" parent="."]
+script = ExtResource("5")
+minimum_distance = 8.0
+maximum_distance = 15.0

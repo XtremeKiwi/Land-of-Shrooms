@@ -210,7 +210,8 @@ func _find_targets() -> Array[Node3D]:
 
 
 ## Returns everything that a swing at this spot would hit. Friends of the attacker are left out.
-static func find_in_arc(attacker: Node3D, source: Node3D, spot: Vector3, direction: Vector3, radius: float, width: float, group := &"") -> Array[Node3D]:
+static func find_in_arc(attacker: Node3D, source: Node3D, spot: Vector3, direction: Vector3, radius: float,
+		width: float, group := &"") -> Array[Node3D]:
 	var targets: Array[Node3D] = []
 	for target in WorldQuery.find_bodies(source, spot + Vector3.UP * 0.5, radius):
 		if target == attacker or are_friends(attacker, target):
@@ -257,7 +258,8 @@ static func _steal_life(attacker: Node3D, amount: int) -> void:
 ## Hurts everything around a point, with a ring to show it. For explosions and bursts.
 ## Friends of the attacker are spared. Without a group it hurts anything else.
 ## Returns everything that was in reach.
-static func hurt_area(attacker: Node3D, source: Node3D, center: Vector3, radius: float, amount: int, knock: float, group := &"") -> Array[Node3D]:
+static func hurt_area(attacker: Node3D, source: Node3D, center: Vector3, radius: float, amount: int, knock: float,
+		group := &"") -> Array[Node3D]:
 	var targets := WorldQuery.find_bodies(source, center, radius)
 	for target in targets:
 		if target == attacker or (attacker and are_friends(attacker, target)):

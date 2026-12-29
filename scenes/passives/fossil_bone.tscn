@@ -2,50 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://ctdxtslthurrj" path="res://scripts/passives/actions/boost_action.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.91, 0.863, 0.753, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.025
-bottom_radius = 0.025
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.965, 0.878, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat1")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat1")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat1")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/fossil_bone.res" id="mesh_item"]
 
 [node name="FossilBone" type="Node3D"]
 script = ExtResource("1")
@@ -60,25 +17,8 @@ less_per_level = 0.6
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103, 0.45, 0.282)
 
-[node name="Bone" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="K0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.148, -0.045, 0)
-mesh = SubResource("mesh3")
-
-[node name="K1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, -0.105, 0)
-mesh = SubResource("mesh4")
-
-[node name="K2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.112, 0.105, 0)
-mesh = SubResource("mesh5")
-
-[node name="K3" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.148, 0.045, 0)
-mesh = SubResource("mesh6")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="BoostAction" type="Node" parent="."]
 script = ExtResource("2")

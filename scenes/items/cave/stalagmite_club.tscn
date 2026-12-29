@@ -4,105 +4,7 @@
 [ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
 [ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="3"]
 [ext_resource type="Script" uid="uid://53nmop4oje52" path="res://scripts/items/effects/ring_wave_effect.gd" id="4"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.427, 0.459, 0.486, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.05
-bottom_radius = 0.057499999999999996
-height = 0.5
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.561, 0.592, 0.612, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.12
-bottom_radius = 0.07
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.659, 0.698, 0.745, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat2")
-top_radius = 0.2
-bottom_radius = 0.12
-height = 0.35
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat1")
-top_radius = 0.06
-bottom_radius = 0.2
-height = 0.25
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.384, 0.659, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat3")
-radius = 0.17
-height = 0.34
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.753, 0.784, 0.816, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh10"]
-material = SubResource("mat4")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh11"]
-material = SubResource("mat4")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh12"]
-material = SubResource("mat4")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh13"]
-material = SubResource("mat4")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh14"]
-material = SubResource("mat4")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.18
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/stalagmite_club.res" id="mesh_item"]
 
 [node name="StalagmiteClub" type="Node3D"]
 script = ExtResource("1")
@@ -115,45 +17,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-mesh = SubResource("mesh1")
-
-[node name="Low" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("mesh3")
-
-[node name="Mid" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-mesh = SubResource("mesh5")
-
-[node name="Top" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("mesh6")
-
-[node name="Moss" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 1.08, 0)
-mesh = SubResource("mesh8")
-
-[node name="Spike0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.2, 0.72, 0)
-mesh = SubResource("mesh10")
-
-[node name="Spike1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.8868, 0.4621, 0, -0.03474, 0.06668, -0.9972, -0.4608, 0.8843, 0.07519, 0.06116, 0.72, 0.1904)
-mesh = SubResource("mesh11")
-
-[node name="Spike2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.2896, -0.9571, 0, 0.5839, 0.1767, -0.7924, 0.7584, 0.2295, 0.61, -0.1626, 0.72, 0.1165)
-mesh = SubResource("mesh12")
-
-[node name="Spike3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.3045, -0.9525, 0, 0.5648, 0.1805, 0.8052, -0.767, -0.2452, 0.593, -0.1606, 0.72, -0.1192)
-mesh = SubResource("mesh13")
-
-[node name="Spike4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.875, 0.4842, 0, -0.04041, 0.07301, 0.9965, 0.4825, -0.8719, 0.08345, 0.06436, 0.72, -0.1894)
-mesh = SubResource("mesh14")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

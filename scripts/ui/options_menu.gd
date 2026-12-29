@@ -25,8 +25,8 @@ func _ready() -> void:
 	resolution_row.changed.connect(func(resolution: Vector2i) -> void:
 		GameSettings.resolution = resolution
 		GameSettings.apply_display())
-	ui_row.changed.connect(func(size: float) -> void:
-		GameSettings.ui_size = size
+	ui_row.changed.connect(func(factor: float) -> void:
+		GameSettings.ui_size = factor
 		GameSettings.apply_display())
 	blur_row.changed.connect(func(value: float) -> void: GameSettings.motion_blur = value / 100.0)
 	shake_row.changed.connect(func(value: float) -> void: GameSettings.screen_shake = value / 100.0)
@@ -48,8 +48,8 @@ func _ready() -> void:
 func open() -> void:
 	display_row.show_choices({ true: "Full screen", false: "Window" }, GameSettings.is_fullscreen)
 	var resolutions := {}
-	for size in GameSettings.get_resolutions():
-		resolutions[size] = "%d x %d" % [size.x, size.y]
+	for resolution in GameSettings.get_resolutions():
+		resolutions[resolution] = "%d x %d" % [resolution.x, resolution.y]
 	resolution_row.show_choices(resolutions, GameSettings.resolution)
 	ui_row.show_choices(UI_SIZES, GameSettings.ui_size)
 	blur_row.show_value(GameSettings.motion_blur * 100.0)

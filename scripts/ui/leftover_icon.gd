@@ -29,7 +29,8 @@ static func draw_symbol(canvas: CanvasItem, symbol: RoomData.Leftover, center: V
 			canvas.draw_colored_polygon(PackedVector2Array([center - down, center + right, center + down, center - right]), color)
 		RoomData.Leftover.COMPANION:
 			canvas.draw_circle(center - down * 0.4, radius * 0.45, color)
-			canvas.draw_colored_polygon(PackedVector2Array([center, center + right * 0.8 + down * 0.9, center - right * 0.8 + down * 0.9]), color)
+			canvas.draw_colored_polygon(PackedVector2Array([center, center + right * 0.8 + down * 0.9,
+					center - right * 0.8 + down * 0.9]), color)
 		RoomData.Leftover.PASSIVE:
 			# A star.
 			var star := PackedVector2Array()

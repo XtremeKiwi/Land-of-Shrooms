@@ -1,0 +1,1100 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://c6thuhe21jasd"
+path="res://.godot/imported/nature_cave.glb-60eab6a6286a711d646bc0ccdd298b05.scn"
+
+[deps]
+
+source_file="res://resources/models/nature/nature_cave.glb"
+dest_files=["res://.godot/imported/nature_cave.glb-60eab6a6286a711d646bc0ccdd298b05.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/nature/nature_cave_painted.tres",
+"use_external/path": "uid://c7fv6xhqj8s4n"
+}
+},
+"meshes": {
+"nature_cave_nat_boulder_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_boulder_0.res",
+"save_to_file/path": "uid://cp83h43nmuqlc"
+},
+"nature_cave_nat_boulder_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_boulder_1.res",
+"save_to_file/path": "uid://chs3dghbgo2go"
+},
+"nature_cave_nat_boulder_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_boulder_2.res",
+"save_to_file/path": "uid://02wfw0kxgjxx"
+},
+"nature_cave_nat_boulder_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_boulder_3.res",
+"save_to_file/path": "uid://bobpownnacsdr"
+},
+"nature_cave_nat_cave_bell_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_bell_0.res",
+"save_to_file/path": "uid://2asyfnj8r2pl"
+},
+"nature_cave_nat_cave_bell_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_bell_1.res",
+"save_to_file/path": "uid://b70dg3gg3qcpb"
+},
+"nature_cave_nat_cave_bell_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_bell_2.res",
+"save_to_file/path": "uid://bakleuy5wd43i"
+},
+"nature_cave_nat_cave_bell_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_bell_3.res",
+"save_to_file/path": "uid://bs02llrpshlng"
+},
+"nature_cave_nat_cave_fern_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_fern_0.res",
+"save_to_file/path": "uid://tlxqyu6wl6km"
+},
+"nature_cave_nat_cave_fern_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_fern_1.res",
+"save_to_file/path": "uid://bg3sww8mb1q7s"
+},
+"nature_cave_nat_cave_fern_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_fern_2.res",
+"save_to_file/path": "uid://kkiwhrvgl6yf"
+},
+"nature_cave_nat_cave_fern_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cave_fern_3.res",
+"save_to_file/path": "uid://c28bl2o4x3d6p"
+},
+"nature_cave_nat_cliff_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cliff_0.res",
+"save_to_file/path": "uid://8vvlpjjutp0d"
+},
+"nature_cave_nat_cliff_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cliff_1.res",
+"save_to_file/path": "uid://djsql7v0wwr5v"
+},
+"nature_cave_nat_cliff_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cliff_2.res",
+"save_to_file/path": "uid://bs6hbygfas5a3"
+},
+"nature_cave_nat_cliff_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_cliff_3.res",
+"save_to_file/path": "uid://5t6llvd46gy7"
+},
+"nature_cave_nat_crystal_rock_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_rock_0.res",
+"save_to_file/path": "uid://b7r0s7dqg8jdq"
+},
+"nature_cave_nat_crystal_rock_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_rock_1.res",
+"save_to_file/path": "uid://dktri21ttm2p7"
+},
+"nature_cave_nat_crystal_rock_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_rock_2.res",
+"save_to_file/path": "uid://caomelscahvgw"
+},
+"nature_cave_nat_crystal_rock_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_rock_3.res",
+"save_to_file/path": "uid://cdhvo5ao8kygn"
+},
+"nature_cave_nat_crystal_shards_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_shards_0.res",
+"save_to_file/path": "uid://chu6hdohtwcyn"
+},
+"nature_cave_nat_crystal_shards_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_shards_1.res",
+"save_to_file/path": "uid://b3wcw7o2f1a3d"
+},
+"nature_cave_nat_crystal_shards_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_shards_2.res",
+"save_to_file/path": "uid://corpffvtohyvg"
+},
+"nature_cave_nat_crystal_shards_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_shards_3.res",
+"save_to_file/path": "uid://dypt7mw5feehj"
+},
+"nature_cave_nat_crystal_spires_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_spires_0.res",
+"save_to_file/path": "uid://dqcqcdunbek8x"
+},
+"nature_cave_nat_crystal_spires_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_spires_1.res",
+"save_to_file/path": "uid://bf7frupmgq8sy"
+},
+"nature_cave_nat_crystal_spires_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_spires_2.res",
+"save_to_file/path": "uid://douw3vgj1xmq"
+},
+"nature_cave_nat_crystal_spires_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_crystal_spires_3.res",
+"save_to_file/path": "uid://b8mnqptefv35c"
+},
+"nature_cave_nat_fossil_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_fossil_0.res",
+"save_to_file/path": "uid://dhlhc0cfdhco3"
+},
+"nature_cave_nat_fossil_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_fossil_1.res",
+"save_to_file/path": "uid://d2ytwfvhbav33"
+},
+"nature_cave_nat_fossil_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_fossil_2.res",
+"save_to_file/path": "uid://d2stqyl80uoob"
+},
+"nature_cave_nat_fossil_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_fossil_3.res",
+"save_to_file/path": "uid://di5xlgoxx1e32"
+},
+"nature_cave_nat_geode_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_geode_0.res",
+"save_to_file/path": "uid://x6gpeent4te6"
+},
+"nature_cave_nat_geode_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_geode_1.res",
+"save_to_file/path": "uid://dmklqtfphw75a"
+},
+"nature_cave_nat_geode_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_geode_2.res",
+"save_to_file/path": "uid://di3if61auxeio"
+},
+"nature_cave_nat_geode_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_geode_3.res",
+"save_to_file/path": "uid://c65asbomynqfs"
+},
+"nature_cave_nat_glow_worms_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_glow_worms_0.res",
+"save_to_file/path": "uid://86y6rkg3bsay"
+},
+"nature_cave_nat_glow_worms_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_glow_worms_1.res",
+"save_to_file/path": "uid://cp87e540tkaqh"
+},
+"nature_cave_nat_glow_worms_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_glow_worms_2.res",
+"save_to_file/path": "uid://dokfhg2ge3mrc"
+},
+"nature_cave_nat_glow_worms_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_glow_worms_3.res",
+"save_to_file/path": "uid://cjd518j735c5a"
+},
+"nature_cave_nat_hanging_moss_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_moss_0.res",
+"save_to_file/path": "uid://l55b66m40thb"
+},
+"nature_cave_nat_hanging_moss_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_moss_1.res",
+"save_to_file/path": "uid://c7hgod4mcf163"
+},
+"nature_cave_nat_hanging_moss_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_moss_2.res",
+"save_to_file/path": "uid://dl7gxlhpglc8t"
+},
+"nature_cave_nat_hanging_moss_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_moss_3.res",
+"save_to_file/path": "uid://ch2j88ri3yqsg"
+},
+"nature_cave_nat_hanging_roots_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_roots_0.res",
+"save_to_file/path": "uid://brfa3qouh8joo"
+},
+"nature_cave_nat_hanging_roots_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_roots_1.res",
+"save_to_file/path": "uid://nshjexiwh3il"
+},
+"nature_cave_nat_hanging_roots_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_roots_2.res",
+"save_to_file/path": "uid://wnj12nc7gmro"
+},
+"nature_cave_nat_hanging_roots_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_hanging_roots_3.res",
+"save_to_file/path": "uid://cj1auqbfdv287"
+},
+"nature_cave_nat_lantern_mushroom_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lantern_mushroom_0.res",
+"save_to_file/path": "uid://xukbac58n8w8"
+},
+"nature_cave_nat_lantern_mushroom_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lantern_mushroom_1.res",
+"save_to_file/path": "uid://bsl8wpvd6kvfc"
+},
+"nature_cave_nat_lantern_mushroom_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lantern_mushroom_2.res",
+"save_to_file/path": "uid://bqag3qllttwbv"
+},
+"nature_cave_nat_lantern_mushroom_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lantern_mushroom_3.res",
+"save_to_file/path": "uid://51h5m0vcgxyi"
+},
+"nature_cave_nat_lichen_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lichen_0.res",
+"save_to_file/path": "uid://be8fgbsjlic78"
+},
+"nature_cave_nat_lichen_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lichen_1.res",
+"save_to_file/path": "uid://ci57igkfq8y8x"
+},
+"nature_cave_nat_lichen_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lichen_2.res",
+"save_to_file/path": "uid://dwi7asfklpbjr"
+},
+"nature_cave_nat_lichen_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_lichen_3.res",
+"save_to_file/path": "uid://t1o0mlgn1i1u"
+},
+"nature_cave_nat_moss_cushion_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_cushion_0.res",
+"save_to_file/path": "uid://braci5i61cedd"
+},
+"nature_cave_nat_moss_cushion_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_cushion_1.res",
+"save_to_file/path": "uid://cifokojugiasr"
+},
+"nature_cave_nat_moss_cushion_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_cushion_2.res",
+"save_to_file/path": "uid://cfrpaj35ssxd4"
+},
+"nature_cave_nat_moss_cushion_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_cushion_3.res",
+"save_to_file/path": "uid://dx3rwecl5atwc"
+},
+"nature_cave_nat_moss_tuft_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_tuft_0.res",
+"save_to_file/path": "uid://b0440id64caey"
+},
+"nature_cave_nat_moss_tuft_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_tuft_1.res",
+"save_to_file/path": "uid://b1u7tvecftesf"
+},
+"nature_cave_nat_moss_tuft_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_tuft_2.res",
+"save_to_file/path": "uid://b3ixc2hvqmtfd"
+},
+"nature_cave_nat_moss_tuft_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_moss_tuft_3.res",
+"save_to_file/path": "uid://dy0owkmnysx4u"
+},
+"nature_cave_nat_pillar_moss_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_pillar_moss_0.res",
+"save_to_file/path": "uid://dx0swt2tcclmv"
+},
+"nature_cave_nat_pillar_moss_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_pillar_moss_1.res",
+"save_to_file/path": "uid://b0oucccbmotm2"
+},
+"nature_cave_nat_pillar_moss_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_pillar_moss_2.res",
+"save_to_file/path": "uid://b6va64pr6tuvv"
+},
+"nature_cave_nat_pillar_moss_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_pillar_moss_3.res",
+"save_to_file/path": "uid://b05iiratqhycm"
+},
+"nature_cave_nat_puffball_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_puffball_0.res",
+"save_to_file/path": "uid://gw8gw4g5fppg"
+},
+"nature_cave_nat_puffball_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_puffball_1.res",
+"save_to_file/path": "uid://sxbjxcs3yxqn"
+},
+"nature_cave_nat_puffball_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_puffball_2.res",
+"save_to_file/path": "uid://xwlens0hsx77"
+},
+"nature_cave_nat_puffball_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_puffball_3.res",
+"save_to_file/path": "uid://r4b6pd0kg4n6"
+},
+"nature_cave_nat_rock_pillar_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rock_pillar_0.res",
+"save_to_file/path": "uid://c3gdnd4vqyp0"
+},
+"nature_cave_nat_rock_pillar_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rock_pillar_1.res",
+"save_to_file/path": "uid://p4m0tf4d7d0i"
+},
+"nature_cave_nat_rock_pillar_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rock_pillar_2.res",
+"save_to_file/path": "uid://b6x1ls71rvvvj"
+},
+"nature_cave_nat_rock_pillar_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rock_pillar_3.res",
+"save_to_file/path": "uid://bje4gwy4fihm"
+},
+"nature_cave_nat_root_moss_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_moss_0.res",
+"save_to_file/path": "uid://d7repshw1pye"
+},
+"nature_cave_nat_root_moss_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_moss_1.res",
+"save_to_file/path": "uid://gxnavehyri2e"
+},
+"nature_cave_nat_root_moss_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_moss_2.res",
+"save_to_file/path": "uid://bdnw3igq6cji7"
+},
+"nature_cave_nat_root_moss_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_moss_3.res",
+"save_to_file/path": "uid://btr270episkc0"
+},
+"nature_cave_nat_root_tangle_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_tangle_0.res",
+"save_to_file/path": "uid://c3dv2c31trwn6"
+},
+"nature_cave_nat_root_tangle_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_tangle_1.res",
+"save_to_file/path": "uid://bn5bse4pwh5gx"
+},
+"nature_cave_nat_root_tangle_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_tangle_2.res",
+"save_to_file/path": "uid://buej8h2owxywx"
+},
+"nature_cave_nat_root_tangle_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_root_tangle_3.res",
+"save_to_file/path": "uid://d4gcn4qcpmc8o"
+},
+"nature_cave_nat_rubble_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rubble_0.res",
+"save_to_file/path": "uid://d20axkcp4nx0e"
+},
+"nature_cave_nat_rubble_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rubble_1.res",
+"save_to_file/path": "uid://b0gcurp2rfi77"
+},
+"nature_cave_nat_rubble_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rubble_2.res",
+"save_to_file/path": "uid://lw4bay8itwdy"
+},
+"nature_cave_nat_rubble_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_rubble_3.res",
+"save_to_file/path": "uid://b1s4bi1kx5fgg"
+},
+"nature_cave_nat_shelf_mushroom_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_shelf_mushroom_0.res",
+"save_to_file/path": "uid://c0adlxrlr07ih"
+},
+"nature_cave_nat_shelf_mushroom_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_shelf_mushroom_1.res",
+"save_to_file/path": "uid://c3iqlkj7lewd4"
+},
+"nature_cave_nat_shelf_mushroom_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_shelf_mushroom_2.res",
+"save_to_file/path": "uid://bsf6tieiopbx4"
+},
+"nature_cave_nat_shelf_mushroom_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_shelf_mushroom_3.res",
+"save_to_file/path": "uid://bmxoo8rruup0x"
+},
+"nature_cave_nat_slab_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_slab_0.res",
+"save_to_file/path": "uid://cagf004e5t8gm"
+},
+"nature_cave_nat_slab_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_slab_1.res",
+"save_to_file/path": "uid://dxfu3nbqkog86"
+},
+"nature_cave_nat_slab_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_slab_2.res",
+"save_to_file/path": "uid://cimauvduxlul8"
+},
+"nature_cave_nat_slab_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_slab_3.res",
+"save_to_file/path": "uid://b4o1i86s6cjoj"
+},
+"nature_cave_nat_spore_stalks_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_spore_stalks_0.res",
+"save_to_file/path": "uid://1umkcyk844fe"
+},
+"nature_cave_nat_spore_stalks_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_spore_stalks_1.res",
+"save_to_file/path": "uid://b76ibe65ehvpe"
+},
+"nature_cave_nat_spore_stalks_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_spore_stalks_2.res",
+"save_to_file/path": "uid://dghhf72tmee10"
+},
+"nature_cave_nat_spore_stalks_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_spore_stalks_3.res",
+"save_to_file/path": "uid://rhlauj8lc1y7"
+},
+"nature_cave_nat_stalactite_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalactite_0.res",
+"save_to_file/path": "uid://comw5q886lgyq"
+},
+"nature_cave_nat_stalactite_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalactite_1.res",
+"save_to_file/path": "uid://bljveqr6kb8lf"
+},
+"nature_cave_nat_stalactite_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalactite_2.res",
+"save_to_file/path": "uid://d2n7ohwsayo2"
+},
+"nature_cave_nat_stalactite_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalactite_3.res",
+"save_to_file/path": "uid://uy2so60i123y"
+},
+"nature_cave_nat_stalagmite_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalagmite_0.res",
+"save_to_file/path": "uid://b5yjkcucdylie"
+},
+"nature_cave_nat_stalagmite_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalagmite_1.res",
+"save_to_file/path": "uid://b2bn63l7pv3db"
+},
+"nature_cave_nat_stalagmite_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalagmite_2.res",
+"save_to_file/path": "uid://cfhfss6iecebf"
+},
+"nature_cave_nat_stalagmite_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stalagmite_3.res",
+"save_to_file/path": "uid://cojlq08thphvd"
+},
+"nature_cave_nat_stone_log_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stone_log_0.res",
+"save_to_file/path": "uid://50jt64j0oda0"
+},
+"nature_cave_nat_stone_log_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stone_log_1.res",
+"save_to_file/path": "uid://diacduqg2wmw3"
+},
+"nature_cave_nat_stone_log_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stone_log_2.res",
+"save_to_file/path": "uid://3jgt0t6lw2td"
+},
+"nature_cave_nat_stone_log_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_stone_log_3.res",
+"save_to_file/path": "uid://c1381hhxw8khs"
+},
+"nature_cave_nat_tiered_mushroom_0": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_tiered_mushroom_0.res",
+"save_to_file/path": "uid://cj7mgl100tdo3"
+},
+"nature_cave_nat_tiered_mushroom_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_tiered_mushroom_1.res",
+"save_to_file/path": "uid://bect34mpcyjtq"
+},
+"nature_cave_nat_tiered_mushroom_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_tiered_mushroom_2.res",
+"save_to_file/path": "uid://b85oolhlc2fck"
+},
+"nature_cave_nat_tiered_mushroom_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/nature/meshes/nat_tiered_mushroom_3.res",
+"save_to_file/path": "uid://beiuxihvxu5vf"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dgm6fprdh2lmd"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dn4o53nhqi0vu" path="res://scripts/npcs/deep/grave_bell.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/grave_bell/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/grave_bell/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/grave_bell/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/grave_bell/leg_right.res" id="mesh_leg_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.62
+height = 1.95
+
+[node name="GraveBell" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Grave Bell"
+description = "Walks around and tolls for everyone who is lost down here. Three rings run over the ground, one after the other. Jump three times, in the same rhythm."
+gold = 7
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.2, 0)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.2, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 115
+
+[node name="MovementComponent" parent="."]
+walk_speed = 1.8
+sprint_speed = 3.2
+turn_speed = 5.0
+knockback_multiplier = 0.35
+
+[node name="ChaseComponent" parent="."]
+stop_distance = 3.0
+
+[node name="AttackComponent" parent="."]
+damage = 16
+attack_range = 2.6
+arc = 360.0
+windup = 0.5
+cooldown = 1.5
+knockback = 8.0
+
+[node name="BodyAnimationComponent" parent="."]
+stride = 1.2
+leg_swing = 22.0
+flinch_strength = 0.4

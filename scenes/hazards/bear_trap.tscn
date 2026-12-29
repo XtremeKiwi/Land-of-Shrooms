@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://y7kcwuufio53"]
 
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/bear_trap.res" id="mesh_base"]
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/bear_trap_jaw.res" id="mesh_jaw"]
 [ext_resource type="Script" uid="uid://bhbgh7ggda4lr" path="res://scripts/hazards/bear_trap.gd" id="1"]
 [ext_resource type="Resource" uid="uid://bvs16iq0vykay" path="res://resources/status/trapped.tres" id="2"]
 
@@ -17,9 +19,12 @@ shape = SubResource("shape")
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = ExtResource("mesh_base")
 
 [node name="LeftJaw" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = ExtResource("mesh_jaw")
 
 [node name="RightJaw" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.08, 0)
+mesh = ExtResource("mesh_jaw")

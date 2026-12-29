@@ -3,6 +3,8 @@ extends Resource
 ## One kind of powerup: which stat it improves, and by how much for each rarity.
 
 @export var name := "Powerup"
+## What it looks like when it lies in a room.
+@export var model: Mesh
 @export var stat := StatsComponent.Stat.DAMAGE
 ## 0.1 means +10 %. For max health it is the number of points.
 @export var common_amount := 0.1

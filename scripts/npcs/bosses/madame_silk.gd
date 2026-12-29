@@ -53,7 +53,7 @@ func _behave(delta: float) -> void:
 				return
 			var to_target := chasing.direction_to(target)
 			if chasing.distance_to(target) < attack.attack_range - 0.5 and attack.attack(self, to_target):
-				Shockwave.spawn(self, attack.attack_range, WARNING_COLOR, 0.12, attack.windup, false)
+				Shockwave.announce(self, attack.attack_range, attack.windup)
 			movement.move(direction, true, delta)
 		State.CROUCHING:
 			movement.move(Vector3.ZERO, false, delta)
@@ -99,9 +99,7 @@ func _crouch(time: float) -> void:
 
 
 func _leap(target: Node3D) -> void:
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * 0.45
+	var spot := WorldQuery.predict_spot(target, 0.45)
 	var way := (spot - global_position).limit_length(maximum_leap)
 	_state = State.LEAPING
 	_air_time = 0.0
@@ -156,7 +154,8 @@ func _lay_webs(target: Node3D) -> void:
 		var offset := Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(3.0, 7.0)
 		var spot := target.global_position + offset
 		FallingBlob.drop(self, spot, web_radius, _scale_damage(8), 0.9 + 0.12 * i, WEB, attack.target_group)
-		create_tween().tween_callback(GroundZone.spawn_hostile.bind(self, spot, web_radius, web_time, WEB, _scale_damage(2), silk)).set_delay(0.9 + 0.12 * i)
+		create_tween().tween_callback(GroundZone.spawn_hostile.bind(self, spot, web_radius, web_time, WEB,
+				_scale_damage(2), silk)).set_delay(0.9 + 0.12 * i)
 
 
 func _play_attack() -> void:

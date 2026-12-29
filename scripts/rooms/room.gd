@@ -7,6 +7,7 @@ signal cleared
 ## The speed bonus for clearing the room.
 signal bonus_earned(gold: int)
 signal door_entered(direction: Vector2i)
+signal enemy_beaten
 
 const WEAPON_CHEST := preload("res://scenes/rooms/loot_chest.tscn")
 const RANGED_CHEST := preload("res://scenes/rooms/ranged_chest.tscn")
@@ -46,7 +47,6 @@ const GOLD_SHARE := 0.6
 ## Seconds to clear a room: a base, plus one for this much enemy health.
 const BASE_TIME := 30.0
 const HEALTH_PER_SECOND := 9.0
-const BOSS_TIME := 270.0
 ## About how much health each of the little ones on a Budding Cap has.
 const BUD_HEALTH := 25
 ## The biggest possible speed bonus: a base, plus one gold for this much enemy health.
@@ -200,7 +200,7 @@ func _create_timer() -> void:
 		if child is BuddingCap:
 			total_health += roundi(BUD_HEALTH * child.bud_count * data.theme.health_factor)
 	if data.type == RoomData.Type.BOSS:
-		timer.time_limit = BOSS_TIME
+		timer.time_limit = data.theme.boss_time
 		timer.max_bonus = 0
 	else:
 		timer.time_limit = snappedf(BASE_TIME + total_health / HEALTH_PER_SECOND, 5.0)
@@ -260,6 +260,7 @@ func _add_reinforcements(scene: PackedScene, count: int, spot: Vector3) -> void:
 func _on_enemy_died(enemy: AggressiveMob) -> void:
 	GoldPickup.scatter.call_deferred(self, enemy.global_position, ceili(enemy.gold * GOLD_SHARE))
 	_enemies_left -= 1
+	enemy_beaten.emit()
 	if _enemies_left == 0:
 		_clear()
 

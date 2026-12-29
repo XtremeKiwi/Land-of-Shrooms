@@ -16,6 +16,10 @@ const DISTRACTIONS := &"distractions"
 ## What is being chased, or null.
 var target: Node3D = null
 
+## The answer of get_direction() for the current physics frame. Several parts of a creature ask for it.
+var _direction := Vector3.ZERO
+var _direction_frame := -1
+
 
 ## Notices the nearest target at once, even beyond detect_distance. Useful after being hit.
 func alert() -> void:
@@ -26,8 +30,11 @@ func find_nearest() -> Node3D:
 	var nearest := super()
 	if target_group != &"player":
 		return nearest
+	var best := _rate(nearest) if nearest else INF
 	for distraction: Node3D in get_tree().get_nodes_in_group(DISTRACTIONS):
-		if nearest == null or _rate(distraction) < _rate(nearest):
+		var rating := _rate(distraction)
+		if rating < best:
+			best = rating
 			nearest = distraction
 	return nearest
 
@@ -40,6 +47,15 @@ func _rate(candidate: Node3D) -> float:
 ## Returns the way to the target, around obstacles if the room knows them.
 ## Returns Vector3.ZERO if there is no target or it is within reach.
 func get_direction() -> Vector3:
+	var frame := Engine.get_physics_frames()
+	# The target can also disappear in the middle of a frame.
+	if frame != _direction_frame or (target != null and not is_instance_valid(target)):
+		_direction_frame = frame
+		_direction = _find_direction()
+	return _direction
+
+
+func _find_direction() -> Vector3:
 	var nearest := find_nearest()
 	if nearest == null or distance_to(nearest) > (lose_distance if target else detect_distance):
 		target = null

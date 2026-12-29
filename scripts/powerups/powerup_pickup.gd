@@ -5,17 +5,19 @@ extends Pickup
 var powerup: Powerup
 var amount := 0.0
 
-@onready var gem: MeshInstance3D = $Gem
+@onready var shape: MeshInstance3D = $Shape
+## Shows how rare it is.
+@onready var ring: MeshInstance3D = $Ring
 
 
 func _ready() -> void:
 	_show_label("%s\n%s" % [item_name, StatsComponent.describe(powerup.stat, amount)])
-	gem.material_override = Materials.glowing(color, 0.6)
-	$Gem/GemBottom.material_override = gem.material_override
+	shape.mesh = powerup.model
+	ring.material_override = Materials.glowing(color, 1.0)
 
 
 func _get_spinner() -> Node3D:
-	return gem
+	return shape
 
 
 func _collect(body: Node3D) -> bool:

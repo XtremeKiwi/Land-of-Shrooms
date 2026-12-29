@@ -11,7 +11,6 @@ const DIM := Color("b3a888")
 ## On paper.
 const INK := Color("3b2817")
 const FADED_INK := Color("8a6a43")
-const RED_INK := Color("8f2a1c")
 
 
 ## For texts with bbcode: "#f3e6c8".

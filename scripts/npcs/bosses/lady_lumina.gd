@@ -50,7 +50,7 @@ func _behave(delta: float) -> void:
 				return
 			movement.move(direction * 0.6, false, delta)
 			if chasing.distance_to(target) < slam.attack_range - 1.0 and slam.attack(self, chasing.direction_to(target)):
-				Shockwave.spawn(self, slam.attack_range, WARNING_COLOR, 0.12, slam.windup, false)
+				Shockwave.announce(self, slam.attack_range, slam.windup)
 			else:
 				_wait_for_special(target, delta)
 		State.HIDDEN:
@@ -96,8 +96,7 @@ func _vanish(target: Node3D) -> void:
 	# On another side of the target, never too far from the middle of the room.
 	var around := (Vector3.FORWARD * randf_range(6.5, 9.5)).rotated(Vector3.UP, randf() * TAU)
 	var spot := (target.global_position + around).limit_length(15.0)
-	var ground: Variant = WorldQuery.find_ground(self, spot + Vector3.UP * 3.0)
-	global_position = (ground if ground != null else spot) + Vector3.UP * 0.1
+	global_position = WorldQuery.to_ground(self, spot) + Vector3.UP * 0.1
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()
 	Shockwave.spawn(self, 2.5, LIGHT, 0.12, _time_left, false)
@@ -155,7 +154,8 @@ func _shoot_ring(count: int) -> void:
 
 func _shoot(angle: float) -> void:
 	var direction := Vector3.FORWARD.rotated(Vector3.UP, angle)
-	Projectile.shoot(SPORE, self, global_position + Vector3.UP * 0.9 + direction * 1.3, direction, _scale_damage(spore_damage), spore_speed, 24.0)
+	Projectile.shoot(SPORE, self, global_position + Vector3.UP * 0.9 + direction * 1.3, direction,
+			_scale_damage(spore_damage), spore_speed, 24.0)
 
 
 # --- The flash ---
@@ -169,8 +169,7 @@ func _gather(target: Node3D) -> void:
 	var turn := randf() * TAU
 	for i in count:
 		var spot := target.global_position + (Vector3.FORWARD * randf_range(4.5, 7.5)).rotated(Vector3.UP, turn + TAU * i / count)
-		var ground: Variant = WorldQuery.find_ground(self, spot.limit_length(17.0) + Vector3.UP * 3.0)
-		_safe_spots.append(ground if ground != null else spot)
+		_safe_spots.append(WorldQuery.to_ground(self, spot.limit_length(17.0)))
 		GroundZone.spawn_hostile(self, _safe_spots[i], safe_radius, gather_time, SAFE, 0)
 	Toast.announce(self, "Lady Lumina gathers the light", "Quick, into a green circle!")
 	Sounds.play_at(Sounds.FUSE, self, 0.6)

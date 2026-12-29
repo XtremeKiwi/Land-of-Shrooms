@@ -5,33 +5,45 @@ extends MeshInstance3D
 const SCENE_PATH := "res://scenes/effects/shockwave.tscn"
 ## Rings at least this big are heavy enough to shake the screen.
 const HEAVY_RADIUS := 3.0
+## Whatever is about to hurt the player is announced in this color.
+const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
+
+## Kept, because otherwise it would be read from the disk again whenever no ring is left.
+static var _scene: PackedScene = null
 
 
 ## Shows a ring around an object. With fade off it stays visible until it reaches
 ## the full radius, which makes it useful as a warning before an attack lands.
 static func spawn(source: Node3D, radius: float, color: Color, height := 0.1, duration := 0.35, fade := true) -> void:
-	var ring: Shockwave = load(SCENE_PATH).instantiate()
-	source.get_parent().add_child(ring)
-	ring.global_position = source.global_position + Vector3.UP * height
-	ring._play(radius, color, duration, fade)
+	_add(source, source.global_position + Vector3.UP * height, radius, color, duration, fade)
+
+
+## A red ring around an object that grows until the danger is there.
+static func announce(source: Node3D, radius: float, time: float, height := 0.12) -> void:
+	spawn(source, radius, WARNING_COLOR, height, time, false)
 
 
 ## A red ring on the ground at some spot, where something is about to happen.
 static func warn(source: Node3D, spot: Vector3, radius: float, time: float) -> void:
 	var marker := Node3D.new()
 	source.get_parent().add_child(marker)
-	var ground: Variant = WorldQuery.find_ground(marker, spot + Vector3.UP * 2.0)
-	marker.global_position = ground if ground != null else spot
-	spawn(marker, radius, Color(1.0, 0.1, 0.1, 0.9), 0.12, time, false)
+	marker.global_position = WorldQuery.to_ground(marker, spot, 2.0)
+	announce(marker, radius, time)
 	marker.create_tween().tween_callback(marker.queue_free).set_delay(time + 0.2)
 
 
 ## The same around a point instead of an object.
 static func spawn_at(source: Node3D, spot: Vector3, radius: float, color: Color, duration := 0.35) -> void:
-	var ring: Shockwave = load(SCENE_PATH).instantiate()
+	_add(source, spot + Vector3.UP * 0.15, radius, color, duration, true)
+
+
+static func _add(source: Node3D, spot: Vector3, radius: float, color: Color, duration: float, fade: bool) -> void:
+	if _scene == null:
+		_scene = load(SCENE_PATH)
+	var ring: Shockwave = _scene.instantiate()
 	source.get_parent().add_child(ring)
-	ring.global_position = spot + Vector3.UP * 0.15
-	ring._play(radius, color, duration, true)
+	ring.global_position = spot
+	ring._play(radius, color, duration, fade)
 
 
 func _play(radius: float, color: Color, duration: float, fade: bool) -> void:

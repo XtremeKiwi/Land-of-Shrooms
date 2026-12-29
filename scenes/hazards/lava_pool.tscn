@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dpme6p87jhkf4"]
+
+[ext_resource type="Script" uid="uid://bcogm4ken0ofy" path="res://scripts/hazards/lava.gd" id="1"]
+
+[node name="LavaPool" type="Node3D"]
+script = ExtResource("1")

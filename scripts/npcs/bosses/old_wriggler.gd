@@ -72,7 +72,7 @@ func _prepare(target: Node3D) -> void:
 		_jumps_left = [1, 3, 5][phase]
 	_state = State.WARNING
 	_time_left = warning_time
-	Shockwave.spawn(self, slam.attack_range, WARNING_COLOR, 0.12, warning_time, false)
+	Shockwave.announce(self, slam.attack_range, warning_time)
 
 
 func _jump(target: Node3D) -> void:
@@ -124,7 +124,8 @@ func _spit(target: Node3D) -> void:
 	if is_enraged:
 		for i in 1 + 2 * phase:
 			var offset := Vector3.ZERO if i == 0 else Vector3(randf_range(-5.0, 5.0), 0.0, randf_range(-5.0, 5.0))
-			FallingBlob.drop(self, target.global_position + offset, 1.9, _scale_damage(rock_damage), 1.0 + 0.12 * i, EARTH_COLOR, attack.target_group)
+			FallingBlob.drop(self, target.global_position + offset, 1.9, _scale_damage(rock_damage), 1.0 + 0.12 * i,
+					EARTH_COLOR, attack.target_group)
 
 
 func _play_attack() -> void:

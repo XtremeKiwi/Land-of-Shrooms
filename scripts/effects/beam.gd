@@ -3,7 +3,6 @@ extends Node3D
 ## A straight ray of light or silk that hurts everyone it touches. Rocks and trees stop it.
 ## fire() is a single flash. start_sweep() is a ray that stays and turns around whoever makes it.
 
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 const FLASH_TIME := 0.28
 ## Rays that turn are this high above the ground, and only hurt whoever is lower than this.
 const SWEEP_HEIGHT := 0.55
@@ -35,11 +34,12 @@ static func find_length(source: Node3D, from: Vector3, direction: Vector3, lengt
 
 ## Shows a thin red line where a ray is about to be.
 static func warn(source: Node3D, from: Vector3, direction: Vector3, length: float, time: float) -> void:
-	Rope.flash(source, from, from + direction * find_length(source, from, direction, length), WARNING_COLOR, time)
+	Rope.flash(source, from, from + direction * find_length(source, from, direction, length), Shockwave.WARNING_COLOR, time)
 
 
 ## Hurts everyone in the way at once. Returns who was hit.
-static func fire(attacker: Node3D, from: Vector3, direction: Vector3, length: float, width: float, damage: int, color: Color, group: StringName) -> Array[Node3D]:
+static func fire(attacker: Node3D, from: Vector3, direction: Vector3, length: float, width: float, damage: int,
+		color: Color, group: StringName) -> Array[Node3D]:
 	length = find_length(attacker, from, direction, length)
 	var ray := Beam.new()
 	attacker.get_parent().add_child(ray)
@@ -70,7 +70,8 @@ static func _find_touched(source: Node3D, from: Vector3, direction: Vector3, len
 
 ## A ray that turns around its owner until the time is over. Jump over it.
 ## The angle is in radians, and the speed in radians per second. For a moment it is only a warning.
-static func start_sweep(attacker: Node3D, angle: float, turn_speed: float, time: float, length: float, damage: int, color: Color, group: StringName, warning := 0.8) -> void:
+static func start_sweep(attacker: Node3D, angle: float, turn_speed: float, time: float, length: float, damage: int,
+		color: Color, group: StringName, warning := 0.8) -> void:
 	var ray := Beam.new()
 	ray._owner = attacker
 	ray._length = length

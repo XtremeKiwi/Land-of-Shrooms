@@ -12,14 +12,15 @@
 [ext_resource type="PackedScene" uid="uid://fhrce8klil87" path="res://scenes/npcs/bosses/madame_silk.tscn" id="c_madame_silk"]
 [ext_resource type="PackedScene" uid="uid://coajs83s767og" path="res://scenes/npcs/bosses/old_king_olm.tscn" id="c_old_king_olm"]
 [ext_resource type="PackedScene" uid="uid://cdo4wvvaq6jce" path="res://scenes/npcs/bosses/lady_lumina.tscn" id="c_lady_lumina"]
+[ext_resource type="PackedScene" uid="uid://cmsqpsb8fcb7x" path="res://scenes/npcs/bosses/king_grimcap.tscn" id="d_king"]
 
 [sub_resource type="Resource" id="page0"]
 script = ExtResource("p")
 title = "About bosses"
-text = "Every level ends with one of these: the first five live in the forest, and the others in the caves. A boss has three phases. At two thirds of its health it gets angry, and at one third furious. Each time it calls for help and attacks more often, and spores rain down where you are going, so change direction. You have 270 seconds."
+text = "Every level ends with one of these: the first five live in the forest, and the next five in the caves. At the very bottom, in the Emberwood, sits the last one: King Grimcap. A boss has three phases. At two thirds of its health it gets angry, and at one third furious. Each time it calls for help and attacks more often, and spores rain down where you are going, so change direction. You have 270 seconds, and 420 for the king."
 
 [resource]
 script = ExtResource("c")
 title = "Bosses"
-creatures = Array[PackedScene]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("c_grandmother_geode"), ExtResource("c_baron_fang"), ExtResource("c_madame_silk"), ExtResource("c_old_king_olm"), ExtResource("c_lady_lumina")])
+creatures = Array[PackedScene]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("c_grandmother_geode"), ExtResource("c_baron_fang"), ExtResource("c_madame_silk"), ExtResource("c_old_king_olm"), ExtResource("c_lady_lumina"), ExtResource("d_king")])
 pages = Array[ExtResource("p")]([SubResource("page0")])

@@ -32,9 +32,7 @@ func _behave(delta: float) -> void:
 
 
 func _jump(target: Node3D) -> void:
-	var goal := target.global_position
-	if target is CharacterBody3D:
-		goal += Vector3(target.velocity.x, 0.0, target.velocity.z) * foresight
+	var goal := WorldQuery.predict_spot(target, foresight)
 	var way := goal - global_position
 	way = Vector3(way.x, 0.0, way.z).limit_length(maximum_jump) + Vector3.UP * way.y
 	_is_jumping = true

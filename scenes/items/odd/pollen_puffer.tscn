@@ -9,100 +9,7 @@
 [ext_resource type="Resource" uid="uid://cpd7x5i5isrf" path="res://resources/status/dizzy.tres" id="7"]
 [ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="8"]
 [ext_resource type="Script" uid="uid://e8ldhjjgpurp" path="res://scripts/items/effects/move_user_effect.gd" id="9"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(1, 0.886, 0.353, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.886, 0.353, 1)
-emission_energy_multiplier = 0.2
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.18
-height = 0.36
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.365, 0.659, 0.263, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.05
-bottom_radius = 0.09
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(1, 0.965, 0.863, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.698, 0.102, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.698, 0.102, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="SphereMesh" id="mesh12"]
-material = SubResource("mat3")
-radius = 0.08
-height = 0.16
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh14"]
-material = SubResource("mat4")
-size = Vector3(0.07, 0.18, 0.09)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/pollen_puffer.res" id="mesh_item"]
 
 [node name="PollenPuffer" type="Node3D"]
 script = ExtResource("1")
@@ -115,45 +22,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Bellows" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.05, -0.02)
-mesh = SubResource("mesh1")
-
-[node name="Neck" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.05, -0.28)
-mesh = SubResource("mesh3")
-
-[node name="P0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 0.25, 0, 0.2, -0.45)
-mesh = SubResource("mesh5")
-
-[node name="P1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.3, 0.866, 0, -0.5196, 0.5, 0, 0, 0, 0.25, 0.1299, 0.125, -0.45)
-mesh = SubResource("mesh6")
-
-[node name="P2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.3, 0.866, 0, -0.5196, -0.5, 0, 0, 0, 0.25, 0.1299, -0.025, -0.45)
-mesh = SubResource("mesh7")
-
-[node name="P3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.6, 0, 0, 0, -1, 0, 0, 0, 0.25, 0, -0.1, -0.45)
-mesh = SubResource("mesh8")
-
-[node name="P4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.3, -0.866, 0, 0.5196, -0.5, 0, 0, 0, 0.25, -0.1299, -0.025, -0.45)
-mesh = SubResource("mesh9")
-
-[node name="P5" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.3, -0.866, 0, 0.5196, 0.5, 0, 0, 0, 0.25, -0.1299, 0.125, -0.45)
-mesh = SubResource("mesh10")
-
-[node name="Heart" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.45)
-mesh = SubResource("mesh12")
-
-[node name="Grip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.03)
-mesh = SubResource("mesh14")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

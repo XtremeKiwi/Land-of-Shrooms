@@ -37,9 +37,7 @@ func _throw() -> void:
 	var target := chasing.target
 	if target == null:
 		return
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * foresight
+	var spot := WorldQuery.predict_spot(target, foresight)
 	_show_throw(spot)
 	FallingBlob.drop(self, spot, splash_radius, attack.damage, fall_time, JUICE, attack.target_group)
 	# If it is defeated before the juice comes down, there is no puddle.

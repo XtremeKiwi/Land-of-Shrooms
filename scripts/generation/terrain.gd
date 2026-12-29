@@ -51,31 +51,53 @@ func get_height(x: float, z: float) -> float:
 	if fx > fz:
 		var side := _at(c + 1, r)
 		return corner + (side - corner) * fx + (opposite - side) * fz
-	var side := _at(c, r + 1)
-	return corner + (side - corner) * fz + (opposite - side) * fx
+	var below := _at(c, r + 1)
+	return corner + (below - corner) * fz + (opposite - below) * fx
 
 
 ## Creates the ground as a solid object.
 func create_body(material: Material) -> StaticBody3D:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# Flat shading shows the slopes better.
-	surface.set_smooth_group(-1)
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	points.resize((_rows - 1) * (_columns - 1) * 6)
+	normals.resize(points.size())
+	var i := 0
 	for r in _rows - 1:
 		for c in _columns - 1:
-			for corner: Vector2i in [
-					Vector2i(c, r), Vector2i(c + 1, r), Vector2i(c + 1, r + 1),
-					Vector2i(c, r), Vector2i(c + 1, r + 1), Vector2i(c, r + 1)]:
-				surface.add_vertex(Vector3(
-					corner.x * STEP - _half.x, _at(corner.x, corner.y), corner.y * STEP - _half.y))
-	surface.generate_normals()
-	var mesh := surface.commit()
+			var corner := _get_point(c, r)
+			var next := _get_point(c + 1, r)
+			var below := _get_point(c, r + 1)
+			var opposite := _get_point(c + 1, r + 1)
+			# Two triangles that share no points, because flat shading shows the slopes better.
+			var normal := (opposite - corner).cross(next - corner).normalized()
+			points[i] = corner
+			points[i + 1] = next
+			points[i + 2] = opposite
+			normals[i] = normal
+			normals[i + 1] = normal
+			normals[i + 2] = normal
+			normal = (below - corner).cross(opposite - corner).normalized()
+			points[i + 3] = corner
+			points[i + 4] = opposite
+			points[i + 5] = below
+			normals[i + 3] = normal
+			normals[i + 4] = normal
+			normals[i + 5] = normal
+			i += 6
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(0, material)
 
 	var body := StaticBody3D.new()
 	body.add_to_group(AvoidanceComponent.TERRAIN_GROUP)
 	var collision := CollisionShape3D.new()
-	collision.shape = mesh.create_trimesh_shape()
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(points)
+	collision.shape = shape
 	body.add_child(collision)
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.mesh = mesh
@@ -84,44 +106,48 @@ func create_body(material: Material) -> StaticBody3D:
 
 
 func _create_voronoi(max_height: float, rng: RandomNumberGenerator) -> void:
-	var points: Array[Vector3] = []
+	var points := PackedVector2Array()
+	var heights := PackedFloat32Array()
 	for i in maxi(roundi(_half.x * _half.y * 4.0 / AREA_PER_POINT), 4):
-		points.append(Vector3(
-			rng.randf_range(-_half.x, _half.x), rng.randf() * max_height, rng.randf_range(-_half.y, _half.y)))
+		var x := rng.randf_range(-_half.x, _half.x)
+		heights.append(rng.randf() * max_height)
+		points.append(Vector2(x, rng.randf_range(-_half.y, _half.y)))
+	var count := points.size()
 
 	for r in _rows:
 		for c in _columns:
 			var spot := Vector2(c * STEP - _half.x, r * STEP - _half.y)
-			var distances := PackedFloat32Array()
-			var nearest := INF
-			for point in points:
-				var distance := spot.distance_to(Vector2(point.x, point.z))
-				distances.append(distance)
-				nearest = minf(nearest, distance)
 			var total := 0.0
 			var height := 0.0
-			for i in points.size():
-				var weight := exp((nearest - distances[i]) * SHARPNESS)
+			for i in count:
+				var weight := exp(-spot.distance_to(points[i]) * SHARPNESS)
 				total += weight
-				height += points[i].y * weight
+				height += heights[i] * weight
 			_heights[r * _columns + c] = height / total
 
 
 ## Lowers everything that is too steep next to a lower neighbor. Two sweeps reach every spot.
 func _limit_slopes() -> void:
 	var limit := MAX_SLOPE * STEP
+	var i := 0
 	for r in _rows:
 		for c in _columns:
+			var height := _heights[i]
 			if c > 0:
-				_lower(c, r, _at(c - 1, r) + limit)
+				height = minf(height, _heights[i - 1] + limit)
 			if r > 0:
-				_lower(c, r, _at(c, r - 1) + limit)
+				height = minf(height, _heights[i - _columns] + limit)
+			_heights[i] = height
+			i += 1
 	for r in range(_rows - 1, -1, -1):
 		for c in range(_columns - 1, -1, -1):
+			i -= 1
+			var height := _heights[i]
 			if c < _columns - 1:
-				_lower(c, r, _at(c + 1, r) + limit)
+				height = minf(height, _heights[i + 1] + limit)
 			if r < _rows - 1:
-				_lower(c, r, _at(c, r + 1) + limit)
+				height = minf(height, _heights[i + _columns] + limit)
+			_heights[i] = height
 
 
 func _find_lowest(area: Rect2) -> float:
@@ -150,6 +176,5 @@ func _at(column: int, row: int) -> float:
 	return _heights[row * _columns + column]
 
 
-func _lower(column: int, row: int, height: float) -> void:
-	var index := row * _columns + column
-	_heights[index] = minf(_heights[index], height)
+func _get_point(column: int, row: int) -> Vector3:
+	return Vector3(column * STEP - _half.x, _heights[row * _columns + column], row * STEP - _half.y)

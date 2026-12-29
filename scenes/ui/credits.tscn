@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/credits.gd" id="1"]
+[ext_resource type="Theme" uid="uid://b503q12r2ec8m" path="res://resources/ui/menu_theme.tres" id="9"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9")
+script = ExtResource("1")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = -6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = -14
+
+[node name="Items" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Items"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Credits"
+horizontal_alignment = 1
+theme_type_variation = &"TitleLabel"
+
+[node name="Artist" type="Label" parent="Center/Panel/Margin/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 20
+text = "Music by"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Songs" type="Label" parent="Center/Panel/Margin/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.66, 0.53, 1)
+theme_override_font_sizes/font_size = 15
+text = "Songs"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="License" type="Label" parent="Center/Panel/Margin/Items"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.66, 0.53, 1)
+theme_override_font_sizes/font_size = 13
+text = "The songs are used under the Soundimage International Public License (soundimage.org/sample-page), without warranty. They were cut to loop and brought to the same volume."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Engine" type="Label" parent="Center/Panel/Margin/Items"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 20
+text = "Made with Godot Engine, godotengine.org"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EngineLicense" type="Label" parent="Center/Panel/Margin/Items"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.66, 0.53, 1)
+theme_override_font_sizes/font_size = 13
+text = "Copyright (c) 2014-present Godot Engine contributors, (c) 2007-2014 Juan Linietsky, Ariel Manzur. MIT license: godotengine.org/license
+Fonts: Grandstander and Kavoon, SIL Open Font License."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Back"

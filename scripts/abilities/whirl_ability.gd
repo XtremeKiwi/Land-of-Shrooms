@@ -34,7 +34,8 @@ func _process_active(delta: float) -> void:
 	Shockwave.spawn(player, radius, COLOR, 0.35)
 	Sounds.play_at(Sounds.SWING, player, 0.85, -3.0)
 	# Pushing less than nothing is pulling.
-	AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.6, radius, scale_damage(damage), -pull, AggressiveMob.GROUP)
+	AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.6, radius, scale_damage(damage),
+			-pull, AggressiveMob.GROUP)
 
 
 func _finish() -> void:
@@ -42,4 +43,5 @@ func _finish() -> void:
 	player.stats.add(StatsComponent.Stat.ARMOR, -armor)
 	_rig.rotation.y = 0.0
 	Shockwave.spawn(player, radius + 0.4, COLOR)
-	AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.6, radius + 0.4, scale_damage(final_damage), final_knockback, AggressiveMob.GROUP)
+	AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.6, radius + 0.4,
+			scale_damage(final_damage), final_knockback, AggressiveMob.GROUP)

@@ -1,60 +1,7 @@
 [gd_scene format=3 uid="uid://cguod8r2d877n"]
 
 [ext_resource type="Script" uid="uid://lhnae6w71qff" path="res://scripts/passives/butterfly_soul.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.478, 0.69, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.478, 0.69, 1, 1)
-emission_energy_multiplier = 1
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.12
-height = 0.24
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh2"]
-material = SubResource("mat0")
-radius = 0.12
-height = 0.24
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.753, 0.878, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.753, 0.878, 1, 1)
-emission_energy_multiplier = 1
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat1")
-radius = 0.08
-height = 0.16
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat1")
-radius = 0.08
-height = 0.16
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.165, 0.227, 0.416, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat2")
-top_radius = 0.012
-bottom_radius = 0.015
-height = 0.18
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/butterfly_soul.res" id="mesh_item"]
 
 [node name="ButterflySoul" type="Node3D"]
 script = ExtResource("1")
@@ -62,26 +9,10 @@ kind = "Butterfly Soul"
 description = "Saves you from a deadly hit once in a while"
 color = Color(0.627, 0.784, 1, 1)
 joint = "Body"
+sits_on_surface = false
 
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.62, 0.12)
 
-[node name="ForeL" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.8517, 0.279, -0.05071, -0.342, 0.8457, 0, 0.3971, 0.1301, 0.1088, -0.11, 0.05, 0)
-mesh = SubResource("mesh1")
-
-[node name="ForeR" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.8517, -0.279, 0.05071, 0.342, 0.8457, 0, -0.3971, 0.1301, 0.1088, 0.11, 0.05, 0)
-mesh = SubResource("mesh2")
-
-[node name="HindL" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.8517, -0.279, -0.05071, 0.342, 0.8457, 0, 0.3971, -0.1301, 0.1088, -0.09, -0.06, 0)
-mesh = SubResource("mesh4")
-
-[node name="HindR" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.8517, 0.279, 0.05071, -0.342, 0.8457, 0, -0.3971, -0.1301, 0.1088, 0.09, -0.06, 0)
-mesh = SubResource("mesh5")
-
-[node name="Body" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")

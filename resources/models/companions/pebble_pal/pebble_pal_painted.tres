@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://vk8e7mqu0b5o"]
+
+[ext_resource type="Texture2D" path="res://resources/models/companions/pebble_pal/pebble_pal_painted.png" id="1"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+metallic_specular = 0.25
+roughness = 0.9
+texture_filter = 5

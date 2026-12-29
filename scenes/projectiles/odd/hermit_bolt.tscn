@@ -1,36 +1,7 @@
 [gd_scene format=3 uid="uid://duqxt6uuxxgig"]
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.941, 0.753, 0.565, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.13
-height = 0.4
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.847, 0.478, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.05
-outer_radius = 0.09
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat1")
-inner_radius = 0.09
-outer_radius = 0.13
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_hermit_bolt.res" id="mesh_shot_hermit_bolt"]
 
 [node name="HermitBolt" type="Node3D"]
 physics_interpolation_mode = 1
@@ -40,14 +11,5 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Shell" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="BandA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.02)
-mesh = SubResource("mesh3")
-
-[node name="BandB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.12)
-mesh = SubResource("mesh4")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_hermit_bolt")

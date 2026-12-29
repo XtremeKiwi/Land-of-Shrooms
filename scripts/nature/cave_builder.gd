@@ -22,11 +22,19 @@ func _init(room: Node3D, rng: RandomNumberGenerator, layers: int, ceiling: float
 	_ceiling = ceiling
 
 
+## Everything that can stand in place of a tree.
+func _get_tall() -> Array[Dictionary]:
+	return TALL
+
+
 func build_tree(ground: Vector3, tilt: Basis) -> void:
 	if _rng.randf() < GIANT_MUSHROOM_CHANCE:
 		build_giant_mushroom(ground, tilt)
 		return
-	var tall: Dictionary = RandomTools.pick_weighted(_rng, TALL)
+	_build_tall(RandomTools.pick_weighted(_rng, _get_tall()), ground, tilt)
+
+
+func _build_tall(tall: Dictionary, ground: Vector3, tilt: Basis) -> void:
 	var size := _rng.randf_range(0.9, 1.12)
 	var stretch := Vector3.ONE * size
 	# Pillars stand straight, or they would miss the ceiling.

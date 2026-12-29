@@ -3,31 +3,7 @@
 [ext_resource type="Script" uid="uid://boy6dh5uvwsw3" path="res://scripts/items/war_hammer.gd" id="1"]
 [ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="2"]
 [ext_resource type="Resource" uid="uid://cr4ylod3odaxy" path="res://resources/sounds/launch.tres" id="snd_launch"]
-
-[sub_resource type="StandardMaterial3D" id="iron"]
-albedo_color = Color(0.3, 0.31, 0.35, 1)
-metallic = 0.3
-roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="trim"]
-albedo_color = Color(0.85, 0.45, 0.1, 1)
-
-[sub_resource type="StandardMaterial3D" id="wood"]
-albedo_color = Color(0.35, 0.2, 0.1, 1)
-
-[sub_resource type="BoxMesh" id="head_mesh"]
-material = SubResource("iron")
-size = Vector3(0.3, 0.32, 0.6)
-
-[sub_resource type="BoxMesh" id="band_mesh"]
-material = SubResource("trim")
-size = Vector3(0.34, 0.36, 0.1)
-
-[sub_resource type="CylinderMesh" id="shaft_mesh"]
-material = SubResource("wood")
-top_radius = 0.04
-bottom_radius = 0.045
-height = 1.2
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/war_hammer.res" id="mesh_item"]
 
 [node name="WarHammer" type="Node3D"]
 script = ExtResource("1")
@@ -38,21 +14,8 @@ special_text = "Ground slam"
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Shaft" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("shaft_mesh")
-
-[node name="Head" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
-mesh = SubResource("head_mesh")
-
-[node name="BandFront" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.2)
-mesh = SubResource("band_mesh")
-
-[node name="BandBack" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.2)
-mesh = SubResource("band_mesh")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

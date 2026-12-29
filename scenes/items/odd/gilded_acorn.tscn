@@ -8,79 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://7p0n3lja8cyw" path="res://scenes/projectiles/odd/coin.tscn" id="6"]
 [ext_resource type="Script" uid="uid://cka3o4hqe06cp" path="res://scripts/items/effects/extra_shot_effect.gd" id="7"]
 [ext_resource type="Script" uid="uid://uiy610bxmtev" path="res://scripts/items/effects/gold_effect.gd" id="8"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.04
-bottom_radius = 0.046
-height = 0.75
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.784, 0.227, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.784, 0.227, 1)
-emission_energy_multiplier = 0.35
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.24
-height = 0.48
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.659, 0.455, 0.102, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.26
-height = 0.52
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat0")
-top_radius = 0.03
-bottom_radius = 0.04
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.29, 0.416, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.29, 0.416, 1)
-emission_energy_multiplier = 0.8
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat3")
-radius = 0.05
-height = 0.1
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat3")
-radius = 0.05
-height = 0.1
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat3")
-radius = 0.05
-height = 0.1
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/gilded_acorn.res" id="mesh_item"]
 
 [node name="GildedAcorn" type="Node3D"]
 script = ExtResource("1")
@@ -93,33 +21,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-mesh = SubResource("mesh1")
-
-[node name="Nut" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 1, 0, 0.68, 0)
-mesh = SubResource("mesh3")
-
-[node name="Hat" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.83, 0)
-mesh = SubResource("mesh5")
-
-[node name="Stem" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("mesh6")
-
-[node name="Gem0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.66, 0)
-mesh = SubResource("mesh8")
-
-[node name="Gem1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1111, 0.66, 0.1899)
-mesh = SubResource("mesh9")
-
-[node name="Gem2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1079, 0.66, -0.1917)
-mesh = SubResource("mesh10")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dqs0knk4xm0c5"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bimhp2cdhlfeh" path="res://scripts/npcs/deep/reaper_morel.gd" id="2"]
+[ext_resource type="Script" uid="uid://dw7evj84m1dou" path="res://scripts/components/touch_attack_component.gd" id="4"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/reaper_morel/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/reaper_morel/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/reaper_morel/arm_left.res" id="mesh_arm_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/reaper_morel/arm_right.res" id="mesh_arm_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.44
+height = 2.1
+
+[node name="ReaperMorel" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Reaper Morel"
+description = "It comes for everyone sooner or later. It rushes along the red line, and then once more. Close to it the scythe goes all the way around, and far away the shadow of the blade comes after you."
+gold = 10
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="ArmLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 1.16, -0.02)
+
+[node name="ArmRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.16, -0.02)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
+mesh = ExtResource("mesh_arm_left")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
+mesh = ExtResource("mesh_arm_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 130
+
+[node name="MovementComponent" parent="."]
+walk_speed = 2.6
+sprint_speed = 5.2
+turn_speed = 8.0
+knockback_multiplier = 0.4
+
+[node name="AttackComponent" parent="."]
+damage = 24
+attack_range = 3.2
+arc = 360.0
+windup = 0.55
+cooldown = 1.7
+knockback = 10.0
+
+[node name="BodyAnimationComponent" parent="."]
+flinch_strength = 0.4
+
+[node name="RushAttackComponent" type="Node" parent="."]
+script = ExtResource("4")
+damage = 22
+attack_range = 1.7
+arc = 360.0
+windup = 0.5
+cooldown = 0.1
+knockback = 10.0
+target_group = &"allies"

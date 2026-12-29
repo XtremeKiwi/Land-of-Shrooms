@@ -16,33 +16,30 @@ var _time_to_tick := 0.0
 
 
 ## Enemies in it are hurt and get the status. Friends in it are healed.
-static func spawn(zone_owner: Node3D, spot: Vector3, radius: float, duration: float, color: Color, damage := 0, status: Status = null, heal := 0) -> void:
-	var zone := GroundZone.new()
-	zone._owner = zone_owner
-	zone._radius = radius
-	zone._time_left = duration
-	zone._damage_per_tick = damage
-	zone._status = status
-	zone._heal_per_tick = heal
-	zone_owner.get_parent().add_child(zone)
-	var ground: Variant = WorldQuery.find_ground(zone, spot + Vector3.UP * 0.5)
-	zone.global_position = ground if ground != null else spot
-	zone._build(color)
+static func spawn(zone_owner: Node3D, spot: Vector3, radius: float, duration: float, color: Color, damage := 0,
+		status: Status = null, heal := 0) -> void:
+	_create(zone_owner, spot, radius, duration, color, damage, status, AggressiveMob.GROUP)._heal_per_tick = heal
 
 
 ## One that hurts the player and companions instead.
-static func spawn_hostile(zone_owner: Node3D, spot: Vector3, radius: float, duration: float, color: Color, damage: int, status: Status = null) -> void:
+static func spawn_hostile(zone_owner: Node3D, spot: Vector3, radius: float, duration: float, color: Color, damage: int,
+		status: Status = null) -> void:
+	_create(zone_owner, spot, radius, duration, color, damage, status, AttackComponent.ALLIES)
+
+
+static func _create(zone_owner: Node3D, spot: Vector3, radius: float, duration: float, color: Color, damage: int,
+		status: Status, target_group: StringName) -> GroundZone:
 	var zone := GroundZone.new()
-	zone._status = status
 	zone._owner = zone_owner
 	zone._radius = radius
 	zone._time_left = duration
 	zone._damage_per_tick = damage
-	zone._target_group = AttackComponent.ALLIES
+	zone._status = status
+	zone._target_group = target_group
 	zone_owner.get_parent().add_child(zone)
-	var ground: Variant = WorldQuery.find_ground(zone, spot + Vector3.UP * 0.5)
-	zone.global_position = ground if ground != null else spot
+	zone.global_position = WorldQuery.to_ground(zone, spot, 0.5)
 	zone._build(color)
+	return zone
 
 
 func _build(color: Color) -> void:
@@ -66,7 +63,9 @@ static func _get_mesh() -> ArrayMesh:
 		shape.add(ShapeBuilder.cone(1.0, 1.0, 0.06, 28), ShapeBuilder.at(Vector3.UP * 0.07), Color.WHITE)
 		for i in 7:
 			var angle := TAU * i / 7.0
-			shape.add(ShapeBuilder.ball(8, 4), ShapeBuilder.at(Vector3(sin(angle) * 0.75, 0.05, cos(angle) * 0.75), Vector3(0.28, 0.1, 0.28)), Color.WHITE)
+			shape.add(ShapeBuilder.ball(8, 4),
+					ShapeBuilder.at(Vector3(sin(angle) * 0.75, 0.05, cos(angle) * 0.75), Vector3(0.28, 0.1, 0.28)),
+					Color.WHITE)
 		_mesh = shape.build()
 	return _mesh
 

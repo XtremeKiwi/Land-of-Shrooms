@@ -1,58 +1,7 @@
 [gd_scene format=3 uid="uid://g7jyktoot5p6"]
 
 [ext_resource type="Script" uid="uid://by0da5sk2ubmv" path="res://scripts/passives/stat_passive.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.01
-bottom_radius = 0.01
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.478, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh3"]
-material = SubResource("mat1")
-size = Vector3(0.15, 0.1, 0.012)
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(1, 0.965, 0.878, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.02
-height = 0.04
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.009
-height = 0.018
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat2")
-radius = 0.009
-height = 0.018
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat2")
-radius = 0.009
-height = 0.018
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/pack_leader.res" id="mesh_item"]
 
 [node name="PackLeader" type="Node3D"]
 script = ExtResource("1")
@@ -67,26 +16,5 @@ stats_per_level = Dictionary[int, float]({3: 0.015, 1: 0.005})
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017, 0.88, -0.098)
 
-[node name="Pole" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-mesh = SubResource("mesh1")
-
-[node name="Flag" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0.08, 0.2, 0)
-mesh = SubResource("mesh3")
-
-[node name="Paw" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 0.4, 0.08, 0.19, -0.012)
-mesh = SubResource("mesh5")
-
-[node name="Toe0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.22, -0.012)
-mesh = SubResource("mesh6")
-
-[node name="Toe1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.22, -0.012)
-mesh = SubResource("mesh7")
-
-[node name="Toe2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.22, -0.012)
-mesh = SubResource("mesh8")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")

@@ -1,0 +1,146 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bdefmn7kvia3i"
+path="res://.godot/imported/madame_silk.glb-1689c5bd4b6adc1075191f4a0521eb5c.scn"
+
+[deps]
+
+source_file="res://resources/models/bosses/madame_silk/madame_silk.glb"
+dest_files=["res://.godot/imported/madame_silk.glb-1689c5bd4b6adc1075191f4a0521eb5c.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/bosses/madame_silk/madame_silk_painted.tres",
+"use_external/path": "uid://b8e7xlxew5v4f"
+}
+},
+"meshes": {
+"madame_silk_BackLegLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/back_leg_left.res",
+"save_to_file/path": "uid://byehamug6ol1n"
+},
+"madame_silk_BackLegRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/back_leg_right.res",
+"save_to_file/path": "uid://biae7uhvx3ap6"
+},
+"madame_silk_Body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/body.res",
+"save_to_file/path": "uid://deg3pxjo6arao"
+},
+"madame_silk_CapJoint": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/cap_joint.res",
+"save_to_file/path": "uid://gkh4tbwbw5el"
+},
+"madame_silk_Extra2Left": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/extra2_left.res",
+"save_to_file/path": "uid://dclxf1s6w555m"
+},
+"madame_silk_Extra2Right": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/extra2_right.res",
+"save_to_file/path": "uid://b0ykkllfhynp0"
+},
+"madame_silk_Extra3Left": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/extra3_left.res",
+"save_to_file/path": "uid://bqfwuqp5k8xsq"
+},
+"madame_silk_Extra3Right": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/extra3_right.res",
+"save_to_file/path": "uid://ce8ocbs1wb7h0"
+},
+"madame_silk_LegLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/leg_left.res",
+"save_to_file/path": "uid://cj7fmtu4vks0s"
+},
+"madame_silk_LegRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/madame_silk/leg_right.res",
+"save_to_file/path": "uid://c78x2ca48607x"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

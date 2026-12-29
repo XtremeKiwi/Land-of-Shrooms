@@ -59,6 +59,9 @@ func _ready() -> void:
 ## Another window can swallow the moment that Alt is let go, for example with Alt+Tab. The game
 ## would think that it is still held, and the player would never turn with the camera again.
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_SCENE_INSTANTIATED:
+		# Before any script looks for its nodes.
+		ModelMerger.merge(self)
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_wants_to_look_around = false
 

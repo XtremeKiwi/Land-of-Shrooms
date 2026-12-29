@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cwfm64dt8prvt" path="res://scenes/wiki/wiki.tscn" id="11"]
 [ext_resource type="PackedScene" uid="uid://c74oo8vkkxv4k" path="res://scenes/ui/character_select.tscn" id="12"]
 [ext_resource type="PackedScene" uid="uid://cbg5krjalkerr" path="res://scenes/ui/menu_forest.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/ui/credits.tscn" id="13"]
 [ext_resource type="Texture2D" uid="uid://b6imiooof3p3m" path="res://resources/ui/art/cluster.svg" id="21"]
 [ext_resource type="Texture2D" uid="uid://24hfss5i6fgw" path="res://resources/ui/art/cluster_small.svg" id="22"]
 
@@ -149,6 +150,24 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit Game"
 
+[node name="CreditsButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -62.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Credits"
+
 [node name="OptionsMenu" parent="." instance=ExtResource("9")]
 unique_name_in_owner = true
 visible = false
@@ -160,6 +179,11 @@ visible = false
 layout_mode = 1
 
 [node name="Wiki" parent="." instance=ExtResource("11")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Credits" parent="." instance=ExtResource("13")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

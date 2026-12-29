@@ -76,6 +76,16 @@ func follow(direction: Vector3, delta: float) -> void:
 		move_safely(direction, true, delta, chasing.target)
 
 
+## Comes closer when the target is too far away. Otherwise it walks sideways, or backs away.
+func keep_distance(footwork: KeepDistanceComponent, target: Node3D, delta: float, runs_away := true) -> void:
+	var distance := chasing.distance_to(target)
+	if footwork.is_too_far(distance):
+		follow(chasing.get_direction(), delta)
+		return
+	var direction := footwork.get_direction(chasing.direction_to(target), distance, delta)
+	move_safely(direction, runs_away and footwork.is_too_close(distance), delta, target)
+
+
 ## Uneven rocks can have a gap that something small falls into.
 func _escape_if_stuck(direction: Vector3, delta: float) -> void:
 	var is_stuck := not direction.is_zero_approx() and get_real_velocity().length() < 0.4

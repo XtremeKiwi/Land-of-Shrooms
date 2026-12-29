@@ -2,59 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
 [ext_resource type="Script" uid="uid://5xmd435hc6ew" path="res://scripts/projectiles/motions/fall_motion.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(1, 0.541, 0.102, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.541, 0.102, 1)
-emission_energy_multiplier = 0.5
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.2
-height = 0.4
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.365, 0.604, 0.227, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.03
-bottom_radius = 0.04
-height = 0.1
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(1, 0.949, 0.478, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.949, 0.478, 1)
-emission_energy_multiplier = 3
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat2")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.07
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat2")
-top_radius = 0
-bottom_radius = 0.05
-height = 0.07
-radial_segments = 16
-rings = 1
-
-[sub_resource type="BoxMesh" id="mesh7"]
-material = SubResource("mat2")
-size = Vector3(0.16, 0.03, 0.02)
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_pumpkin.res" id="mesh_shot_pumpkin"]
 
 [node name="Pumpkin" type="Node3D"]
 physics_interpolation_mode = 1
@@ -64,25 +12,8 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Pumpkin" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1.1, 0, 0, 0, 0.9, 0, 0, 0, 1.1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Stem" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("mesh3")
-
-[node name="EyeL" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.05, -0.19)
-mesh = SubResource("mesh5")
-
-[node name="EyeR" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.05, -0.19)
-mesh = SubResource("mesh6")
-
-[node name="Mouth" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, -0.215)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_pumpkin")
 
 [node name="FallMotion" type="Node" parent="."]
 script = ExtResource("2")

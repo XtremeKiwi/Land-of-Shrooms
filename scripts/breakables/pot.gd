@@ -7,6 +7,8 @@ extends Breakable
 const LAYER := 0b1000
 
 @export var gold := 2
+## The shapes a pot can have.
+@export var models: Array[ArrayMesh] = []
 
 
 func _ready() -> void:
@@ -14,10 +16,11 @@ func _ready() -> void:
 	collision_layer = LAYER
 
 
-## Picks a size, a color and what is inside.
+## Picks a size, a shape and what is inside.
 func roll(rng: RandomNumberGenerator) -> void:
 	var size := rng.randf_range(0.8, 1.25)
 	$Visual/Size.scale = Vector3(size, size * rng.randf_range(0.9, 1.2), size)
+	$Visual/Size/Model.mesh = models[rng.randi_range(0, models.size() - 1)]
 	rotation.y = rng.randf() * TAU
 	var luck := rng.randf()
 	gold = 0 if luck < 0.2 else rng.randi_range(8, 14) if luck > 0.95 else rng.randi_range(1, 4)

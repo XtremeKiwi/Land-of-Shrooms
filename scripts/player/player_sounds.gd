@@ -38,7 +38,6 @@ func _ready() -> void:
 	player.stats.powerup_added.connect(func(_title: String, _text: String) -> void: Sounds.play(Sounds.POWERUP))
 	for collection: CollectionComponent in [player.companions, player.passives]:
 		collection.gained.connect(func(_title: String, _text: String) -> void: Sounds.play(Sounds.POWERUP, 1.19))
-		collection.refused.connect(func(_title: String, _text: String) -> void: Sounds.play(Sounds.DENIED))
 
 
 func _physics_process(_delta: float) -> void:

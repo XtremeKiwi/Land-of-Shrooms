@@ -2,62 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://dvfbgbikxedq0" path="res://scripts/passives/actions/sky_action.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.561, 0.592, 0.612, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.14
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.659, 0.698, 0.745, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.19
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh4"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.14
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.19
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat0")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.14
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat1")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.19
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/stalactite_crown.res" id="mesh_item"]
 
 [node name="StalactiteCrown" type="Node3D"]
 script = ExtResource("1")
@@ -68,33 +13,13 @@ joint = "Body/CapJoint"
 trigger = 9
 every = 4.5
 less_per_level = 0.3
+sits_on_surface = false
 
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 
-[node name="S0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9781, 0.2079, 0, -0.2079, 0.9781, 0, 0, 0, 1, 0.17, 0.05, 0)
-mesh = SubResource("mesh1")
-
-[node name="S1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9946, 0.104, 0, -0.1023, 0.9782, -0.1807, -0.01879, 0.1797, 0.9835, 0.08459, 0.05, 0.1475)
-mesh = SubResource("mesh3")
-
-[node name="S2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9944, -0.1055, 0, 0.1038, 0.9782, -0.1798, 0.01898, 0.1788, 0.9837, -0.08582, 0.05, 0.1467)
-mesh = SubResource("mesh4")
-
-[node name="S3" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9781, -0.2079, 0, 0.2079, 0.9781, 0.001761, -0.0003661, -0.001722, 1, -0.17, 0.05, -0.001429)
-mesh = SubResource("mesh5")
-
-[node name="S4" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9947, -0.1025, 0, 0.1008, 0.9782, 0.1815, -0.01861, -0.1806, 0.9834, -0.08334, 0.05, -0.1482)
-mesh = SubResource("mesh6")
-
-[node name="S5" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(0.9943, 0.107, 0, -0.1053, 0.9782, 0.1789, 0.01915, -0.1779, 0.9839, 0.08705, 0.05, -0.146)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="SkyAction" type="Node" parent="."]
 script = ExtResource("2")

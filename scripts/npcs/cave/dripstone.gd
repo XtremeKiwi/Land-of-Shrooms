@@ -23,9 +23,7 @@ func _fly(target: Node3D, delta: float) -> void:
 	_time_left -= delta
 	match _state:
 		State.GLIDING:
-			var goal := target.global_position
-			if target is CharacterBody3D:
-				goal += Vector3(target.velocity.x, 0.0, target.velocity.z) * 0.3
+			var goal := WorldQuery.predict_spot(target, 0.3)
 			flight.fly_to(goal + Vector3.UP * hover_height, movement.sprint_speed, delta)
 			var offset := goal - global_position
 			if _time_left <= 0.0 and Vector2(offset.x, offset.z).length() < 1.2 and offset.y < -hover_height * 0.6:

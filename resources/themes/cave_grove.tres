@@ -24,11 +24,11 @@
 [ext_resource type="PackedScene" uid="uid://coajs83s767og" path="res://scenes/npcs/bosses/old_king_olm.tscn" id="old_king_olm"]
 [ext_resource type="PackedScene" uid="uid://cdo4wvvaq6jce" path="res://scenes/npcs/bosses/lady_lumina.tscn" id="lady_lumina"]
 [ext_resource type="PackedScene" uid="uid://cv461rnqno7ml" path="res://scenes/npcs/cave/glowling.tscn" id="animal"]
-[ext_resource type="AudioStream" uid="uid://yoh0l2qle20p" path="res://resources/music/crystals.ogg" id="m_crystals"]
-[ext_resource type="AudioStream" uid="uid://o5ys1gmyr3ry" path="res://resources/music/echoes.ogg" id="m_echoes"]
-[ext_resource type="AudioStream" uid="uid://c4433ucstq55e" path="res://resources/music/undertow.ogg" id="m_undertow"]
-[ext_resource type="AudioStream" uid="uid://cu2qcktytsc7w" path="res://resources/music/grotto.ogg" id="m_grotto"]
-[ext_resource type="AudioStream" uid="uid://bsxlejg15cxhn" path="res://resources/music/mountain.ogg" id="m_mountain"]
+[ext_resource type="AudioStream" uid="uid://jqeprh0mduwh" path="res://resources/music/techno_randomness.ogg" id="m_techno_randomness"]
+[ext_resource type="AudioStream" uid="uid://bs58rn1gyi051" path="res://resources/music/techno_dreaming.ogg" id="m_techno_dreaming"]
+[ext_resource type="AudioStream" uid="uid://dpceugtjp1ak0" path="res://resources/music/future_funk.ogg" id="m_future_funk"]
+[ext_resource type="AudioStream" uid="uid://j8o3hlebe8bl" path="res://resources/music/cryptic_dreams.ogg" id="m_cryptic_dreams"]
+[ext_resource type="AudioStream" uid="uid://c14sxmu4oo6ot" path="res://resources/music/electric_rain.ogg" id="m_electric_rain"]
 [ext_resource type="PackedScene" uid="uid://byhvmkdn318ye" path="res://scenes/npcs/cave/geode_chick.tscn" id="young"]
 
 [sub_resource type="Resource" id="e_pebblin"]
@@ -153,6 +153,6 @@ enemies = Array[ExtResource("entry")]([SubResource("e_pebblin"), SubResource("e_
 bosses = Array[PackedScene]([ExtResource("grandmother_geode"), ExtResource("baron_fang"), ExtResource("madame_silk"), ExtResource("old_king_olm"), ExtResource("lady_lumina")])
 offspring = Array[PackedScene]([ExtResource("young")])
 animal = ExtResource("animal")
-combat_songs = Array[AudioStream]([ExtResource("m_crystals"), ExtResource("m_echoes"), ExtResource("m_undertow")])
-calm_song = ExtResource("m_grotto")
-boss_song = ExtResource("m_mountain")
+combat_songs = Array[AudioStream]([ExtResource("m_techno_randomness"), ExtResource("m_techno_dreaming"), ExtResource("m_future_funk")])
+calm_song = ExtResource("m_cryptic_dreams")
+boss_song = ExtResource("m_electric_rain")

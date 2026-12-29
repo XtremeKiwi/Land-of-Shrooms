@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://drvm5vnhs44qu"]
 
-[sub_resource type="StandardMaterial3D" id="mat"]
-albedo_color = Color(0.36, 0.3, 0.26, 1)
-
-[sub_resource type="BoxMesh" id="mesh"]
-material = SubResource("mat")
-size = Vector3(6, 0.5, 6)
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/platform.res" id="mesh_platform"]
 
 [sub_resource type="BoxShape3D" id="shape"]
 size = Vector3(6, 0.5, 6)
@@ -13,8 +8,8 @@ size = Vector3(6, 0.5, 6)
 [node name="Platform" type="StaticBody3D"]
 collision_layer = 3
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("mesh")
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh_platform")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("shape")

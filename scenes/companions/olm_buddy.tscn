@@ -2,264 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://dcyheh2r5snco" path="res://scenes/companions/companion.tscn" id="1"]
 [ext_resource type="Script" uid="uid://drklwrke8t51g" path="res://scripts/companions/ranged_companion.gd" id="2"]
-[ext_resource type="Script" uid="uid://b6mvymr6db04t" path="res://scripts/visuals/mushroom_cap.gd" id="3"]
-[ext_resource type="Script" uid="uid://briixxtikpak8" path="res://scripts/visuals/wing_flap.gd" id="4"]
 [ext_resource type="Script" uid="uid://bqiv84yn8pij5" path="res://scripts/components/projectile_attack_component.gd" id="5"]
 [ext_resource type="PackedScene" uid="uid://4nuwlnsusb06" path="res://scenes/projectiles/cave/drip.tscn" id="6"]
 [ext_resource type="Script" uid="uid://ctkkakfy31lju" path="res://scripts/items/effects/status_effect.gd" id="7"]
 [ext_resource type="Resource" uid="uid://bq2yuquaqe5sp" path="res://resources/status/chilled.tres" id="8"]
 [ext_resource type="Script" uid="uid://cx4r70pv188fr" path="res://scripts/components/keep_distance_component.gd" id="9"]
 [ext_resource type="Script" uid="uid://qu07xeemccot" path="res://scripts/components/ranged_combat_component.gd" id="10"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.973, 0.894, 0.878, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.21
-height = 0.42
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.965, 0.941, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.16
-height = 0.32
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat0")
-radius = 0.25
-height = 0.5
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat0")
-radius = 0.17
-height = 0.34
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.0941, 0.0627, 0.0941, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat2")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 1, 1, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat3")
-radius = 0.01225
-height = 0.0245
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat2")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh11"]
-material = SubResource("mat3")
-radius = 0.01225
-height = 0.0245
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.541, 0.227, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh13"]
-material = SubResource("mat4")
-radius = 0.03
-height = 0.06
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat5"]
-albedo_color = Color(1, 0.604, 0.722, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh15"]
-material = SubResource("mat5")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh16"]
-material = SubResource("mat5")
-radius = 0.035
-height = 0.07
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat6"]
-albedo_color = Color(1, 0.478, 0.604, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.478, 0.604, 1)
-emission_energy_multiplier = 0.5
-
-[sub_resource type="CylinderMesh" id="mesh18"]
-material = SubResource("mat6")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh19"]
-material = SubResource("mat6")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh20"]
-material = SubResource("mat6")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh21"]
-material = SubResource("mat6")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh22"]
-material = SubResource("mat6")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh23"]
-material = SubResource("mat6")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat7"]
-albedo_color = Color(0.941, 0.722, 0.722, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh25"]
-material = SubResource("mat7")
-top_radius = 0
-bottom_radius = 0.13
-height = 0.5
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat8"]
-transparency = 1
-albedo_color = Color(0.498, 0.91, 1, 0.55)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.498, 0.91, 1, 1)
-emission_energy_multiplier = 1
-
-[sub_resource type="SphereMesh" id="mesh27"]
-material = SubResource("mat8")
-radius = 0.09
-height = 0.18
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh28"]
-material = SubResource("mat8")
-radius = 0.05
-height = 0.1
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh29"]
-material = SubResource("mat0")
-top_radius = 0.035
-bottom_radius = 0.04025
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh30"]
-material = SubResource("mat0")
-radius = 0.059500000000000004
-height = 0.11900000000000001
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh31"]
-material = SubResource("mat0")
-top_radius = 0.035
-bottom_radius = 0.04025
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh32"]
-material = SubResource("mat0")
-radius = 0.059500000000000004
-height = 0.11900000000000001
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh33"]
-material = SubResource("mat0")
-top_radius = 0.045
-bottom_radius = 0.045
-height = 0.15
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh34"]
-material = SubResource("mat7")
-radius = 0.072
-height = 0.144
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh35"]
-material = SubResource("mat0")
-top_radius = 0.045
-bottom_radius = 0.045
-height = 0.15
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh36"]
-material = SubResource("mat7")
-radius = 0.072
-height = 0.144
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/companions/olm_buddy/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/companions/olm_buddy/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/companions/olm_buddy/arm_left.res" id="mesh_arm_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/companions/olm_buddy/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/companions/olm_buddy/arm_right.res" id="mesh_arm_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/companions/olm_buddy/leg_right.res" id="mesh_leg_right"]
 
 [node name="OlmBuddy" instance=ExtResource("1")]
 script = ExtResource("2")
@@ -272,132 +26,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="Body" type="Node3D" parent="Model/Rig"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 
-[node name="Chest" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 0.95, 0, 0.24, 0)
-mesh = SubResource("mesh1")
-
-[node name="Tummy" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 0.85, 0, 0.22, -0.08)
-mesh = SubResource("mesh3")
-
-[node name="Head" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1.2, 0, 0, 0, 0.8, 0, 0, 0, 1.05, 0, 0.58, -0.06)
-mesh = SubResource("mesh4")
-
-[node name="Snout" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1.25, 0, 0, 0, 0.7, 0, 0, 0, 0.9, 0, 0.54, -0.2)
-mesh = SubResource("mesh5")
-
-[node name="EyeL" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.63, -0.26)
-mesh = SubResource("mesh7")
-
-[node name="GlintL" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1095, 0.644, -0.2863)
-mesh = SubResource("mesh9")
-
-[node name="EyeR" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.63, -0.26)
-mesh = SubResource("mesh10")
-
-[node name="GlintR" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1305, 0.644, -0.2863)
-mesh = SubResource("mesh11")
-
-[node name="Mouth" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1.8, 0, 0, 0, 0.75, 0, 0, 0, 0.5, 0, 0.5, -0.35)
-mesh = SubResource("mesh13")
-
-[node name="CheekL" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.5, -0.18, 0.53, -0.24)
-mesh = SubResource("mesh15")
-
-[node name="CheekR" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.5, 0.18, 0.53, -0.24)
-mesh = SubResource("mesh16")
-
-[node name="GillLeft0" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(0.2588, -0.9659, 0, 0.9659, 0.2588, 0, 0, 0, 1, -0.32, 0.6, 0.02)
-mesh = SubResource("mesh18")
-
-[node name="GillLeft1" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(0.682, -0.7314, 0, 0.7314, 0.682, 0, 0, 0, 1, -0.32, 0.68, 0.02)
-mesh = SubResource("mesh19")
-
-[node name="GillLeft2" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(0.9455, -0.3256, 0, 0.3256, 0.9455, 0, 0, 0, 1, -0.32, 0.76, 0.02)
-mesh = SubResource("mesh20")
-
-[node name="GillRight0" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 0, 0, 1, 0.32, 0.6, 0.02)
-mesh = SubResource("mesh21")
-
-[node name="GillRight1" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(0.682, 0.7314, 0, -0.7314, 0.682, 0, 0, 0, 1, 0.32, 0.68, 0.02)
-mesh = SubResource("mesh22")
-
-[node name="GillRight2" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(0.9455, 0.3256, 0, -0.3256, 0.9455, 0, 0, 0, 1, 0.32, 0.76, 0.02)
-mesh = SubResource("mesh23")
-
-[node name="Tail" type="MeshInstance3D" parent="Model/Rig/Body"]
-transform = Transform3D(1, 0, 0, 0, 0.2588, -0.9659, 0, 0.9659, 0.2588, 0, 0.06, 0.32)
-mesh = SubResource("mesh25")
-
 [node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77, 0)
-
-[node name="Bubble" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.06, 0)
-mesh = SubResource("mesh27")
-
-[node name="BubbleB" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.03, 0.02)
-mesh = SubResource("mesh28")
 
 [node name="ArmLeft" type="Node3D" parent="Model/Rig"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.46, -0.02)
 
-[node name="Arm" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
-transform = Transform3D(0.9063, 0.4226, 0, -0.3971, 0.8517, -0.342, -0.1445, 0.31, 0.9397, -0.05, -0.072, -0.03)
-mesh = SubResource("mesh29")
-
-[node name="Hand" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.153, -0.07)
-mesh = SubResource("mesh30")
-
 [node name="ArmRight" type="Node3D" parent="Model/Rig"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.46, -0.02)
-
-[node name="Arm" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
-transform = Transform3D(0.9063, -0.4226, 0, 0.3971, 0.8517, -0.342, 0.1445, 0.31, 0.9397, 0.05, -0.072, -0.03)
-mesh = SubResource("mesh31")
-
-[node name="Hand" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.153, -0.07)
-mesh = SubResource("mesh32")
 
 [node name="LegLeft" type="Node3D" parent="Model/Rig"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.18, 0)
 
-[node name="Leg" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0)
-mesh = SubResource("mesh33")
-
-[node name="Foot" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
-transform = Transform3D(1, 0, 0, 0, 0.55, 0, 0, 0, 1.5, 0, -0.13, -0.03)
-mesh = SubResource("mesh34")
-
 [node name="LegRight" type="Node3D" parent="Model/Rig"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.18, 0)
 
-[node name="Leg" type="MeshInstance3D" parent="Model/Rig/LegRight"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0)
-mesh = SubResource("mesh35")
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
 
-[node name="Foot" type="MeshInstance3D" parent="Model/Rig/LegRight"]
-transform = Transform3D(1, 0, 0, 0, 0.55, 0, 0, 0, 1.5, 0, -0.13, -0.03)
-mesh = SubResource("mesh36")
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
+mesh = ExtResource("mesh_arm_left")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
+mesh = ExtResource("mesh_arm_right")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
 
 [node name="HealthComponent" parent="."]
 max_health = 75

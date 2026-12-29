@@ -60,6 +60,16 @@ func place(spot: Vector3) -> void:
 	reset_physics_interpolation()
 
 
+## Stops everything else for good, so that it can dance.
+func celebrate() -> void:
+	if is_knocked_out:
+		_get_up()
+	attack.cancel()
+	health.enabled = false
+	set_physics_process(false)
+	velocity = Vector3.ZERO
+
+
 func get_upgrade_text() -> String:
 	return description
 

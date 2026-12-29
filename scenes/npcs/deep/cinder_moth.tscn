@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dgtpv0j0xgaqa"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://c6d6ykhoayw8n" path="res://scripts/npcs/deep/cinder_moth.gd" id="2"]
+[ext_resource type="Script" uid="uid://briixxtikpak8" path="res://scripts/visuals/wing_flap.gd" id="3"]
+[ext_resource type="Script" uid="uid://b3hkqbqu5p40l" path="res://scripts/components/flight_component.gd" id="4"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/cinder_moth/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/cinder_moth/wing_left.res" id="mesh_wing_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/cinder_moth/wing_right.res" id="mesh_wing_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.42
+height = 1.0
+
+[node name="CinderMoth" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Cinder Moth"
+description = "Flies right over you in a straight line, and burning flakes fall from its wings. They come down in that same line, so step aside instead of running away."
+gold = 5
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="WingLeft" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.12, -0.04)
+script = ExtResource("3")
+speed = 13
+angle = 44
+rest_angle = 16
+is_mirrored = true
+
+[node name="WingRight" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.12, -0.04)
+script = ExtResource("3")
+speed = 13
+angle = 44
+rest_angle = 16
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="WingLeftMesh" type="MeshInstance3D" parent="Model/Rig/Body/WingLeft"]
+mesh = ExtResource("mesh_wing_left")
+
+[node name="WingRightMesh" type="MeshInstance3D" parent="Model/Rig/Body/WingRight"]
+mesh = ExtResource("mesh_wing_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 50
+
+[node name="MovementComponent" parent="."]
+walk_speed = 3.4
+sprint_speed = 8.4
+turn_speed = 6.0
+
+[node name="AttackComponent" parent="."]
+damage = 14
+attack_range = 2.0
+arc = 360.0
+windup = 0.1
+cooldown = 0.1
+knockback = 5.0
+
+[node name="BodyAnimationComponent" parent="."]
+flinch_strength = 0.8
+
+[node name="FlightComponent" type="Node" parent="."]
+script = ExtResource("4")
+acceleration = 20.0
+bobbing = 0.3
+minimum_height = 1.4

@@ -5,101 +5,7 @@
 [ext_resource type="Script" uid="uid://blyckgnr80f05" path="res://scripts/items/effects/crystal_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
 [ext_resource type="Script" uid="uid://blyckgnr80f05" path="res://scripts/items/effects/crystal_effect.gd" id="5"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.353, 0.29, 0.416, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.04
-bottom_radius = 0.046
-height = 0.45
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.827, 0.416, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.05
-outer_radius = 0.1
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.706, 0.549, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.706, 0.549, 1, 1)
-emission_energy_multiplier = 0.6
-
-[sub_resource type="BoxMesh" id="mesh5"]
-material = SubResource("mat2")
-size = Vector3(0.07, 0.75, 0.2)
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.706, 0.549, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.706, 0.549, 1, 1)
-emission_energy_multiplier = 0.8
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.12
-height = 0.3
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.902, 0.831, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.902, 0.831, 1, 1)
-emission_energy_multiplier = 0.8
-
-[sub_resource type="CylinderMesh" id="mesh9"]
-material = SubResource("mat4")
-top_radius = 0.04000000000000001
-bottom_radius = 0.05
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat5"]
-albedo_color = Color(0.902, 0.831, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.902, 0.831, 1, 1)
-emission_energy_multiplier = 1.04
-
-[sub_resource type="CylinderMesh" id="mesh11"]
-material = SubResource("mat5")
-top_radius = 0
-bottom_radius = 0.04000000000000001
-height = 0.095
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh12"]
-material = SubResource("mat4")
-top_radius = 0.04000000000000001
-bottom_radius = 0.05
-height = 0.16
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh13"]
-material = SubResource("mat5")
-top_radius = 0
-bottom_radius = 0.04000000000000001
-height = 0.095
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/crystal_cleaver.res" id="mesh_item"]
 
 [node name="CrystalCleaver" type="Node3D"]
 script = ExtResource("1")
@@ -112,37 +18,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Guard" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
-mesh = SubResource("mesh3")
-
-[node name="Blade" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.02)
-mesh = SubResource("mesh5")
-
-[node name="Tip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, -0.02)
-mesh = SubResource("mesh7")
-
-[node name="A" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, 0.496, -0.1386)
-mesh = SubResource("mesh9")
-
-[node name="ATip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, 0.5783, -0.2077)
-mesh = SubResource("mesh11")
-
-[node name="B" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, 0.8113, -0.1514)
-mesh = SubResource("mesh12")
-
-[node name="BTip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, 0.909, -0.2334)
-mesh = SubResource("mesh13")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

@@ -24,13 +24,13 @@
 [ext_resource type="PackedScene" uid="uid://d1mlbky74w2n7" path="res://scenes/npcs/bosses/king_croak.tscn" id="king_croak"]
 [ext_resource type="PackedScene" uid="uid://dklmr3ogegijc" path="res://scenes/npcs/bosses/mother_bramble.tscn" id="mother_bramble"]
 [ext_resource type="PackedScene" uid="uid://dujnlitn1rg6" path="res://scenes/npcs/neutral_mob.tscn" id="animal"]
-[ext_resource type="AudioStream" uid="uid://c3lolbxdoqax1" path="res://resources/music/rooms.ogg" id="m_rooms"]
-[ext_resource type="AudioStream" uid="uid://bn02ijbd4p4nq" path="res://resources/music/firefly.ogg" id="m_firefly"]
-[ext_resource type="AudioStream" uid="uid://8lp07iqs6rl1" path="res://resources/music/swamp.ogg" id="m_swamp"]
-[ext_resource type="AudioStream" uid="uid://b6tqaqbx47xep" path="res://resources/music/thorns.ogg" id="m_thorns"]
-[ext_resource type="AudioStream" uid="uid://dcbevq4td2khs" path="res://resources/music/canopy.ogg" id="m_canopy"]
-[ext_resource type="AudioStream" uid="uid://b7wmqar6cbt16" path="res://resources/music/calm.ogg" id="m_calm"]
-[ext_resource type="AudioStream" uid="uid://d13qkqykqsqel" path="res://resources/music/boss.ogg" id="m_boss"]
+[ext_resource type="AudioStream" uid="uid://dneafedtoxmcp" path="res://resources/music/happy_trancin.ogg" id="m_happy_trancin"]
+[ext_resource type="AudioStream" uid="uid://23f4lmf57afi" path="res://resources/music/technotronic.ogg" id="m_technotronic"]
+[ext_resource type="AudioStream" uid="uid://bqwuf05r40c7n" path="res://resources/music/technotronic_2.ogg" id="m_technotronic_2"]
+[ext_resource type="AudioStream" uid="uid://dwobfm6tk4rqo" path="res://resources/music/quirky_runner.ogg" id="m_quirky_runner"]
+[ext_resource type="AudioStream" uid="uid://b2dhk4augkvbv" path="res://resources/music/neon_runner.ogg" id="m_neon_runner"]
+[ext_resource type="AudioStream" uid="uid://dldnglvwipw2u" path="res://resources/music/puzzle_game_3.ogg" id="m_puzzle_game_3"]
+[ext_resource type="AudioStream" uid="uid://b6uv44eawvxjm" path="res://resources/music/techno_grunge.ogg" id="m_techno_grunge"]
 [ext_resource type="PackedScene" uid="uid://dp82tv3ob8dgx" path="res://scenes/npcs/budling.tscn" id="young"]
 
 [sub_resource type="Resource" id="e_ranged_mob"]
@@ -143,6 +143,6 @@ enemies = Array[ExtResource("entry")]([SubResource("e_ranged_mob"), SubResource(
 bosses = Array[PackedScene]([ExtResource("elder_rotcap"), ExtResource("lord_buzz"), ExtResource("old_wriggler"), ExtResource("king_croak"), ExtResource("mother_bramble")])
 offspring = Array[PackedScene]([ExtResource("young")])
 animal = ExtResource("animal")
-combat_songs = Array[AudioStream]([ExtResource("m_rooms"), ExtResource("m_firefly"), ExtResource("m_swamp"), ExtResource("m_thorns"), ExtResource("m_canopy")])
-calm_song = ExtResource("m_calm")
-boss_song = ExtResource("m_boss")
+combat_songs = Array[AudioStream]([ExtResource("m_happy_trancin"), ExtResource("m_technotronic"), ExtResource("m_technotronic_2"), ExtResource("m_quirky_runner"), ExtResource("m_neon_runner")])
+calm_song = ExtResource("m_puzzle_game_3")
+boss_song = ExtResource("m_techno_grunge")

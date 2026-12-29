@@ -13,11 +13,11 @@ const TREES: Array[Dictionary] = [
 	{ "trunk": Kind.WILLOW, "leaves": Kind.WILLOW_LEAVES, "radius": 0.42, "weight": 1.5 },
 	{ "trunk": Kind.DEAD_TREE, "leaves": -1, "radius": 0.38, "weight": 1.5 },
 ]
-const STEM_COLOR := Color(0.9, 0.85, 0.72)
 const TRUNK_HEIGHT := 7.0
 const GIANT_MUSHROOM_CHANCE := 0.18
+const GIANT_MUSHROOM_HEIGHT := 5.0
 ## These can be turned any way, because they are round.
-const ROUND_KINDS: Array[Kind] = [Kind.STUMP, Kind.TOADSTOOL, Kind.SHELF_MUSHROOM]
+const ROUND_KINDS: Array[Kind] = [Kind.STUMP, Kind.TOADSTOOL, Kind.SHELF_MUSHROOM, Kind.FUNGUS_STUMP]
 ## Their cap keeps its thickness, however tall the mushroom is.
 const CAPPED_KINDS: Array[Kind] = [Kind.TOADSTOOL, Kind.SHELF_MUSHROOM]
 ## How far obstacles reach into the ground, so no gap shows on slopes or when they lean.
@@ -114,50 +114,41 @@ func _build_log(ground: Vector3, area: Vector2, height: float, tilt: Basis) -> V
 
 ## Fills the space between a tall toadstool and the ground.
 func _add_stem(body: StaticBody3D, half: Vector3, height: float) -> void:
-	var stem := CylinderMesh.new()
-	stem.top_radius = half.x * 0.6
-	stem.bottom_radius = half.x * 0.78
-	stem.height = height + DEPTH
-	stem.radial_segments = 14
-	stem.rings = 1
-	stem.material = Materials.plain(STEM_COLOR)
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = stem
+	var size := height + DEPTH
 	# The body is at the middle of the upper part.
-	mesh.position.y = half.y - 0.3 - stem.height / 2.0
-	body.add_child(mesh)
+	var top := half.y - 0.3
+	_add_mesh(body, Kind.TOADSTOOL_STEM, _rng.randi(), Vector3(half.x, size, half.x)).position.y = top
 	var collision := CollisionShape3D.new()
 	var shape := CylinderShape3D.new()
 	shape.radius = half.x * 0.72
-	shape.height = stem.height
+	shape.height = size
 	collision.shape = shape
-	collision.position = mesh.position
+	collision.position.y = top - size / 2.0
 	body.add_child(collision)
+
+
+## Rocks along the edges of lava. They are low, so nobody has to walk around them.
+## The function tells where a bridge is.
+func build_banks(lava: Lava, is_on_bridge: Callable) -> void:
+	var kinds: Array[Kind] = [Kind.EMBER_ROCK, Kind.BASALT, Kind.CINDERS]
+	var places: Array[Array] = [[], [], []]
+	for spot in lava.get_bank_spots():
+		if is_on_bridge.call(spot):
+			continue
+		var i := [0, 0, 0, 1, 2][_rng.randi_range(0, 4)] as int
+		var size := _rng.randf_range(0.26, 0.5) * (2.2 if i == 2 else 1.0)
+		var turn := Basis.from_euler(Vector3(_rng.randf_range(-0.2, 0.2), _rng.randf() * TAU, _rng.randf_range(-0.2, 0.2)))
+		places[i].append(Transform3D(turn * Basis.from_scale(Vector3(size * 1.25, size * _rng.randf_range(0.5, 0.85),
+				size)), Vector3(spot.x, 0.0, spot.y)))
+	for i in kinds.size():
+		_room.add_child(NatureShapes.scatter(kinds[i], _rng.randi(), places[i]))
 
 
 func build_giant_mushroom(ground: Vector3, tilt: Basis) -> void:
 	var size := _rng.randf_range(0.9, 1.15)
 	var body := _add_body(Transform3D(tilt * Basis(Vector3.UP, _rng.randf() * TAU), ground))
-	var height := _rng.randf_range(4.6, 6.4) * size
-	var stem := CylinderMesh.new()
-	stem.top_radius = 0.26 * size
-	stem.bottom_radius = 0.44 * size
-	stem.height = height + 0.8
-	stem.radial_segments = 12
-	stem.material = Materials.plain(STEM_COLOR)
-	var stem_mesh := MeshInstance3D.new()
-	stem_mesh.mesh = stem
-	stem_mesh.position.y = stem.height / 2.0 - 0.8
-	body.add_child(stem_mesh)
-	var cap := MushroomCap.new()
-	cap.style = [MushroomCap.Style.DOME, MushroomCap.Style.CONE, MushroomCap.Style.PARASOL][_rng.randi_range(0, 2)]
-	cap.color = RandomTools.pick(_rng, NatureShapes.CAPS)
-	cap.radius = 2.0
-	cap.height = 1.5
-	cap.position.y = height
-	cap.scale = Vector3.ONE * size
-	body.add_child(cap)
-	_add_cylinder(body, 0.4 * size, height)
+	_add_mesh(body, Kind.GIANT_MUSHROOM, _rng.randi(), Vector3.ONE * size)
+	_add_cylinder(body, 0.4 * size, GIANT_MUSHROOM_HEIGHT * size)
 
 
 func _add_body(place: Transform3D) -> StaticBody3D:

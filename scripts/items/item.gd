@@ -34,6 +34,12 @@ var is_in_hand := false
 @onready var _start_position := global_position
 
 
+## Before any script looks for its nodes.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_SCENE_INSTANTIATED:
+		ModelMerger.merge(self)
+
+
 func _ready() -> void:
 	label.text = "%s\n%s" % [item_name, hint] if hint else item_name
 	label.modulate = label_color

@@ -8,7 +8,6 @@ signal refused
 signal revealed(fortune: Fortune)
 signal emptied
 
-const IDLE_COLOR := Color(0.7, 0.5, 1.0)
 const GOOD_COLOR := Color(0.45, 1.0, 0.55)
 const BAD_COLOR := Color(1.0, 0.3, 0.35)
 

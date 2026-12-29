@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WikiCategory" format=3 uid="uid://cxe6heya54e2n"]
+
+[ext_resource type="Script" uid="uid://c3qhkoiam0pnd" path="res://scripts/wiki/wiki_category.gd" id="c"]
+[ext_resource type="PackedScene" uid="uid://d1id8crtkt3ao" path="res://scenes/npcs/deep/emberling.tscn" id="emberling"]
+[ext_resource type="PackedScene" uid="uid://dgtpv0j0xgaqa" path="res://scenes/npcs/deep/cinder_moth.tscn" id="cinder_moth"]
+[ext_resource type="PackedScene" uid="uid://dbr7w3uih5qq2" path="res://scenes/npcs/deep/ghost_cap.tscn" id="ghost_cap"]
+[ext_resource type="PackedScene" uid="uid://d6gd2e4to10u" path="res://scenes/npcs/deep/ink_weeper.tscn" id="ink_weeper"]
+[ext_resource type="PackedScene" uid="uid://w3mfgvharxxa" path="res://scenes/npcs/deep/rattlecap.tscn" id="rattlecap"]
+[ext_resource type="PackedScene" uid="uid://c5p0pldgnkofu" path="res://scenes/npcs/deep/magma_toad.tscn" id="magma_toad"]
+[ext_resource type="PackedScene" uid="uid://c1i3qbdyjw2xe" path="res://scenes/npcs/deep/watcher.tscn" id="watcher"]
+[ext_resource type="PackedScene" uid="uid://d0l8rsmhsemwv" path="res://scenes/npcs/deep/rootmaw.tscn" id="rootmaw"]
+[ext_resource type="PackedScene" uid="uid://8a4n5uml2ubk" path="res://scenes/npcs/deep/puppeteer.tscn" id="puppeteer"]
+[ext_resource type="PackedScene" uid="uid://dgm6fprdh2lmd" path="res://scenes/npcs/deep/grave_bell.tscn" id="grave_bell"]
+[ext_resource type="PackedScene" uid="uid://bcrootbvyymqt" path="res://scenes/npcs/deep/lantern_keeper.tscn" id="lantern_keeper"]
+[ext_resource type="PackedScene" uid="uid://bwi1ao74vfuxc" path="res://scenes/npcs/deep/broodcap.tscn" id="broodcap"]
+[ext_resource type="PackedScene" uid="uid://2qbgkjysgv64" path="res://scenes/npcs/deep/sporeling.tscn" id="sporeling"]
+[ext_resource type="PackedScene" uid="uid://d2c0eqv62qoy3" path="res://scenes/npcs/deep/obsidian_golem.tscn" id="obsidian_golem"]
+[ext_resource type="PackedScene" uid="uid://dqs0knk4xm0c5" path="res://scenes/npcs/deep/reaper_morel.tscn" id="reaper_morel"]
+[ext_resource type="PackedScene" uid="uid://d3em4758lfvl" path="res://scenes/npcs/deep/sootling.tscn" id="sootling"]
+
+[resource]
+script = ExtResource("c")
+title = "Emberwood"
+creatures = Array[PackedScene]([ExtResource("emberling"), ExtResource("cinder_moth"), ExtResource("ghost_cap"), ExtResource("ink_weeper"), ExtResource("rattlecap"), ExtResource("magma_toad"), ExtResource("watcher"), ExtResource("rootmaw"), ExtResource("puppeteer"), ExtResource("grave_bell"), ExtResource("lantern_keeper"), ExtResource("broodcap"), ExtResource("sporeling"), ExtResource("obsidian_golem"), ExtResource("reaper_morel"), ExtResource("sootling")])

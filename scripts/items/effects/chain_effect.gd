@@ -14,7 +14,8 @@ func _happen(user: Node3D, target: Node3D, spot: Vector3) -> void:
 
 
 ## Also used by others, such as passive items.
-static func chain(user: Node3D, first: Node3D, spot: Vector3, jump_count: int, reach: float, damage: int, bolt_color: Color, given: Status = null) -> void:
+static func chain(user: Node3D, first: Node3D, spot: Vector3, jump_count: int, reach: float, damage: int,
+		bolt_color: Color, given: Status = null) -> void:
 	var done: Array[Node3D] = []
 	if first:
 		done.append(first)

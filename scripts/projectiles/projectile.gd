@@ -37,7 +37,8 @@ var _is_finished := false
 
 
 ## Fires one from anywhere, without an attack.
-static func shoot(scene: PackedScene, attacker: Node3D, origin: Vector3, direction: Vector3, shot_damage: int, shot_speed: float, distance: float) -> Projectile:
+static func shoot(scene: PackedScene, attacker: Node3D, origin: Vector3, direction: Vector3, shot_damage: int,
+		shot_speed: float, distance: float) -> Projectile:
 	var projectile: Projectile = scene.instantiate()
 	projectile.damage = shot_damage
 	projectile.speed = shot_speed

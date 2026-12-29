@@ -2,7 +2,7 @@ class_name RoomDecorator
 extends RefCounted
 ## Base for everything that makes a finished room feel alive: plants on the ground, something
 ## along the walls, shining mushrooms that light it up, small lights in the air, and mist.
-## None of it is solid, so it never gets in the way. ForestDecorator and CaveDecorator say what grows where.
+## None of it is solid, so it never gets in the way. ForestDecorator, CaveDecorator and DeepDecorator say what grows where.
 
 const Kind := NatureShapes.Kind
 const FIREFLIES := preload("res://scenes/nature/fireflies.tscn")
@@ -66,6 +66,10 @@ func _get_firefly_color() -> Color:
 	return Color.WHITE
 
 
+func _get_mist() -> PackedScene:
+	return MIST
+
+
 ## Lush is 1 for a normal room. More means more flowers and mushrooms.
 func decorate(lush: float, glow_color: Color) -> void:
 	for plant in _get_plants():
@@ -96,7 +100,7 @@ func _grow(plant: Dictionary, lush: float) -> void:
 		var variant := (i / GROUP_SIZE if in_groups else i) % NatureShapes.VARIANTS
 		places[variant].append(Transform3D(turn, _to_ground.call(spot)))
 	for variant in places.size():
-		_add_many(plant.kind, variant, places[variant], false)
+		_add_many(plant.kind, variant, places[variant])
 
 
 ## Whatever hides the walls.
@@ -115,7 +119,7 @@ func _build_edge() -> void:
 				continue
 			_plant_edge(places, on_wall, along, out)
 	for key in places:
-		_add_many(key.x, key.y, places[key], false)
+		_add_many(key.x, key.y, places[key])
 
 
 func _is_near_door(spot: Vector2, extra: float) -> bool:
@@ -173,7 +177,7 @@ func _add_fireflies(lush: float) -> void:
 
 
 func _add_mist() -> void:
-	var mist: CPUParticles3D = MIST.instantiate()
+	var mist: CPUParticles3D = _get_mist().instantiate()
 	mist.emission_box_extents = Vector3(_half.x * 0.85, 0.3, _half.y * 0.85)
 	mist.amount = roundi(_half.x * _half.y * 0.07)
 	_room.add_child(mist)
@@ -187,18 +191,6 @@ func _append(places: Dictionary[Vector2i, Array], kind: Kind, variant: int, plac
 	places.get_or_add(Vector2i(kind, variant), []).append(place)
 
 
-## Draws many copies of one mesh at once, which is much faster than one node for each.
-func _add_many(kind: Kind, variant: int, places: Array, casts_shadow: bool) -> void:
-	if places.is_empty():
-		return
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.mesh = NatureShapes.get_mesh(kind, variant)
-	many.instance_count = places.size()
-	for i in places.size():
-		many.set_instance_transform(i, places[i])
-	var instance := MultiMeshInstance3D.new()
-	instance.multimesh = many
-	if not casts_shadow:
-		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_room.add_child(instance)
+func _add_many(kind: Kind, variant: int, places: Array) -> void:
+	if places:
+		_room.add_child(NatureShapes.scatter(kind, variant, places))

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b87gtk5eustxd" path="res://scenes/wiki/model_viewer.tscn" id="2"]
 [ext_resource type="Resource" uid="uid://v1btv6l55pei" path="res://resources/wiki/enemies.tres" id="3"]
 [ext_resource type="Resource" uid="uid://c0x00rm32eejn" path="res://resources/wiki/cave_enemies.tres" id="cave"]
+[ext_resource type="Resource" uid="uid://cxe6heya54e2n" path="res://resources/wiki/deep_enemies.tres" id="deep"]
 [ext_resource type="Resource" uid="uid://bx6uu7swkaufe" path="res://resources/wiki/bosses.tres" id="4"]
 [ext_resource type="Resource" uid="uid://btdxr0qg1ktlx" path="res://resources/wiki/allies.tres" id="5"]
 [ext_resource type="Resource" uid="uid://jcy0a7e45sn7" path="res://resources/wiki/weapons.tres" id="6"]
@@ -23,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("t")
 script = ExtResource("1")
-categories = Array[ExtResource("10")]([ExtResource("ch"), ExtResource("3"), ExtResource("cave"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+categories = Array[ExtResource("10")]([ExtResource("ch"), ExtResource("3"), ExtResource("cave"), ExtResource("deep"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
 
 [node name="Panel" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -50,11 +51,11 @@ theme_override_constants/separation = 8
 
 [node name="Top" type="HBoxContainer" parent="Panel/Margin/Rows"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Panel/Margin/Rows/Top"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "Field guide"
 theme_type_variation = &"TitleLabel"
 
@@ -62,11 +63,11 @@ theme_type_variation = &"TitleLabel"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 1
+theme_override_constants/separation = -3
 
 [node name="BackButton" type="Button" parent="Panel/Margin/Rows/Top"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "Back"
 theme_type_variation = &"CapButton"

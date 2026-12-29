@@ -38,9 +38,7 @@ func _fight(target: Node3D, delta: float) -> void:
 func _throw(target: Node3D) -> void:
 	_rock.hide()
 	_next_throw = randf_range(throw_pause.x, throw_pause.y)
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * foresight
+	var spot := WorldQuery.predict_spot(target, foresight)
 	FallingBlob.drop(self, spot, throw_radius, roundi(attack.damage * throw_share), throw_time, ROCK_COLOR, attack.target_group)
 	Sounds.play_at(Sounds.LAUNCH, self, 0.65)
 

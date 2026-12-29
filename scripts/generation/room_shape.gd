@@ -17,6 +17,9 @@ var half := Vector2.ONE * 15.0
 ## The corners in meters, in order. Y in the plane is Z in the room.
 var corners := PackedVector2Array()
 
+## The direction away from the room for every wall, worked out once.
+var _outwards := PackedVector2Array()
+
 
 ## Every room gets the extra tiles on top of its normal size.
 static func create(type: RoomData.Type, doors: Array[Vector2i], rng: RandomNumberGenerator, extra_tiles := 0) -> RoomShape:
@@ -90,9 +93,12 @@ func get_wall(index: int) -> PackedVector2Array:
 
 ## The direction from a wall away from the room.
 func get_outward(index: int) -> Vector2:
-	var wall := get_wall(index)
-	var along := (wall[1] - wall[0]).normalized()
-	return Vector2(along.y, -along.x)
+	if _outwards.size() != corners.size():
+		_outwards.clear()
+		for i in corners.size():
+			var along := (corners[(i + 1) % corners.size()] - corners[i]).normalized()
+			_outwards.append(Vector2(along.y, -along.x))
+	return _outwards[index]
 
 
 ## The side that has this wall if it is one of the four that can have a door, or (0, 0).
@@ -106,7 +112,7 @@ func get_side(index: int) -> Vector2i:
 
 ## How far a spot is from the nearest wall. Below 0 means outside.
 func get_distance_to_wall(spot: Vector2) -> float:
-	var nearest := INF
-	for i in corners.size():
-		nearest = minf(nearest, (corners[i] - spot).dot(get_outward(i)))
+	var nearest := (corners[0] - spot).dot(get_outward(0))
+	for i in range(1, corners.size()):
+		nearest = minf(nearest, (corners[i] - spot).dot(_outwards[i]))
 	return nearest

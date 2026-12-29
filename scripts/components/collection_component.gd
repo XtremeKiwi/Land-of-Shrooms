@@ -7,12 +7,6 @@ extends Component
 ## Emitted for something new and for upgrades, with texts to show.
 signal gained(title: String, description: String)
 
-## Emitted when there is no room for something new.
-signal refused(title: String, description: String)
-
-## How many different kinds it can hold. 0 means no limit. Upgrades always fit.
-@export var maximum := 0
-
 ## By the name of their kind, in the order they were found.
 var _owned: Dictionary[String, Node3D] = {}
 
@@ -21,15 +15,6 @@ var _owned: Dictionary[String, Node3D] = {}
 
 func has_kind(kind: String) -> bool:
 	return _owned.has(kind)
-
-
-func has_room_for(kind: String) -> bool:
-	return has_kind(kind) or maximum <= 0 or _owned.size() < maximum
-
-
-## Tells why something was left lying.
-func refuse(kind: String) -> void:
-	refused.emit("No room for %s" % kind, _get_refusal_text())
 
 
 func get_all() -> Array[Node3D]:
@@ -55,11 +40,6 @@ func add(scene: PackedScene, levels: int) -> void:
 	_owned[kind] = thing
 	_welcome(thing, levels)
 	gained.emit(_get_welcome_title(kind), thing.get_upgrade_text())
-
-
-## Override this.
-func _get_refusal_text() -> String:
-	return "You can have %d at most" % maximum
 
 
 ## Override this. Adds something new to the game.

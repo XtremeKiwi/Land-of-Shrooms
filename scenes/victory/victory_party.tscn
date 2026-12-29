@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://cf6muhn6w3omq"]
+
+[ext_resource type="Shader" uid="uid://dfa4fcx8w58so" path="res://resources/materials/forest_floor.gdshader" id="fl"]
+[ext_resource type="Script" uid="uid://i8v2bsm45okl" path="res://scripts/victory/victory_party.gd" id="2"]
+[ext_resource type="Script" uid="uid://ix63u0ng3i0b" path="res://scripts/victory/victory_screen.gd" id="3"]
+[ext_resource type="Script" uid="uid://xne1yrlvbcpw" path="res://scripts/victory/party_stage.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://ce2jhhppt6nu5" path="res://scenes/nature/fireflies.tscn" id="5"]
+[ext_resource type="Theme" uid="uid://b503q12r2ec8m" path="res://resources/ui/menu_theme.tres" id="6"]
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/party_stage.res" id="mesh_party_stage"]
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/party_stage__crown.res" id="mesh_party_stage__crown"]
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.16, 0.18, 0.42, 1)
+sky_horizon_color = Color(0.98, 0.56, 0.42, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.1, 0.1, 0.16, 1)
+ground_horizon_color = Color(0.85, 0.5, 0.42, 1)
+sun_angle_max = 24.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.78, 0.88, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.06
+fog_enabled = true
+fog_light_color = Color(0.72, 0.5, 0.5, 1)
+fog_density = 0.004
+
+[sub_resource type="ShaderMaterial" id="grass"]
+shader = ExtResource("fl")
+
+[sub_resource type="CylinderMesh" id="gm"]
+material = SubResource("grass")
+top_radius = 34.0
+bottom_radius = 34.0
+height = 1.0
+radial_segments = 40
+rings = 1
+
+[sub_resource type="BoxShape3D" id="gs"]
+size = Vector3(68, 1, 68)
+
+[sub_resource type="StandardMaterial3D" id="conf"]
+shading_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="QuadMesh" id="confm"]
+material = SubResource("conf")
+size = Vector2(0.09, 0.14)
+
+[sub_resource type="Gradient" id="confc"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.1667, 0.3333, 0.5, 0.6667, 0.8333)
+colors = PackedColorArray(1, 0.35, 0.3, 1, 1, 0.8, 0.25, 1, 0.4, 0.95, 0.5, 1, 0.35, 0.75, 1, 1, 0.8, 0.5, 1, 1, 1, 0.55, 0.8, 1)
+
+[node name="VictoryParty" type="Node3D"]
+script = ExtResource("2")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 8)
+physics_interpolation_mode = 2
+environment = SubResource("env")
+fov = 52.0
+far = 160.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8829, 0.2058, -0.422, 0, 0.8988, 0.4384, 0.4695, 0.3871, -0.7936, 0, 8, 0)
+light_color = Color(1, 0.72, 0.5, 1)
+light_energy = 0.75
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Front" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9511, -0.1902, 0.2435, 0, 0.788, 0.6157, -0.309, -0.5855, 0.7494, 0, 8, 0)
+light_color = Color(0.86, 0.84, 1, 1)
+light_energy = 0.55
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("gs")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("gm")
+
+[node name="Stage" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="Model" type="MeshInstance3D" parent="Stage"]
+mesh = ExtResource("mesh_party_stage")
+
+[node name="Crown" type="Node3D" parent="Stage"]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 1.96, -9.4)
+
+[node name="Model" type="MeshInstance3D" parent="Stage/Crown"]
+mesh = ExtResource("mesh_party_stage__crown")
+
+[node name="Spotlights" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 3)
+
+[node name="Spot0" type="SpotLight3D" parent="Spotlights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+light_color = Color(1, 0.4, 0.5, 1)
+light_energy = 10.0
+spot_range = 20.0
+spot_angle = 17.0
+
+[node name="Spot1" type="SpotLight3D" parent="Spotlights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+light_color = Color(0.4, 0.8, 1, 1)
+light_energy = 10.0
+spot_range = 20.0
+spot_angle = 17.0
+
+[node name="Spot2" type="SpotLight3D" parent="Spotlights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+light_color = Color(1, 0.8, 0.35, 1)
+light_energy = 10.0
+spot_range = 20.0
+spot_angle = 17.0
+
+[node name="Spot3" type="SpotLight3D" parent="Spotlights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+light_color = Color(0.75, 0.5, 1, 1)
+light_energy = 10.0
+spot_range = 20.0
+spot_angle = 17.0
+
+[node name="Confetti" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -1)
+physics_interpolation_mode = 2
+cast_shadow = 0
+amount = 220
+lifetime = 6.0
+preprocess = 1.0
+mesh = SubResource("confm")
+emission_shape = 3
+emission_box_extents = Vector3(10, 0.5, 6)
+direction = Vector3(0, -1, 0)
+spread = 30.0
+gravity = Vector3(0, -0.5, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 1.3
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+angle_max = 360.0
+tangential_accel_min = -0.6
+tangential_accel_max = 0.6
+particle_flag_rotate_y = true
+color_initial_ramp = SubResource("confc")
+
+[node name="Fireflies" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -2)
+amount = 70
+emission_box_extents = Vector3(12, 2, 9)
+
+[node name="VictoryScreen" type="CanvasLayer" parent="."]
+layer = 6
+script = ExtResource("3")
+
+[node name="Top" type="MarginContainer" parent="VictoryScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("6")
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="Title" type="VBoxContainer" parent="VictoryScreen/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = -8
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="VictoryScreen/Top/Title"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 84
+theme_override_constants/outline_size = 18
+text = "You win!"
+horizontal_alignment = 1
+
+[node name="Line" type="Label" parent="VictoryScreen/Top/Title"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0.13, 0.08, 0.1, 1)
+text = "King Grimcap is gone, and the sun shines on the Land of Shrooms again"
+horizontal_alignment = 1
+
+[node name="Sign" type="PanelContainer" parent="VictoryScreen/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Margin" type="MarginContainer" parent="VictoryScreen/Top/Sign"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 4
+
+[node name="Items" type="VBoxContainer" parent="VictoryScreen/Top/Sign/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Summary" type="Label" parent="VictoryScreen/Top/Sign/Margin/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="VictoryScreen/Top/Sign/Margin/Items"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="MainMenuButton" type="Button" parent="VictoryScreen/Top/Sign/Margin/Items/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_type_variation = &"RedButton"
+text = "Main Menu"
+
+[node name="NewRunButton" type="Button" parent="VictoryScreen/Top/Sign/Margin/Items/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "New Run"
+
+[node name="Cover" type="ColorRect" parent="VictoryScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

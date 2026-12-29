@@ -23,6 +23,9 @@ var _rng := RandomNumberGenerator.new()
 ## so dropped weapons and opened chests are still there when the player comes back.
 var _built_rooms: Dictionary[Vector2i, Room] = {}
 var _is_changing_room := false
+## For the summary at the end: seconds, without breaks.
+var _run_time := 0.0
+var _enemies_beaten := 0
 
 @onready var world: WorldEnvironment = $WorldEnvironment
 @onready var sun: DirectionalLight3D = $Sun
@@ -66,6 +69,7 @@ func _start_level(index: int) -> void:
 	_show_room(Vector2i.ZERO, Vector2i.ZERO)
 	Journal.note(LevelRoster.get_title(index))
 	toast.show_message(LevelRoster.get_title(index), theme.description)
+	LevelRoster.prepare(index + 1)
 
 
 ## Leaves the old floor behind, and everything that still lies there.
@@ -162,6 +166,7 @@ func _get_room(cell: Vector2i, entrance: Vector2i) -> Room:
 		room.setup(rooms[cell], entrance, _rng)
 		room.door_entered.connect(_on_door_entered)
 		room.bonus_earned.connect(_on_bonus_earned)
+		room.enemy_beaten.connect(func() -> void: _enemies_beaten += 1)
 		if room.timer:
 			room.timer.ran_out.connect(_on_time_ran_out)
 		_built_rooms[cell] = room
@@ -194,13 +199,35 @@ func _on_boss_died() -> void:
 	boss_bar.hide()
 	current_room.timer.stop()
 	if LevelRoster.is_last(level_index):
-		win_round("New run", BOSS_DEATH_TIME)
+		celebrate_victory(_get_summary(), BOSS_DEATH_TIME + FADE_TIME)
+		create_tween().tween_property(fade, "color:a", 1.0, FADE_TIME).set_delay(BOSS_DEATH_TIME)
 		return
 	# There is time to pick everything up first.
 	var room := current_room
 	var tween := room.create_tween()
 	tween.tween_interval(BOSS_DEATH_TIME * 0.6)
 	tween.tween_callback(_open_level_exit.bind(room))
+
+
+## How the run went, in one line.
+func _get_summary() -> String:
+	var minutes := int(_run_time) / 60
+	var friends := player.companions.get_all().size()
+	return "%d:%02d minutes   ·   %d enemies beaten   ·   %s   ·   %d passive items   ·   %d gold" % [
+		minutes, int(_run_time) % 60, _enemies_beaten, "1 friend" if friends == 1 else "%d friends" % friends,
+		player.passives.get_all().size(), player.wallet.gold]
+
+
+## The room has to go first: nobody needs it any more, and it would only cost time.
+func _start_party(summary: String) -> void:
+	super(summary)
+	remove_child(current_room)
+	fade.hide()
+
+
+func _process(delta: float) -> void:
+	if not is_over:
+		_run_time += delta
 
 
 func _open_level_exit(room: Room) -> void:

@@ -88,7 +88,7 @@ func _start_special(target: Node3D) -> void:
 
 
 func _aim(time: float) -> void:
-	Shockwave.spawn(self, 2.4, WARNING_COLOR, 0.8, time, false)
+	Shockwave.announce(self, 2.4, time, 0.8)
 	_go(State.AIMING, time)
 
 
@@ -96,7 +96,8 @@ func _aim(time: float) -> void:
 func _rain(target: Node3D) -> void:
 	for i in [8, 13, 18][phase]:
 		var offset := Vector3.ZERO if i == 0 else Vector3(randf_range(-7.5, 7.5), 0.0, randf_range(-7.5, 7.5))
-		FallingBlob.drop(self, target.global_position + offset, goo_radius, _scale_damage(goo_damage), 0.95 + 0.09 * i, GOO_COLOR, attack.target_group)
+		FallingBlob.drop(self, target.global_position + offset, goo_radius, _scale_damage(goo_damage), 0.95 + 0.09 * i,
+				GOO_COLOR, attack.target_group)
 
 
 func _blow(delta: float) -> void:

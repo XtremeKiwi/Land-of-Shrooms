@@ -22,7 +22,7 @@ func start_trail() -> void:
 		_trail.append(global_position + Vector3.DOWN * 0.25 * i)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if is_stretched:
 		_trail.push_front(global_position + Vector3.UP * 0.9)
 		if _trail.size() > 120:

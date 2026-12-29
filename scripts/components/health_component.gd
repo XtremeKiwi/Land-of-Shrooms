@@ -34,10 +34,6 @@ func add_rescuer(rescuer: Callable) -> void:
 	_rescuers.append(rescuer)
 
 
-func remove_rescuer(rescuer: Callable) -> void:
-	_rescuers.erase(rescuer)
-
-
 func remove_blocker(blocker: Callable) -> void:
 	_blockers.erase(blocker)
 

@@ -1,17 +1,6 @@
 [gd_scene format=3 uid="uid://dqodhhn7ny3ic"]
 
-[sub_resource type="StandardMaterial3D" id="glow"]
-albedo_color = Color(1, 0.78, 0.2, 1)
-emission_enabled = true
-emission = Color(1, 0.62, 0.1, 1)
-emission_energy_multiplier = 0.9
-
-[sub_resource type="SphereMesh" id="ball"]
-material = SubResource("glow")
-radius = 0.085
-height = 0.17
-radial_segments = 10
-rings = 5
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/firefly.res" id="mesh_item"]
 
 [sub_resource type="StandardMaterial3D" id="trail_mat"]
 transparency = 1
@@ -34,9 +23,8 @@ point_count = 2
 [node name="Firefly" type="Node3D"]
 physics_interpolation_mode = 2
 
-[node name="Ball" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-mesh = SubResource("ball")
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh_item")
 
 [node name="Trail" type="CPUParticles3D" parent="."]
 cast_shadow = 0

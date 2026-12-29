@@ -7,98 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dl0dhia7cp0nm" path="res://scenes/projectiles/odd/conch_wave.tscn" id="5"]
 [ext_resource type="Script" uid="uid://bfmmpnofvu2lf" path="res://scripts/items/effects/pull_effect.gd" id="6"]
 [ext_resource type="Resource" uid="uid://dfajcg721haqb" path="res://resources/sounds/boing.tres" id="snd_boing"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(1, 0.69, 0.627, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.17
-height = 0.34
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.816, 0.753, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.135
-height = 0.27
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat0")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat1")
-radius = 0.065
-height = 0.13
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(1, 0.541, 0.604, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat2")
-top_radius = 0.2
-bottom_radius = 0.1
-height = 0.24
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.941, 0.878, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh9"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.03
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh10"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.03
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh11"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.03
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh12"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.03
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh13"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.03
-height = 0.12
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/conch_of_echoes.res" id="mesh_item"]
 
 [node name="ConchOfEchoes" type="Node3D"]
 script = ExtResource("1")
@@ -111,45 +20,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Whorl0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.05, -0.05)
-mesh = SubResource("mesh1")
-
-[node name="Whorl1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.05, 0.07)
-mesh = SubResource("mesh3")
-
-[node name="Whorl2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.05, 0.19)
-mesh = SubResource("mesh4")
-
-[node name="Whorl3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.05, 0.31)
-mesh = SubResource("mesh5")
-
-[node name="Mouth" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.05, -0.26)
-mesh = SubResource("mesh7")
-
-[node name="Spike0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.16, 0.05, -0.05)
-mesh = SubResource("mesh9")
-
-[node name="Spike1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9521, 0.3058, 0, -0.3058, 0.9521, 0, 0, 0, 1, 0.04893, 0.2023, -0.05)
-mesh = SubResource("mesh10")
-
-[node name="Spike2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.5823, -0.813, 0, 0.813, 0.5823, 0, 0, 0, 1, -0.1301, 0.1432, -0.05)
-mesh = SubResource("mesh11")
-
-[node name="Spike3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.5959, -0.803, 0, 0.803, -0.5959, 0, 0, 0, 1, -0.1285, -0.04535, -0.05)
-mesh = SubResource("mesh12")
-
-[node name="Spike4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.9468, 0.3218, 0, -0.3218, -0.9468, 0, 0, 0, 1, 0.05149, -0.1015, -0.05)
-mesh = SubResource("mesh13")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

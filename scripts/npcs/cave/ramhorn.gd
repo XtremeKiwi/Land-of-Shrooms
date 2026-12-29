@@ -5,7 +5,6 @@ extends AggressiveMob
 
 enum State { WALKING, AIMING, CHARGING, DIZZY }
 
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 
 @export var charge_distance := 15.0
 @export var aim_time := 0.7
@@ -52,7 +51,9 @@ func _fight(target: Node3D, delta: float) -> void:
 	if _time_left <= 0.0 and is_on_floor() and chasing.distance_to(target) < charge_distance and absf(target.global_position.y - global_position.y) < 2.5:
 		_direction = chasing.direction_to(target)
 		movement.face(_direction)
-		Rope.flash(self, global_position + Vector3.UP * 0.4, global_position + Vector3.UP * 0.4 + _direction * charge_speed * charge_time * 0.8, WARNING_COLOR, aim_time)
+		Rope.flash(self, global_position + Vector3.UP * 0.4,
+				global_position + Vector3.UP * 0.4 + _direction * charge_speed * charge_time * 0.8,
+				Shockwave.WARNING_COLOR, aim_time)
 		_go(State.AIMING, aim_time)
 		_paw()
 		movement.move(Vector3.ZERO, false, delta)

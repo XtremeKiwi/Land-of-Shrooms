@@ -47,4 +47,5 @@ func _on_special_landed(wielder: Node3D) -> void:
 func _repeat(swing: Dictionary, chosen: AttackComponent, wait: float) -> void:
 	var echo := SwingEcho.new()
 	_user.get_parent().add_child(echo)
-	echo.start(_user, visual, swing.spot, swing.direction, wait, chosen.get_damage(), attack.attack_range, attack.arc, attack.knockback, ECHO_COLOR)
+	echo.start(_user, visual, swing.spot, swing.direction, wait, chosen.get_damage(), attack.attack_range, attack.arc,
+			attack.knockback, ECHO_COLOR)

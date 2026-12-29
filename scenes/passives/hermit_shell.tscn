@@ -1,47 +1,7 @@
 [gd_scene format=3 uid="uid://dtpe8n1go4vdt"]
 
 [ext_resource type="Script" uid="uid://w528iidyfb70" path="res://scripts/passives/hermit_shell.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.941, 0.753, 0.565, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.2
-height = 0.4
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.847, 0.478, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.12
-outer_radius = 0.19
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat1")
-inner_radius = 0.05
-outer_radius = 0.1
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(1, 0.941, 0.863, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh6"]
-material = SubResource("mat2")
-top_radius = 0
-bottom_radius = 0.06
-height = 0.14
-radial_segments = 16
-rings = 1
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/hermit_shell.res" id="mesh_item"]
 
 [node name="HermitShell" type="Node3D"]
 script = ExtResource("1")
@@ -53,18 +13,5 @@ joint = "Body"
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.4)
 
-[node name="Shell" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="BandA" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0, 0.03)
-mesh = SubResource("mesh3")
-
-[node name="BandB" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0, 0.13)
-mesh = SubResource("mesh4")
-
-[node name="Tip" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 0, 0.02, 0.2)
-mesh = SubResource("mesh6")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")

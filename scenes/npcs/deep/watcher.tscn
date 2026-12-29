@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c1i3qbdyjw2xe"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bawaopiojv7cb" path="res://scripts/npcs/deep/watcher.gd" id="2"]
+[ext_resource type="Script" uid="uid://cx4r70pv188fr" path="res://scripts/components/keep_distance_component.gd" id="4"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/cap_joint.res" id="mesh_cap_joint"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/back_leg_left.res" id="mesh_back_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/extra_a.res" id="mesh_extra_a"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/leg_right.res" id="mesh_leg_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/back_leg_right.res" id="mesh_back_leg_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/watcher/extra_b.res" id="mesh_extra_b"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.44
+height = 1.9
+
+[node name="Watcher" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Watcher"
+description = "It saw you long before you saw it. When it opens its eye wide, a ray of light sweeps over the ground in front of it. Jump over the ray, and shoot while it stares."
+gold = 7
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+
+[node name="CapJoint" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.22, 0.1732)
+
+[node name="BackLegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.22, 0)
+
+[node name="ExtraA" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.22, -0.1732)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.22, -0.1732)
+
+[node name="BackLegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.22, 0)
+
+[node name="ExtraB" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.22, 0.1732)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="CapJointMesh" type="MeshInstance3D" parent="Model/Rig/Body/CapJoint"]
+mesh = ExtResource("mesh_cap_joint")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="BackLegLeftMesh" type="MeshInstance3D" parent="Model/Rig/BackLegLeft"]
+mesh = ExtResource("mesh_back_leg_left")
+
+[node name="ExtraAMesh" type="MeshInstance3D" parent="Model/Rig/ExtraA"]
+mesh = ExtResource("mesh_extra_a")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="BackLegRightMesh" type="MeshInstance3D" parent="Model/Rig/BackLegRight"]
+mesh = ExtResource("mesh_back_leg_right")
+
+[node name="ExtraBMesh" type="MeshInstance3D" parent="Model/Rig/ExtraB"]
+mesh = ExtResource("mesh_extra_b")
+
+[node name="HealthComponent" parent="."]
+max_health = 86
+
+[node name="MovementComponent" parent="."]
+walk_speed = 1.9
+sprint_speed = 3.4
+turn_speed = 8.0
+knockback_multiplier = 0.6
+faces_movement = false
+
+[node name="AttackComponent" parent="."]
+damage = 19
+attack_range = 2.0
+arc = 360.0
+windup = 0.3
+cooldown = 1.0
+knockback = 6.0
+
+[node name="BodyAnimationComponent" parent="."]
+stride = 0.8
+leg_swing = 20.0
+
+[node name="KeepDistanceComponent" type="Node" parent="."]
+script = ExtResource("4")
+minimum_distance = 6.0
+maximum_distance = 13.0

@@ -8,75 +8,7 @@
 [ext_resource type="Script" uid="uid://dc4y0e4ojyhkl" path="res://scripts/items/effects/sky_drop_effect.gd" id="6"]
 [ext_resource type="Resource" uid="uid://36564t70ul7w" path="res://resources/sounds/bubble.tres" id="snd_bubble"]
 [ext_resource type="Resource" uid="uid://d2e41hrcf3et" path="res://resources/sounds/zap.tres" id="snd_zap"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.03
-bottom_radius = 0.04
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.541, 0.604, 0.753, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.659, 0.722, 0.847, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.498, 0.706, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.498, 0.706, 1, 1)
-emission_energy_multiplier = 1
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat3")
-radius = 0.03
-height = 0.06
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat3")
-radius = 0.03
-height = 0.06
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat3")
-radius = 0.03
-height = 0.06
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/raincaller.res" id="mesh_item"]
 
 [node name="Raincaller" type="Node3D"]
 script = ExtResource("1")
@@ -89,33 +21,8 @@ ground_height = 0.6
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Staff" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.02, -0.1)
-mesh = SubResource("mesh1")
-
-[node name="CloudA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.45)
-mesh = SubResource("mesh3")
-
-[node name="CloudB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.08, -0.42)
-mesh = SubResource("mesh5")
-
-[node name="CloudC" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.08, -0.46)
-mesh = SubResource("mesh6")
-
-[node name="Drop0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.7, -0.08, -0.06, -0.45)
-mesh = SubResource("mesh8")
-
-[node name="Drop1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.7, 0, -0.06, -0.45)
-mesh = SubResource("mesh9")
-
-[node name="Drop2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.7, 0.08, -0.06, -0.45)
-mesh = SubResource("mesh10")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

@@ -6,66 +6,7 @@
 [ext_resource type="Script" uid="uid://di0hkm4vmrle5" path="res://scripts/items/effects/finish_effect.gd" id="4"]
 [ext_resource type="Script" uid="uid://8g2tvacg4ist" path="res://scripts/components/repeat_attack_component.gd" id="5"]
 [ext_resource type="Script" uid="uid://di0hkm4vmrle5" path="res://scripts/items/effects/finish_effect.gd" id="6"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.227, 0.165, 0.165, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.04
-bottom_radius = 0.046
-height = 0.28
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.706, 0.549, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.706, 0.549, 1, 1)
-emission_energy_multiplier = 0.5
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.05
-outer_radius = 0.1
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.102, 0.0784, 0.141, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.102, 0.0784, 0.141, 1)
-emission_energy_multiplier = 0.1
-
-[sub_resource type="BoxMesh" id="mesh5"]
-material = SubResource("mat2")
-size = Vector3(0.045, 0.5, 0.15)
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.102, 0.0784, 0.141, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.09
-height = 0.22
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.706, 0.549, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.706, 0.549, 1, 1)
-emission_energy_multiplier = 1.4
-
-[sub_resource type="BoxMesh" id="mesh9"]
-material = SubResource("mat4")
-size = Vector3(0.02, 0.5, 0.03)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/obsidian_dagger.res" id="mesh_item"]
 
 [node name="ObsidianDagger" type="Node3D"]
 script = ExtResource("1")
@@ -78,25 +19,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
-mesh = SubResource("mesh1")
-
-[node name="Guard" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
-mesh = SubResource("mesh3")
-
-[node name="Blade" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-mesh = SubResource("mesh5")
-
-[node name="Tip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.35, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
-mesh = SubResource("mesh7")
-
-[node name="Edge" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.085)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

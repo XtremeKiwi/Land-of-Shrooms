@@ -7,44 +7,59 @@ extends RefCounted
 ##   Music.play_boss()
 ## Every level has its own songs, see LevelTheme.
 ## The song that was playing is mixed into the new one, see MusicPlayer.
+## To add a song: turn on Loop in its import settings, fill in its BPM, and add it to a list and to TITLES.
 
 const BUS := &"Music"
-const MENU := preload("res://resources/music/menu.ogg")
-# These all have the same tempo and their home in E, so the beat goes on when
-# one fades into another. A new song for the rooms needs that too.
+const MENU := preload("res://resources/music/blissful_trance.ogg")
+## For the party at the end.
+const VICTORY := preload("res://resources/music/techno_celebration.ogg")
 const CALM: Array[AudioStream] = [
-	preload("res://resources/music/calm.ogg"),
-	preload("res://resources/music/grotto.ogg"),
+	preload("res://resources/music/puzzle_game_3.ogg"),
+	preload("res://resources/music/cryptic_dreams.ogg"),
+	preload("res://resources/music/game_menu.ogg"),
 ]
 const BOSS: Array[AudioStream] = [
-	preload("res://resources/music/boss.ogg"),
-	preload("res://resources/music/mountain.ogg"),
+	preload("res://resources/music/techno_grunge.ogg"),
+	preload("res://resources/music/electric_rain.ogg"),
+	preload("res://resources/music/mayhem.ogg"),
 ]
 const COMBAT: Array[AudioStream] = [
-	preload("res://resources/music/rooms.ogg"),
-	preload("res://resources/music/firefly.ogg"),
-	preload("res://resources/music/swamp.ogg"),
-	preload("res://resources/music/thorns.ogg"),
-	preload("res://resources/music/canopy.ogg"),
-	preload("res://resources/music/crystals.ogg"),
-	preload("res://resources/music/echoes.ogg"),
-	preload("res://resources/music/undertow.ogg"),
+	preload("res://resources/music/happy_trancin.ogg"),
+	preload("res://resources/music/technotronic.ogg"),
+	preload("res://resources/music/technotronic_2.ogg"),
+	preload("res://resources/music/quirky_runner.ogg"),
+	preload("res://resources/music/neon_runner.ogg"),
+	preload("res://resources/music/techno_randomness.ogg"),
+	preload("res://resources/music/techno_dreaming.ogg"),
+	preload("res://resources/music/future_funk.ogg"),
+	preload("res://resources/music/snake_trance.ogg"),
+	preload("res://resources/music/techno_gameplay.ogg"),
+	preload("res://resources/music/steamtech_mayhem.ogg"),
 ]
+## All of them are by ARTIST, who wants to be named in the game: see the Credits menu.
 const TITLES: Dictionary[AudioStream, String] = {
-	MENU: "First Light",
-	COMBAT[0]: "Rolling Roots",
-	COMBAT[1]: "Firefly Rush",
-	COMBAT[2]: "Swamp Talk",
-	COMBAT[3]: "Thorn Dance",
-	COMBAT[4]: "Above the Leaves",
-	COMBAT[5]: "Crystal Veins",
-	COMBAT[6]: "Echo Hunters",
-	COMBAT[7]: "Undertow",
-	CALM[0]: "Quiet Clearing",
-	CALM[1]: "Dripping Light",
-	BOSS[0]: "The Old Ones Wake",
-	BOSS[1]: "Heart of the Mountain",
+	MENU: "Blissful Trance",
+	COMBAT[0]: "Happy Trancin'",
+	COMBAT[1]: "TechnoTronic",
+	COMBAT[2]: "TechnoTronic 2",
+	COMBAT[3]: "Quirky Runner",
+	COMBAT[4]: "Neon Runner",
+	COMBAT[5]: "Techno Randomness",
+	COMBAT[6]: "Techno Dreaming",
+	COMBAT[7]: "Future Funk",
+	COMBAT[8]: "Snake Trance",
+	COMBAT[9]: "Techno Gameplay",
+	COMBAT[10]: "Steamtech Mayhem",
+	CALM[0]: "Puzzle Game 3",
+	CALM[1]: "Cryptic Dreams",
+	CALM[2]: "Game Menu",
+	BOSS[0]: "Techno Grunge",
+	BOSS[1]: "Electric Rain",
+	BOSS[2]: "Mayhem",
+	VICTORY: "Techno Celebration",
 }
+const ARTIST := "Eric Matyas"
+const WEBSITE := "www.soundimage.org"
 
 static var _player: MusicPlayer = null
 ## The songs of this level.

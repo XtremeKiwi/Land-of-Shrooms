@@ -39,9 +39,7 @@ func _raise_crystals() -> void:
 	var target := chasing.target
 	if target == null:
 		return
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * foresight
+	var spot := WorldQuery.predict_spot(target, foresight)
 	_direction = Vector3(spot.x - global_position.x, 0.0, spot.z - global_position.z).normalized()
 	Shockwave.spawn(self, 1.5, RootSpike.CRYSTAL_COLOR)
 	for i in crystals:

@@ -86,7 +86,7 @@ func _start_special(target: Node3D) -> void:
 
 ## Rows run from her towards the target, one root after the other.
 func _send_roots(target: Node3D) -> void:
-	var offset := _get_expected_spot(target, 0.75) - global_position
+	var offset := WorldQuery.predict_spot(target, 0.75) - global_position
 	var direction := Vector3(offset.x, 0.0, offset.z).normalized()
 	var rows: int = [2, 3, 5][phase]
 	for row in rows:
@@ -97,20 +97,13 @@ func _send_roots(target: Node3D) -> void:
 
 ## A ring around the target with a gap to get out, and then one right in the middle.
 func _build_cage(target: Node3D) -> void:
-	var center := _get_expected_spot(target, 0.45 + 0.1 * phase)
+	var center := WorldQuery.predict_spot(target, 0.45 + 0.1 * phase)
 	var count := 9
 	var gap := randi_range(0, count - 1)
 	for i in count:
 		if i != gap and (phase == 2 or i != (gap + 1) % count):
 			_erupt(center + Vector3.FORWARD.rotated(Vector3.UP, TAU * i / count) * 3.7, 0.75)
 	_erupt(center, 1.25, 1.8)
-
-
-## Where someone will be soon if they keep going.
-func _get_expected_spot(target: Node3D, seconds: float) -> Vector3:
-	if target is CharacterBody3D:
-		return target.global_position + Vector3(target.velocity.x, 0.0, target.velocity.z) * seconds
-	return target.global_position
 
 
 func _erupt(spot: Vector3, delay: float, size := 1.0) -> void:
@@ -129,12 +122,13 @@ func _shoot_petals(delta: float) -> void:
 	var arms: int = [4, 5, 7][phase]
 	for i in arms:
 		var direction := Vector3.FORWARD.rotated(Vector3.UP, _spin + TAU * i / arms)
-		Projectile.shoot(PETAL, self, global_position + Vector3.UP * 0.9 + direction * 1.4, direction, _scale_damage(petal_damage), petal_speed, 24.0)
+		Projectile.shoot(PETAL, self, global_position + Vector3.UP * 0.9 + direction * 1.4, direction,
+				_scale_damage(petal_damage), petal_speed, 24.0)
 
 
 func _sweep(target: Node3D) -> void:
 	slam.attack(self, chasing.direction_to(target))
-	Shockwave.spawn(self, slam.attack_range, WARNING_COLOR, 0.12, slam.windup, false)
+	Shockwave.announce(self, slam.attack_range, slam.windup)
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_interval(slam.windup)
 	tween.tween_callback(Shockwave.spawn.bind(self, slam.attack_range, RootSpike.COLOR))

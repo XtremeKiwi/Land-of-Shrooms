@@ -47,7 +47,7 @@ custom_minimum_size = Vector2(760, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.66, 0.53, 1)
 theme_override_font_sizes/font_size = 15
-text = "Go from cave to cave, defeat everyone before the time runs out, and collect weapons, friends and items. Find the red room and beat the boss to get to the next level. If you fall, you start over."
+text = "Go from cave to cave, defeat everyone before the time runs out, and collect weapons, friends and items. Find the red room and beat the boss to get to the next level. At the bottom of the third one the king is waiting. If you fall, you start over."
 horizontal_alignment = 1
 autowrap_mode = 3
 

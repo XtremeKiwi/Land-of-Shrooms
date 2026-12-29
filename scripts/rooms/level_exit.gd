@@ -30,7 +30,8 @@ func _ready() -> void:
 		_add_shape(NatureShapes.Kind.BOULDER, Vector3(sin(angle), 0.02, cos(angle)) * RADIUS, Vector3(size, size * 0.6, size))
 	for i in 4:
 		var angle := TAU * (i + 0.5) / 4.0
-		_add_shape(NatureShapes.Kind.LANTERN_MUSHROOM, Vector3(sin(angle), 0.0, cos(angle)) * (RADIUS + 0.6), Vector3.ONE * randf_range(1.4, 2.0))
+		_add_shape(NatureShapes.Kind.LANTERN_MUSHROOM, Vector3(sin(angle), 0.0, cos(angle)) * (RADIUS + 0.6),
+				Vector3.ONE * randf_range(1.4, 2.0))
 	# It opens like something that caves in.
 	scale = Vector3.ONE * 0.05
 	create_tween().tween_property(self, "scale", Vector3.ONE, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

@@ -35,7 +35,8 @@ func _process_active(delta: float) -> void:
 			return body.is_in_group(AggressiveMob.GROUP))
 		if bumped:
 			Shockwave.spawn(player, radius, COLOR, 0.6)
-			AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.8, radius, scale_damage(damage), 15.0, AggressiveMob.GROUP)
+			AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.8, radius,
+					scale_damage(damage), 15.0, AggressiveMob.GROUP)
 
 
 func _finish() -> void:

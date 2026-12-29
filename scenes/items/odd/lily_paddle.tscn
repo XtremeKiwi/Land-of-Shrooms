@@ -5,102 +5,7 @@
 [ext_resource type="Script" uid="uid://c6trq8cum8xf6" path="res://scripts/items/effects/deflect_effect.gd" id="3"]
 [ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
 [ext_resource type="Script" uid="uid://c6trq8cum8xf6" path="res://scripts/items/effects/deflect_effect.gd" id="5"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.04
-bottom_radius = 0.046
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.31, 0.682, 0.353, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.34
-bottom_radius = 0.34
-height = 0.05
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.561, 0.863, 0.478, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat2")
-top_radius = 0.37
-bottom_radius = 0.37
-height = 0.03
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.604, 0.816, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.604, 0.816, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat3")
-radius = 0.08
-height = 0.16
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(1, 0.816, 0.91, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat4")
-radius = 0.06
-height = 0.12
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat4")
-radius = 0.06
-height = 0.12
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh11"]
-material = SubResource("mat4")
-radius = 0.06
-height = 0.12
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh12"]
-material = SubResource("mat4")
-radius = 0.06
-height = 0.12
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh13"]
-material = SubResource("mat4")
-radius = 0.06
-height = 0.12
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh14"]
-material = SubResource("mat4")
-radius = 0.06
-height = 0.12
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/lily_paddle.res" id="mesh_item"]
 
 [node name="LilyPaddle" type="Node3D"]
 script = ExtResource("1")
@@ -113,45 +18,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Handle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-mesh = SubResource("mesh1")
-
-[node name="Pad" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.72, 0)
-mesh = SubResource("mesh3")
-
-[node name="PadEdge" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.72, 0)
-mesh = SubResource("mesh5")
-
-[node name="Lotus" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 0.72, -0.06)
-mesh = SubResource("mesh7")
-
-[node name="P0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, 0.82, -0.05)
-mesh = SubResource("mesh9")
-
-[node name="P1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.3, 0.866, 0, -0.5196, 0.5, 0, 0, 0, 0.3, 0.0866, 0.77, -0.05)
-mesh = SubResource("mesh10")
-
-[node name="P2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.3, 0.866, 0, -0.5196, -0.5, 0, 0, 0, 0.3, 0.0866, 0.67, -0.05)
-mesh = SubResource("mesh11")
-
-[node name="P3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.6, 0, 0, 0, -1, 0, 0, 0, 0.3, 0, 0.62, -0.05)
-mesh = SubResource("mesh12")
-
-[node name="P4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.3, -0.866, 0, 0.5196, -0.5, 0, 0, 0, 0.3, -0.0866, 0.67, -0.05)
-mesh = SubResource("mesh13")
-
-[node name="P5" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.3, -0.866, 0, 0.5196, 0.5, 0, 0, 0, 0.3, -0.0866, 0.77, -0.05)
-mesh = SubResource("mesh14")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

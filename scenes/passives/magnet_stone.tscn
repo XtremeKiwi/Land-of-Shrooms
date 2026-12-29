@@ -3,29 +3,7 @@
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://bn7pnmo4fdq3e" path="res://scripts/passives/actions/pull_action.gd" id="2"]
 [ext_resource type="Script" uid="uid://dbg1fj0q81vee" path="res://scripts/passives/actions/burst_action.gd" id="3"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.847, 0.196, 0.165, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh1"]
-material = SubResource("mat0")
-inner_radius = 0.04
-outer_radius = 0.08
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.91, 0.933, 0.957, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh3"]
-material = SubResource("mat1")
-size = Vector3(0.04, 0.07, 0.04)
-
-[sub_resource type="BoxMesh" id="mesh4"]
-material = SubResource("mat1")
-size = Vector3(0.04, 0.07, 0.04)
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/magnet_stone.res" id="mesh_item"]
 
 [node name="MagnetStone" type="Node3D"]
 script = ExtResource("1")
@@ -40,17 +18,8 @@ less_per_level = 0.8
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.24, -0.15)
 
-[node name="Bow" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="L" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.06, 0)
-mesh = SubResource("mesh3")
-
-[node name="R" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.06, 0)
-mesh = SubResource("mesh4")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="PullAction" type="Node" parent="."]
 script = ExtResource("2")

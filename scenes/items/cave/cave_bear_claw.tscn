@@ -5,107 +5,7 @@
 [ext_resource type="Script" uid="uid://bsbejde835jp4" path="res://scripts/items/effects/power_rule.gd" id="3"]
 [ext_resource type="Script" uid="uid://tu5c8yhbq2y0" path="res://scripts/components/attack_component.gd" id="4"]
 [ext_resource type="Script" uid="uid://n17ji765s6ht" path="res://scripts/items/effects/heal_effect.gd" id="5"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.42, 0.29, 0.204, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.2
-height = 0.4
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.847, 0.604, 0.541, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.11
-height = 0.22
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.49, 0.353, 0.259, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat2")
-radius = 0.075
-height = 0.15
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.941, 0.847, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.26
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat2")
-radius = 0.075
-height = 0.15
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh9"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.26
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh10"]
-material = SubResource("mat2")
-radius = 0.075
-height = 0.15
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh11"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.26
-radial_segments = 16
-rings = 1
-
-[sub_resource type="SphereMesh" id="mesh12"]
-material = SubResource("mat2")
-radius = 0.075
-height = 0.15
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh13"]
-material = SubResource("mat3")
-top_radius = 0
-bottom_radius = 0.035
-height = 0.26
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.29, 0.2, 0.141, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh15"]
-material = SubResource("mat4")
-inner_radius = 0.12
-outer_radius = 0.18
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/cave_bear_claw.res" id="mesh_item"]
 
 [node name="CaveBearClaw" type="Node3D"]
 script = ExtResource("1")
@@ -118,49 +18,8 @@ ground_height = 0.0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Paw" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-mesh = SubResource("mesh1")
-
-[node name="Pad" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.12, -0.14)
-mesh = SubResource("mesh3")
-
-[node name="Toe0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.32, -0.03)
-mesh = SubResource("mesh5")
-
-[node name="Claw0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, -0.14, 0.48, -0.08)
-mesh = SubResource("mesh7")
-
-[node name="Toe1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.047, 0.32, -0.03)
-mesh = SubResource("mesh8")
-
-[node name="Claw1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, -0.047, 0.48, -0.08)
-mesh = SubResource("mesh9")
-
-[node name="Toe2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046, 0.32, -0.03)
-mesh = SubResource("mesh10")
-
-[node name="Claw2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, 0.046, 0.48, -0.08)
-mesh = SubResource("mesh11")
-
-[node name="Toe3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.139, 0.32, -0.03)
-mesh = SubResource("mesh12")
-
-[node name="Claw3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, 0.139, 0.48, -0.08)
-mesh = SubResource("mesh13")
-
-[node name="Cuff" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
-mesh = SubResource("mesh15")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

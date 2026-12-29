@@ -1,0 +1,245 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dejn6fygmownw"
+path="res://.godot/imported/passives_2.glb-863100c527407f81b5562b4342141788.scn"
+
+[deps]
+
+source_file="res://resources/models/passives/passives_2.glb"
+dest_files=["res://.godot/imported/passives_2.glb-863100c527407f81b5562b4342141788.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/passives/passives_2_painted.tres",
+"use_external/path": "uid://dx7n844f1e6xc"
+}
+},
+"meshes": {
+"passives_2_shadow_cloak": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/shadow_cloak.res",
+"save_to_file/path": "uid://dy218l1yekjtp"
+},
+"passives_2_shadow_step": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/shadow_step.res",
+"save_to_file/path": "uid://ly31bcsw012b"
+},
+"passives_2_slime_trail": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/slime_trail.res",
+"save_to_file/path": "uid://dwpqupfmukm8w"
+},
+"passives_2_spider_egg": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/spider_egg.res",
+"save_to_file/path": "uid://iip6x6m4oapv"
+},
+"passives_2_spider_kiss": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/spider_kiss.res",
+"save_to_file/path": "uid://b7ys5shxuu7l8"
+},
+"passives_2_spore_lamp": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/spore_lamp.res",
+"save_to_file/path": "uid://dygou0rfadc1m"
+},
+"passives_2_spring_shell": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/spring_shell.res",
+"save_to_file/path": "uid://cj1v03b0uh2ul"
+},
+"passives_2_stalactite_crown": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/stalactite_crown.res",
+"save_to_file/path": "uid://ci6jwvium6gr4"
+},
+"passives_2_static_moss": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/static_moss.res",
+"save_to_file/path": "uid://cnqlxjaqrqxy"
+},
+"passives_2_stomping_bean": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/stomping_bean.res",
+"save_to_file/path": "uid://000isowitkb3"
+},
+"passives_2_stone_drip": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/stone_drip.res",
+"save_to_file/path": "uid://butppyhigd6hg"
+},
+"passives_2_stone_heart": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/stone_heart.res",
+"save_to_file/path": "uid://d01qh2dnhtya8"
+},
+"passives_2_stone_pipe": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/stone_pipe.res",
+"save_to_file/path": "uid://cahhyp0fwk4hv"
+},
+"passives_2_stone_statue": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/stone_statue.res",
+"save_to_file/path": "uid://dussc4uhfc3db"
+},
+"passives_2_thorn_vine": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/thorn_vine.res",
+"save_to_file/path": "uid://dbc8w4u1wjtrs"
+},
+"passives_2_thunder_egg": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/thunder_egg.res",
+"save_to_file/path": "uid://n4whj5rs1y8d"
+},
+"passives_2_treasure_map": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/treasure_map.res",
+"save_to_file/path": "uid://ccxsypxj1jeuw"
+},
+"passives_2_upside_down": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/upside_down.res",
+"save_to_file/path": "uid://h0pg40ymwb31"
+},
+"passives_2_walking_stick": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/walking_stick.res",
+"save_to_file/path": "uid://bs4fc1enmuot2"
+},
+"passives_2_whetstone": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/whetstone.res",
+"save_to_file/path": "uid://c7ee7iceotbnw"
+},
+"passives_2_wild_root": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/passives/meshes/wild_root.res",
+"save_to_file/path": "uid://xnmu2g7fwm8x"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

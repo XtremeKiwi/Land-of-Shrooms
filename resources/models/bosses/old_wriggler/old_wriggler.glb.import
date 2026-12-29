@@ -1,0 +1,155 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bltsmsa72qjok"
+path="res://.godot/imported/old_wriggler.glb-36c1a9901385ce35d5965ebeb334a664.scn"
+
+[deps]
+
+source_file="res://resources/models/bosses/old_wriggler/old_wriggler.glb"
+dest_files=["res://.godot/imported/old_wriggler.glb-36c1a9901385ce35d5965ebeb334a664.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/bosses/old_wriggler/old_wriggler_painted.tres",
+"use_external/path": "uid://der7btmhxans8"
+}
+},
+"meshes": {
+"old_wriggler_Head": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/head.res",
+"save_to_file/path": "uid://c6kasrhe5v8cx"
+},
+"old_wriggler_Part01": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part01.res",
+"save_to_file/path": "uid://cutn3mjd0io4e"
+},
+"old_wriggler_Part02": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part02.res",
+"save_to_file/path": "uid://c5r3dul84ufwf"
+},
+"old_wriggler_Part03": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part03.res",
+"save_to_file/path": "uid://cjlrtj202aghq"
+},
+"old_wriggler_Part04": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part04.res",
+"save_to_file/path": "uid://cdjemgk3c8t3k"
+},
+"old_wriggler_Part05": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part05.res",
+"save_to_file/path": "uid://b5puego7s0a4d"
+},
+"old_wriggler_Part06": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part06.res",
+"save_to_file/path": "uid://wel1rucmoen"
+},
+"old_wriggler_Part07": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part07.res",
+"save_to_file/path": "uid://b22mbwf21q6mg"
+},
+"old_wriggler_Part08": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part08.res",
+"save_to_file/path": "uid://b3f1ra4yt0sko"
+},
+"old_wriggler_Part09": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part09.res",
+"save_to_file/path": "uid://6jvwh4ognfvq"
+},
+"old_wriggler_Part10": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/bosses/old_wriggler/part10.res",
+"save_to_file/path": "uid://duv71el3ssoti"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

@@ -1,51 +1,7 @@
 [gd_scene format=3 uid="uid://cvypbi16p72e3"]
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.957, 0.957, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.957, 0.957, 1, 1)
-emission_energy_multiplier = 0.6
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh2"]
-material = SubResource("mat0")
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat0")
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="TorusMesh" id="mesh4"]
-material = SubResource("mat0")
-inner_radius = 0.2
-outer_radius = 0.22
-rings = 20
-ring_segments = 8
-
-[sub_resource type="TorusMesh" id="mesh5"]
-material = SubResource("mat0")
-inner_radius = 0.1
-outer_radius = 0.12
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_web.res" id="mesh_shot_web"]
 
 [node name="Web" type="Node3D"]
 physics_interpolation_mode = 1
@@ -55,22 +11,5 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Thread0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Thread1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh2")
-
-[node name="Thread2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(-0.5, -0.866, 0, 0.866, -0.5, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh3")
-
-[node name="RingA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-mesh = SubResource("mesh4")
-
-[node name="RingB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-mesh = SubResource("mesh5")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_web")

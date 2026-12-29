@@ -2,53 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cb4p6wpdpocfa" path="res://scripts/passives/reactive_passive.gd" id="1"]
 [ext_resource type="Script" uid="uid://dv4jmc0vsrmf1" path="res://scripts/passives/actions/wave_action.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(1, 0.878, 0.722, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.09
-height = 0.18
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.941, 0.753, 0.565, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.06999999999999999
-height = 0.13999999999999999
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat0")
-radius = 0.049999999999999996
-height = 0.09999999999999999
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh5"]
-material = SubResource("mat1")
-radius = 0.03
-height = 0.06
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(1, 0.604, 0.541, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat2")
-radius = 0.05
-height = 0.1
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/echo_shell.res" id="mesh_item"]
 
 [node name="EchoShell" type="Node3D"]
 script = ExtResource("1")
@@ -63,25 +17,8 @@ pause = 2.0
 [node name="Looks" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.25, 0.15)
 
-[node name="W0" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="W1" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.045, 0.03)
-mesh = SubResource("mesh3")
-
-[node name="W2" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.09, 0.06)
-mesh = SubResource("mesh4")
-
-[node name="W3" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.135, 0.09)
-mesh = SubResource("mesh5")
-
-[node name="Mouth" type="MeshInstance3D" parent="Looks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, -0.02, -0.07)
-mesh = SubResource("mesh7")
+[node name="Model" type="MeshInstance3D" parent="Looks"]
+mesh = ExtResource("mesh_item")
 
 [node name="WaveAction" type="Node" parent="."]
 script = ExtResource("2")

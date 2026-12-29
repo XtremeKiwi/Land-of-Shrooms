@@ -14,7 +14,7 @@ const POST := preload("res://scenes/devmap/dev_post.tscn")
 
 func _ready() -> void:
 	super()
-	goal.reached.connect(win_round.bind("Play again"))
+	goal.reached.connect(celebrate_victory.bind("This is what happens at the end of a real run"))
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	shop.stock(rng)

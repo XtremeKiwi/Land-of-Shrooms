@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://df6g8b8snkmih"]
+
+[ext_resource type="Texture2D" path="res://resources/models/pom/pom_painted.png" id="1"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+metallic_specular = 0.25
+roughness = 0.9
+texture_filter = 5

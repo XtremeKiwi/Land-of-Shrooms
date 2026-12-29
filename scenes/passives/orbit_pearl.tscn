@@ -1,42 +1,9 @@
 [gd_scene format=3 uid="uid://bmx3r5j4rnypy"]
 
-
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.875, 0.988, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.875, 0.988, 1, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="SphereMesh" id="mesh1"]
-material = SubResource("mat0")
-radius = 0.1
-height = 0.2
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.498, 0.91, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.498, 0.91, 1, 1)
-emission_energy_multiplier = 1.4
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.12
-outer_radius = 0.15
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/passives/meshes/orbit_pearl.res" id="mesh_item"]
 
 [node name="OrbitPearl" type="Node3D"]
 physics_interpolation_mode = 1
 
-[node name="Pearl" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Ring" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.4226, -0.9063, 0, 0.9063, 0.4226, 0, 0, 0)
-mesh = SubResource("mesh3")
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh_item")

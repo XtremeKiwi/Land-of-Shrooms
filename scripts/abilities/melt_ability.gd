@@ -51,11 +51,13 @@ func _finish() -> void:
 	_puddle.queue_free()
 	_squash(Vector3.ONE, 0.22)
 	Shockwave.spawn(player, 2.6, INK)
-	AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.4, 2.6, scale_damage(damage * 2.0), 8.0, AggressiveMob.GROUP)
+	AttackComponent.hurt_area(player, player, player.global_position + Vector3.UP * 0.4, 2.6,
+			scale_damage(damage * 2.0), 8.0, AggressiveMob.GROUP)
 
 
 func _squash(size: Vector3, time: float) -> void:
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
-	_tween.tween_property(player.movement.model, "scale", size, time).set_trans(Tween.TRANS_BACK if size == Vector3.ONE else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(player.movement.model, "scale", size,
+			time).set_trans(Tween.TRANS_BACK if size == Vector3.ONE else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

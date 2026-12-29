@@ -1,0 +1,110 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://d25y8o2ox8w00"
+path="res://.godot/imported/gloomcap.glb-5bb30a43cf3fac44e2e2c4e01de0f6a4.scn"
+
+[deps]
+
+source_file="res://resources/models/enemies/gloomcap/gloomcap.glb"
+dest_files=["res://.godot/imported/gloomcap.glb-5bb30a43cf3fac44e2e2c4e01de0f6a4.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/enemies/gloomcap/gloomcap_painted.tres",
+"use_external/path": "uid://cssl0afuw24kn"
+}
+},
+"meshes": {
+"gloomcap_ArmLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/gloomcap/arm_left.res",
+"save_to_file/path": "uid://ct3ai20nmuhjb"
+},
+"gloomcap_ArmRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/gloomcap/arm_right.res",
+"save_to_file/path": "uid://dx2fy37nclhn"
+},
+"gloomcap_Body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/gloomcap/body.res",
+"save_to_file/path": "uid://cjbk5ibmohrnb"
+},
+"gloomcap_CapJoint": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/gloomcap/cap_joint.res",
+"save_to_file/path": "uid://i6dea8branuh"
+},
+"gloomcap_LegLeft": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/gloomcap/leg_left.res",
+"save_to_file/path": "uid://c8ouc43irdgwn"
+},
+"gloomcap_LegRight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/enemies/gloomcap/leg_right.res",
+"save_to_file/path": "uid://cin0semigw30k"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

@@ -24,7 +24,8 @@ func _on_was_hurt(attacker: Node3D, _amount: int) -> void:
 
 func _strike_back(attacker: Node3D) -> void:
 	Shockwave.spawn(user, burst_radius, color)
-	var reached := AttackComponent.hurt_area(user, user, user.global_position + Vector3.UP * 0.5, burst_radius, get_damage(), 5.0, AggressiveMob.GROUP)
+	var reached := AttackComponent.hurt_area(user, user, user.global_position + Vector3.UP * 0.5, burst_radius,
+			get_damage(), 5.0, AggressiveMob.GROUP)
 	# Someone further away, who shot from a distance, gets it too.
 	if is_instance_valid(attacker) and attacker not in reached:
 		AttackComponent.hurt(user, attacker, get_damage(), 5.0, user.global_position)

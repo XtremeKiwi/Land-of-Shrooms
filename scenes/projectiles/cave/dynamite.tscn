@@ -2,71 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
 [ext_resource type="Script" uid="uid://5xmd435hc6ew" path="res://scripts/projectiles/motions/fall_motion.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.878, 0.251, 0.184, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.055
-bottom_radius = 0.055
-height = 0.34
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh2"]
-material = SubResource("mat0")
-top_radius = 0.055
-bottom_radius = 0.055
-height = 0.34
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat0")
-top_radius = 0.055
-bottom_radius = 0.055
-height = 0.34
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.227, 0.165, 0.165, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh5"]
-material = SubResource("mat1")
-inner_radius = 0.09
-outer_radius = 0.13
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.953, 0.902, 0.812, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat2")
-top_radius = 0.01
-bottom_radius = 0.01
-height = 0.14
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(1, 0.824, 0.227, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.824, 0.227, 1)
-emission_energy_multiplier = 3
-
-[sub_resource type="SphereMesh" id="mesh9"]
-material = SubResource("mat3")
-radius = 0.05
-height = 0.1
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_dynamite.res" id="mesh_shot_dynamite"]
 
 [node name="Dynamite" type="Node3D"]
 physics_interpolation_mode = 1
@@ -76,29 +12,8 @@ tumble = 1.5
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Stick0" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.06, 0, 0)
-mesh = SubResource("mesh1")
-
-[node name="Stick1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.02977, 0.05209, 0)
-mesh = SubResource("mesh2")
-
-[node name="Stick2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.03046, -0.0517, 0)
-mesh = SubResource("mesh3")
-
-[node name="Band" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-mesh = SubResource("mesh5")
-
-[node name="Fuse" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0.5, -0.866, 0, 0.866, 0.5, 0, 0.06, 0.2)
-mesh = SubResource("mesh7")
-
-[node name="Spark" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.27)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_dynamite")
 
 [node name="FallMotion" type="Node" parent="."]
 script = ExtResource("2")

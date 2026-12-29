@@ -5,7 +5,6 @@ extends AggressiveMob
 
 enum State { ASLEEP, HUNTING, AIMING, RESTING }
 
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 
 @export var wake_distance := 6.5
 ## Nobody has to search the whole room: after this many seconds it comes by itself.
@@ -48,7 +47,7 @@ func _fight(target: Node3D, delta: float) -> void:
 			if chasing.distance_to(target) < bite_distance and is_on_floor():
 				_state = State.AIMING
 				_time_left = aim_time
-				Shockwave.spawn(self, 1.4, WARNING_COLOR, 0.12, aim_time, false)
+				Shockwave.announce(self, 1.4, aim_time)
 				_open_mouth(0.85, aim_time)
 			else:
 				follow(chasing.get_direction(), delta)

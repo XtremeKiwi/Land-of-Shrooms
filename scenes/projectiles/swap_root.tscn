@@ -1,34 +1,7 @@
 [gd_scene format=3 uid="uid://eiv7u0j1bsf7"]
 
 [ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.906, 0.608, 1, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.906, 0.608, 1, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="TorusMesh" id="mesh1"]
-material = SubResource("mat0")
-inner_radius = 0.2
-outer_radius = 0.3
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.486, 0.812, 0.353, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(0.486, 0.812, 0.353, 1)
-emission_energy_multiplier = 1.2
-
-[sub_resource type="TorusMesh" id="mesh3"]
-material = SubResource("mat1")
-inner_radius = 0.12
-outer_radius = 0.2
-rings = 20
-ring_segments = 8
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_swap_root.res" id="mesh_shot_swap_root"]
 
 [node name="SwapRoot" type="Node3D"]
 physics_interpolation_mode = 1
@@ -38,10 +11,5 @@ tumble = 0
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Ring" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.1)
-mesh = SubResource("mesh1")
-
-[node name="Ring2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.15)
-mesh = SubResource("mesh3")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_swap_root")

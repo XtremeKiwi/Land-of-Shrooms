@@ -3,7 +3,6 @@ extends AggressiveMob
 ## A mole that travels under the ground, where nothing can hurt it, and bursts out below its target.
 ## Then it needs a moment to get its bearings: that is the time to hit it.
 
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 const EARTH_COLOR := Color(0.6, 0.42, 0.25)
 
 @export var surface_time := 2.3
@@ -49,7 +48,7 @@ func _wants_to_leap(target: Node3D) -> bool:
 
 
 func _play_attack() -> void:
-	Shockwave.spawn(self, attack.attack_range, WARNING_COLOR, 0.12, attack.windup, false)
+	Shockwave.announce(self, attack.attack_range, attack.windup)
 
 
 func _burst_out() -> void:

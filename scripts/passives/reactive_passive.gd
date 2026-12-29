@@ -29,18 +29,18 @@ enum Trigger {
 @export var pause := 0.0
 
 const TEXTS: Dictionary[Trigger, Array] = {
-	Trigger.HIT: ["Every hit", "Every %d hits"],
-	Trigger.KILL: ["Every defeated enemy", "Every %d defeated enemies"],
-	Trigger.HURT: ["Getting hurt", "Getting hurt %d times"],
-	Trigger.JUMP: ["Jumping", "Every %d jumps"],
-	Trigger.LAND: ["Landing", "Every %d landings"],
-	Trigger.DODGE: ["Dodging", "Every %d dodges"],
-	Trigger.ATTACK: ["Every attack", "Every %d attacks"],
-	Trigger.GOLD: ["Every piece of gold", "Every %d gold you find"],
-	Trigger.CLEARED: ["Clearing a room", "Clearing %d rooms"],
+	Trigger.HIT: ["Every hit", "Every %s hits"],
+	Trigger.KILL: ["Every defeated enemy", "Every %s defeated enemies"],
+	Trigger.HURT: ["Getting hurt", "Getting hurt %s times"],
+	Trigger.JUMP: ["Jumping", "Every %s jumps"],
+	Trigger.LAND: ["Landing", "Every %s landings"],
+	Trigger.DODGE: ["Dodging", "Every %s dodges"],
+	Trigger.ATTACK: ["Every attack", "Every %s attacks"],
+	Trigger.GOLD: ["Every piece of gold", "Every %s gold you find"],
+	Trigger.CLEARED: ["Clearing a room", "Clearing %s rooms"],
 	Trigger.FIGHTING: ["Every second in fights", "Every %s s in fights"],
-	Trigger.ABILITY: ["Using your ability", "Using your ability %d times"],
-	Trigger.RUNNING: ["Every meter you run", "Every %d m you run in fights"],
+	Trigger.ABILITY: ["Using your ability", "Using your ability %s times"],
+	Trigger.RUNNING: ["Every meter you run", "Every %s m you run in fights"],
 }
 ## A fall shorter than this is no landing.
 const MINIMUM_FALL := 1.0
@@ -75,7 +75,7 @@ func _describe_trigger() -> String:
 	var needed := get_needed()
 	var text: String = TEXTS[trigger][0]
 	if needed > 1.0:
-		text = TEXTS[trigger][1] % (str(snappedf(needed, 0.1)).trim_suffix(".0") if trigger == Trigger.FIGHTING else ceili(needed))
+		text = TEXTS[trigger][1] % (str(snappedf(needed, 0.1)).trim_suffix(".0") if trigger == Trigger.FIGHTING else str(ceili(needed)))
 	if chance < 1.0:
 		text += " (%d %%)" % roundi(chance * 100.0)
 	if pause >= 1.0:

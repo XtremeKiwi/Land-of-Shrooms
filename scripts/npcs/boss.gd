@@ -7,7 +7,6 @@ extends AggressiveMob
 ## The room answers this by spawning the helpers.
 signal summon_requested(count: int, away_from: Vector3)
 
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 const RAIN_COLOR := Color(0.95, 0.35, 0.9)
 ## The next phase starts below this share of its health.
 const PHASE_STARTS: Array[float] = [0.66, 0.33]
@@ -91,9 +90,7 @@ func _scale_damage(amount: int) -> int:
 
 ## One drop falls where the target is going, the others around it.
 func _let_it_rain(target: Node3D) -> void:
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * RAIN_LEAD
+	var spot := WorldQuery.predict_spot(target, RAIN_LEAD)
 	for i in rain_drops * phase:
 		var offset := Vector3.ZERO if i == 0 else Vector3(randf_range(-7.0, 7.0), 0.0, randf_range(-7.0, 7.0))
 		FallingBlob.drop(self, spot + offset, rain_radius, _scale_damage(rain_damage), 1.0 + 0.09 * i, RAIN_COLOR, attack.target_group)
@@ -103,7 +100,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	# One strong hit can skip a phase.
 	while phase < PHASE_STARTS.size() and current > 0 and current <= maximum * PHASE_STARTS[phase]:
 		phase += 1
-		Shockwave.spawn(self, 6.0 + phase * 2.0, WARNING_COLOR)
+		Shockwave.spawn(self, 6.0 + phase * 2.0, Shockwave.WARNING_COLOR)
 		Sounds.play_at(Sounds.ROAR, self, 1.0 + 0.12 * phase)
 		_on_phase_started()
 		summon_requested.emit.call_deferred(summon_count, global_position)

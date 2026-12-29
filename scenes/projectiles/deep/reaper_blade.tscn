@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dcvk4chdwjepn"]
+
+[ext_resource type="Script" uid="uid://b62qjhjh1tw6x" path="res://scripts/projectiles/projectile.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://resources/models/projectiles/meshes/shot_reaper_blade.res" id="mesh_shot_reaper_blade"]
+
+[node name="ReaperBlade" type="Node3D"]
+physics_interpolation_mode = 1
+script = ExtResource("1")
+radius = 0.42
+tumble = 14
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_shot_reaper_blade")

@@ -2,102 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b504ea15kh8rt" path="res://scripts/effects/sprout.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bisnidq5nrvxr" path="res://scenes/projectiles/odd/pea.tscn" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.365, 0.604, 0.227, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.04
-bottom_radius = 0.07
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.435, 0.749, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh3"]
-material = SubResource("mat1")
-radius = 0.16
-height = 0.32
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh4"]
-material = SubResource("mat1")
-radius = 0.16
-height = 0.32
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.561, 0.878, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.2
-height = 0.4
-radial_segments = 20
-rings = 10
-
-[sub_resource type="CylinderMesh" id="mesh7"]
-material = SubResource("mat2")
-top_radius = 0.09
-bottom_radius = 0.07
-height = 0.18
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.247, 0.478, 0.165, 1)
-roughness = 0.7
-
-[sub_resource type="TorusMesh" id="mesh9"]
-material = SubResource("mat3")
-inner_radius = 0.05
-outer_radius = 0.11
-rings = 20
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.0941, 0.0627, 0.0941, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh11"]
-material = SubResource("mat4")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat5"]
-albedo_color = Color(1, 1, 1, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh13"]
-material = SubResource("mat5")
-radius = 0.013999999999999999
-height = 0.027999999999999997
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh14"]
-material = SubResource("mat4")
-radius = 0.04
-height = 0.08
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="mesh15"]
-material = SubResource("mat5")
-radius = 0.013999999999999999
-height = 0.027999999999999997
-radial_segments = 20
-rings = 10
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/pea_sprout.res" id="mesh_pea_sprout"]
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/pea_sprout__head.res" id="mesh_pea_sprout__head"]
 
 [node name="PeaSprout" type="Node3D"]
 script = ExtResource("1")
@@ -106,45 +12,11 @@ interval = 0.55
 distance = 16.0
 speed = 26.0
 
-[node name="Stalk" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-mesh = SubResource("mesh1")
-
-[node name="LeafA" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.128, -0.0684, 0, 0.4104, 0.1879, 0, 0, 0, 0.6, 0.16, 0.12, 0)
-mesh = SubResource("mesh3")
-
-[node name="LeafB" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.128, 0.0684, 0, -0.4104, 0.1879, 0, 0, 0, 0.6, -0.16, 0.16, 0)
-mesh = SubResource("mesh4")
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh_pea_sprout")
 
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="Bulb" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("mesh6")
-
-[node name="Snout" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.22)
-mesh = SubResource("mesh7")
-
-[node name="Lip" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.31)
-mesh = SubResource("mesh9")
-
-[node name="EyeL" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.09, -0.16)
-mesh = SubResource("mesh11")
-
-[node name="GlintL" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078, 0.106, -0.19)
-mesh = SubResource("mesh13")
-
-[node name="EyeR" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.09, -0.16)
-mesh = SubResource("mesh14")
-
-[node name="GlintR" type="MeshInstance3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.102, 0.106, -0.19)
-mesh = SubResource("mesh15")
+[node name="Model" type="MeshInstance3D" parent="Head"]
+mesh = ExtResource("mesh_pea_sprout__head")

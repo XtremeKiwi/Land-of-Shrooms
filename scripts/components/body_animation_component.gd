@@ -131,14 +131,17 @@ func play_attack(attack: AttackComponent) -> void:
 		_play_swing(attack)
 	elif attack.arc >= 360.0:
 		_play(attack.windup,
-			{ "lean": Vector3(0.32, 0, 0), "shift": Vector3(0, 0.16, 0.05), "arm_left": Vector3(2.9, 0, 0.25), "arm_right": Vector3(2.9, 0, -0.25) },
+			{ "lean": Vector3(0.32, 0, 0), "shift": Vector3(0, 0.16, 0.05), "arm_left": Vector3(2.9, 0, 0.25),
+					"arm_right": Vector3(2.9, 0, -0.25) },
 			{ "lean": Vector3(-0.5, 0, 0), "shift": Vector3(0, -0.1, -0.1), "arm_left": Vector3(0.35, 0, 0), "arm_right": Vector3(0.35, 0, 0) })
 	elif melee_style == MeleeStyle.PUNCH:
 		_play_punch(attack.windup)
 	else:
 		_play(attack.windup,
-			{ "lean": Vector3(0.3, 0, 0), "shift": Vector3(0, 0.04, 0.12), "arm_left": Vector3(2.5, 0, 0.35), "arm_right": Vector3(2.5, 0, -0.35) },
-			{ "lean": Vector3(-0.4, 0, 0), "shift": Vector3(0, 0, -0.3), "arm_left": Vector3(0.55, 0, -0.3), "arm_right": Vector3(0.55, 0, 0.3) })
+			{ "lean": Vector3(0.3, 0, 0), "shift": Vector3(0, 0.04, 0.12), "arm_left": Vector3(2.5, 0, 0.35),
+					"arm_right": Vector3(2.5, 0, -0.35) },
+			{ "lean": Vector3(-0.4, 0, 0), "shift": Vector3(0, 0, -0.3), "arm_left": Vector3(0.55, 0, -0.3),
+					"arm_right": Vector3(0.55, 0, 0.3) })
 
 
 ## Creatures without hands breathe in and spit. Those with a weapon aim it and get pushed back.
@@ -147,8 +150,10 @@ func _play_shot(windup: float) -> void:
 		_play(windup, { "arm_left": Vector3(0.2, 0, 0), "arm_right": Vector3(0.12, 0, 0), "lean": Vector3(-0.08, 0, 0) },
 			{ "arm_left": Vector3(0.45, 0, 0), "arm_right": Vector3(0.4, 0, 0), "lean": Vector3(0.16, 0, 0), "shift": Vector3(0, 0, 0.1) })
 	else:
-		_play(windup, { "lean": Vector3(0.45, 0, 0), "stretch": Vector3(1.22, 0.86, 1.15), "arm_left": Vector3(-0.8, 0, 0), "arm_right": Vector3(-0.8, 0, 0) },
-			{ "lean": Vector3(-0.35, 0, 0), "stretch": Vector3(0.82, 1.12, 1.1), "shift": Vector3(0, 0, -0.12), "arm_left": Vector3(0.7, 0, 0), "arm_right": Vector3(0.7, 0, 0) })
+		_play(windup, { "lean": Vector3(0.45, 0, 0), "stretch": Vector3(1.22, 0.86, 1.15),
+				"arm_left": Vector3(-0.8, 0, 0), "arm_right": Vector3(-0.8, 0, 0) },
+			{ "lean": Vector3(-0.35, 0, 0), "stretch": Vector3(0.82, 1.12, 1.1), "shift": Vector3(0, 0, -0.12),
+					"arm_left": Vector3(0.7, 0, 0), "arm_right": Vector3(0.7, 0, 0) })
 
 
 func _play_swing(attack: AttackComponent) -> void:
@@ -157,7 +162,8 @@ func _play_swing(attack: AttackComponent) -> void:
 			{ "lean": Vector3(-0.2, -0.5, 0), "arm_left": Vector3(0, 0, -0.8), "arm_right": Vector3(0.2, 0, 0) })
 	else:
 		_play(attack.windup, { "lean": Vector3(0.12, -0.35, 0), "arm_right": Vector3(0.9, 0, 0), "arm_left": Vector3(0.5, 0, 0) },
-			{ "lean": Vector3(-0.24, 0.4, 0), "shift": Vector3(0, 0, -0.12), "arm_right": Vector3(-0.35, 0, 0), "arm_left": Vector3(-0.8, 0, 0) })
+			{ "lean": Vector3(-0.24, 0.4, 0), "shift": Vector3(0, 0, -0.12), "arm_right": Vector3(-0.35, 0, 0),
+					"arm_left": Vector3(-0.8, 0, 0) })
 
 
 func _play_punch(windup: float) -> void:

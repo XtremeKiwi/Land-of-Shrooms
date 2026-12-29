@@ -13,13 +13,18 @@ const COLLECT_DISTANCE := 0.7
 ## Coins that just fell out of an enemy wait a moment, so you can see them.
 var delay := 0.0
 
+## Kept, because otherwise it would be read from the disk again whenever no coin is left.
+static var _scene: PackedScene = null
+
 @onready var coin: Node3D = $Coin
 
 
 ## Scatters coins that are together worth the given amount.
 static func scatter(parent: Node3D, center: Vector3, total: int, reach := 0.9) -> void:
+	if _scene == null:
+		_scene = load(SCENE_PATH)
 	while total > 0:
-		var pickup: GoldPickup = load(SCENE_PATH).instantiate()
+		var pickup: GoldPickup = _scene.instantiate()
 		pickup.value = mini(3, total)
 		pickup.delay = 0.4
 		total -= pickup.value
@@ -27,9 +32,7 @@ static func scatter(parent: Node3D, center: Vector3, total: int, reach := 0.9) -
 		pickup.global_position = center
 		var landing := center + Vector3(randf_range(-reach, reach), 0.0, randf_range(-reach, reach))
 		# Coins should lie on a slope, not in it.
-		var ground: Variant = WorldQuery.find_ground(pickup, landing)
-		if ground != null:
-			landing = ground
+		landing = WorldQuery.to_ground(pickup, landing, 0.0)
 		pickup.create_tween().tween_property(pickup, "global_position", landing, 0.3).set_ease(Tween.EASE_OUT)
 
 

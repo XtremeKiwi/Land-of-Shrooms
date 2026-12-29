@@ -43,7 +43,8 @@ func _behave(delta: float) -> void:
 	match _state:
 		State.CIRCLING:
 			_angle += delta * movement.sprint_speed / circle_radius
-			flight.fly_to(target.global_position + Vector3(sin(_angle) * circle_radius, circle_height, cos(_angle) * circle_radius), movement.sprint_speed, delta)
+			flight.fly_to(target.global_position + Vector3(sin(_angle) * circle_radius, circle_height,
+					cos(_angle) * circle_radius), movement.sprint_speed, delta)
 			movement.turn_towards(chasing.direction_to(target), delta)
 			_wait_for_special(target, delta)
 		State.LINING_UP:
@@ -79,7 +80,7 @@ func _start_special(target: Node3D) -> void:
 		_line_up(target)
 	elif roll < 0.72:
 		_screams_left = [3, 4, 6][phase]
-		Shockwave.spawn(self, 3.0, WARNING_COLOR, 0.8, 0.6, false)
+		Shockwave.announce(self, 3.0, 0.6, 0.8)
 		_go(State.SCREAMING, 0.6)
 	else:
 		_shake_ceiling(target)
@@ -95,7 +96,7 @@ func _line_up(target: Node3D) -> void:
 	_direction = -from
 	var height := Vector3.UP * 0.7
 	_start = target.global_position + from * minf(swoop_length * 0.45, 11.0) + height
-	Rope.flash(self, _start, _start + _direction * swoop_length, WARNING_COLOR, time)
+	Rope.flash(self, _start, _start + _direction * swoop_length, Shockwave.WARNING_COLOR, time)
 	Shockwave.spawn_at(self, _start, 2.0, WAVE_COLOR)
 	_go(State.LINING_UP, time)
 
@@ -126,9 +127,10 @@ func _shake_ceiling(target: Node3D) -> void:
 	Sounds.play_at(Sounds.ROAR, self, 0.7)
 	for i in [9, 14, 20][phase]:
 		var offset := Vector3.ZERO if i == 0 else Vector3(randf_range(-8.5, 8.5), 0.0, randf_range(-8.5, 8.5))
-		if i % 4 == 3 and target is CharacterBody3D:
-			offset = Vector3(target.velocity.x, 0.0, target.velocity.z) * 0.8
-		FallingBlob.drop(self, target.global_position + offset, spike_radius, _scale_damage(spike_damage), 1.0 + 0.1 * i, STONE, attack.target_group, true)
+		if i % 4 == 3:
+			offset = WorldQuery.predict_spot(target, 0.8) - target.global_position
+		FallingBlob.drop(self, target.global_position + offset, spike_radius, _scale_damage(spike_damage),
+				1.0 + 0.1 * i, STONE, attack.target_group, true)
 
 
 func _finish_attack(target: Node3D) -> void:

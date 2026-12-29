@@ -12,6 +12,10 @@ const FONT_SIZE := 12
 
 var _player: Player = null
 var _room: Room = null
+## Where the player was and looked when it was drawn. Without a change there is nothing to draw.
+var _drawn_view := Vector4.INF
+## The names never change, so they are only measured once.
+var _name_widths: Dictionary[String, float] = {}
 
 @onready var _font := get_theme_default_font()
 
@@ -22,6 +26,7 @@ func track(player: Player) -> void:
 
 func show_room(room: Room) -> void:
 	_room = room
+	_drawn_view = Vector4.INF
 
 
 ## The compass direction of a direction in the room: 0 is north (-z), 90 is east (+x).
@@ -30,7 +35,13 @@ static func get_bearing(direction: Vector3) -> float:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	if _player == null or _room == null:
+		return
+	var look := _player.get_look_direction()
+	var view := Vector4(look.x, look.z, _player.global_position.x * 0.1, _player.global_position.z * 0.1)
+	if (view - _drawn_view).length_squared() > 0.000004:
+		_drawn_view = view
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -90,8 +101,9 @@ func _draw_name(angle: float, text: String, color: Color) -> void:
 	var x := _get_x(angle)
 	if x == INF:
 		return
-	var width := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
-	draw_string(_font, Vector2(x - width / 2.0, size.y - 17.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE,
+	if not _name_widths.has(text):
+		_name_widths[text] = _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
+	draw_string(_font, Vector2(x - _name_widths[text] / 2.0, size.y - 17.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE,
 		Color(color, color.a * _get_fade(x)))
 
 

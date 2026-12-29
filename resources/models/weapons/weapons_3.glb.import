@@ -1,0 +1,200 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://1ns3yow0brb3"
+path="res://.godot/imported/weapons_3.glb-7b1b748ceceae08e4430bcea15126bf6.scn"
+
+[deps]
+
+source_file="res://resources/models/weapons/weapons_3.glb"
+dest_files=["res://.godot/imported/weapons_3.glb-7b1b748ceceae08e4430bcea15126bf6.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=false
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/models/weapons/weapons_3_painted.tres",
+"use_external/path": "uid://sbsrxc11wauj"
+}
+},
+"meshes": {
+"weapons_3_head_lamp": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/head_lamp.res",
+"save_to_file/path": "uid://dtvn5tr5nq2re"
+},
+"weapons_3_lantern_flail": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/lantern_flail.res",
+"save_to_file/path": "uid://1gyp8ba084jc"
+},
+"weapons_3_lantern_sling": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/lantern_sling.res",
+"save_to_file/path": "uid://bbkjfmluj67n4"
+},
+"weapons_3_magma_ladle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/magma_ladle.res",
+"save_to_file/path": "uid://dks6xtfjrr4sf"
+},
+"weapons_3_mine_cart_cannon": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/mine_cart_cannon.res",
+"save_to_file/path": "uid://bro6fkat1s7il"
+},
+"weapons_3_miners_pickaxe": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/miners_pickaxe.res",
+"save_to_file/path": "uid://b6xf6kswbe0mg"
+},
+"weapons_3_mirror_shards": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/mirror_shards.res",
+"save_to_file/path": "uid://wmu0k23e31fn"
+},
+"weapons_3_moss_mitten": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/moss_mitten.res",
+"save_to_file/path": "uid://daf8pdmduu486"
+},
+"weapons_3_moss_mortar": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/moss_mortar.res",
+"save_to_file/path": "uid://bu5q1qk8arbed"
+},
+"weapons_3_obsidian_dagger": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/obsidian_dagger.res",
+"save_to_file/path": "uid://c1htfphh6rkwt"
+},
+"weapons_3_olm_flute": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/olm_flute.res",
+"save_to_file/path": "uid://colq1yil8kuyt"
+},
+"weapons_3_olm_noodle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/olm_noodle.res",
+"save_to_file/path": "uid://1fjbiyuq3stf"
+},
+"weapons_3_pipe_organ": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/pipe_organ.res",
+"save_to_file/path": "uid://b6lunx7ekvq27"
+},
+"weapons_3_prism_pistol": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/prism_pistol.res",
+"save_to_file/path": "uid://bhbd3s8jel6xx"
+},
+"weapons_3_quartz_ricochet": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/quartz_ricochet.res",
+"save_to_file/path": "uid://c7ecm6xu8twsx"
+},
+"weapons_3_salt_shaker": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://resources/models/weapons/meshes/salt_shaker.res",
+"save_to_file/path": "uid://66e1q2ytnfwi"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

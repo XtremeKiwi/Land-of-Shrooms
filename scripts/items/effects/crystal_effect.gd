@@ -18,7 +18,8 @@ func _happen(user: Node3D, _target: Node3D, spot: Vector3) -> void:
 
 
 ## Also used by others, such as passive items.
-static func raise(user: Node3D, spot: Vector3, direction: Vector3, row_count: int, angle: float, count: int, gap: float, size: float, damage: int, wait: float, wait_more: float) -> void:
+static func raise(user: Node3D, spot: Vector3, direction: Vector3, row_count: int, angle: float, count: int, gap: float,
+		size: float, damage: int, wait: float, wait_more: float) -> void:
 	for row in row_count:
 		var turn := TAU * row / row_count if angle >= 360.0 else deg_to_rad(angle) * ((row + 0.5) / row_count - 0.5)
 		var way := direction.rotated(Vector3.UP, turn)

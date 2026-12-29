@@ -19,6 +19,8 @@ extends Control
 @onready var how_to_play: SubMenu = %HowToPlay
 @onready var wiki_button: Button = %WikiButton
 @onready var wiki: SubMenu = %Wiki
+@onready var credits_button: Button = %CreditsButton
+@onready var credits: Credits = %Credits
 @onready var buttons: Control = %Buttons
 @onready var quit_button: Button = %QuitButton
 
@@ -43,6 +45,9 @@ func _ready() -> void:
 	how_to_play.open_from(how_to_play_button, buttons)
 	wiki.open_from(wiki_button, buttons)
 	options_menu.open_from(options_button, buttons)
+	credits.open_from(credits_button, buttons)
+	# It is in a corner of its own, but comes and goes with the others.
+	buttons.visibility_changed.connect(func() -> void: credits_button.visible = buttons.visible)
 	quit_button.pressed.connect(get_tree().quit)
 
 

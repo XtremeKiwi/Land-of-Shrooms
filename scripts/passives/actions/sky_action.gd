@@ -19,7 +19,8 @@ func act(item: PassiveItem, _target: Node3D, spot: Vector3) -> void:
 		if enemies.is_empty():
 			return
 		var offset := Vector3.ZERO if i < enemies.size() else Vector3(randf_range(-2.0, 2.0), 0.0, randf_range(-2.0, 2.0))
-		FallingBlob.drop(item.user, enemies[i % enemies.size()].global_position + offset, radius, get_damage(item), delay + 0.09 * i, color, AggressiveMob.GROUP, true)
+		FallingBlob.drop(item.user, enemies[i % enemies.size()].global_position + offset, radius, get_damage(item),
+				delay + 0.09 * i, color, AggressiveMob.GROUP, true)
 
 
 func describe(item: PassiveItem) -> String:

@@ -10,12 +10,12 @@ const HEIGHT := 2.6
 const STAY_TIME := 0.45
 
 
-static func erupt(attacker: Node3D, spot: Vector3, radius: float, damage: int, delay: float, target_group: StringName, look := Look.ROOT) -> void:
+static func erupt(attacker: Node3D, spot: Vector3, radius: float, damage: int, delay: float, target_group: StringName,
+		look := Look.ROOT) -> void:
 	var root := RootSpike.new()
 	root._look = look
 	attacker.get_parent().add_child(root)
-	var ground: Variant = WorldQuery.find_ground(root, spot + Vector3.UP * 3.0)
-	root.global_position = ground if ground != null else spot
+	root.global_position = WorldQuery.to_ground(root, spot)
 	root._start(attacker, radius, damage, delay, target_group)
 
 
@@ -26,7 +26,7 @@ func _start(attacker: Node3D, radius: float, damage: int, delay: float, target_g
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	# Red only means danger for the player.
 	var is_friendly := target_group == AggressiveMob.GROUP
-	Shockwave.spawn(self, radius, CRYSTAL_COLOR if is_friendly else Boss.WARNING_COLOR, 0.12, delay, false)
+	Shockwave.spawn(self, radius, CRYSTAL_COLOR if is_friendly else Shockwave.WARNING_COLOR, 0.12, delay, false)
 	var spike := MeshInstance3D.new()
 	spike.mesh = _build_mesh() if _look == Look.ROOT else NatureShapes.get_mesh(NatureShapes.Kind.CRYSTAL_SPIRES, randi())
 	spike.scale = Vector3(radius * 0.7, HEIGHT / 2.6, radius * 0.7) if _look == Look.ROOT else Vector3(radius * 0.62, 0.5, radius * 0.62)

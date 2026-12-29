@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cl6lpb7prqagc" path="res://scenes/breakables/blast_pot.tscn" id="31"]
 [ext_resource type="PackedScene" uid="uid://y7kcwuufio53" path="res://scenes/hazards/bear_trap.tscn" id="trap"]
 [ext_resource type="PackedScene" uid="uid://djxaetkvveg6s" path="res://scenes/rooms/level_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" uid="uid://dpme6p87jhkf4" path="res://scenes/hazards/lava_pool.tscn" id="lava"]
 
 [sub_resource type="Resource" id="page0"]
 script = ExtResource("p")
@@ -176,7 +177,7 @@ Wheel: the lucky wheel
 Key: a secret room
 Skull with a crown: the boss
 
-The small picture next to it is what you win: a heart is health, a bottle a powerup, a purple star a passive item and a yellow mushroom a companion. With a golden star it is rare. A dark sign means that you have been there."
+The small picture next to it is what you win: a heart is health, a dumbbell a powerup, a purple star a passive item and a yellow mushroom a companion. With a golden star it is rare. A dark sign means that you have been there."
 
 [sub_resource type="Resource" id="page20"]
 script = ExtResource("p")
@@ -187,12 +188,20 @@ scene = ExtResource("trap")
 [sub_resource type="Resource" id="page21"]
 script = ExtResource("p")
 title = "Levels"
-text = "Level 1 is the Forest. Level 2 is the Cave Grove: larger caves full of rocks and moss under a ceiling of spikes, with bear traps, and with enemies and bosses of its own. They have twice as much health and hit half as hard again as those in the forest.
-When the boss of a level is beaten, a hole opens in the ground. Pick up everything you want first, because there is no way back. You keep all you carry, and half of your missing health comes back. Beating the last boss wins the run.
+text = "Level 1 is the Forest. Level 2 is the Cave Grove: larger caves full of rocks and moss under a ceiling of spikes, with bear traps, and with enemies and bosses of its own. They have twice as much health and hit half as hard again as those in the forest. Level 3 is the Emberwood: a dark forest of giant mushrooms deep below the caves, with rivers of lava. Everything there is three times as hard as in the caves, and it is the end of the way.
+When the boss of a level is beaten, a hole opens in the ground. Pick up everything you want first, because there is no way back. You keep all you carry, and half of your missing health comes back. Beating the last boss wins the game.
 You can also choose the level to start in when you pick a character."
 scene = ExtResource("exit")
+
+[sub_resource type="Resource" id="page22"]
+script = ExtResource("p")
+title = "Lava"
+text = "Rivers and pools of it run through the Emberwood. Touching it costs 14 health and throws you up into the air: use that to get out. Jump over it, dodge through it, or walk over one of the stone bridges. Every river has at least one.
+
+The creatures down there are used to it, and it does nothing to your companions either."
+scene = ExtResource("lava")
 
 [resource]
 script = ExtResource("c")
 title = "World"
-pages = Array[ExtResource("p")]([SubResource("page0"), SubResource("page1"), SubResource("page2"), SubResource("page3"), SubResource("page4"), SubResource("page5"), SubResource("page6"), SubResource("page7"), SubResource("page8"), SubResource("page9"), SubResource("page10"), SubResource("page11"), SubResource("page12"), SubResource("page13"), SubResource("page14"), SubResource("page15"), SubResource("page16"), SubResource("page17"), SubResource("page18"), SubResource("page19"), SubResource("page20"), SubResource("page21")])
+pages = Array[ExtResource("p")]([SubResource("page0"), SubResource("page1"), SubResource("page2"), SubResource("page3"), SubResource("page4"), SubResource("page5"), SubResource("page6"), SubResource("page7"), SubResource("page8"), SubResource("page9"), SubResource("page10"), SubResource("page11"), SubResource("page12"), SubResource("page13"), SubResource("page14"), SubResource("page15"), SubResource("page16"), SubResource("page17"), SubResource("page18"), SubResource("page19"), SubResource("page20"), SubResource("page22"), SubResource("page21")])

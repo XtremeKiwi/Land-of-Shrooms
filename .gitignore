@@ -4,3 +4,7 @@
 
 # Third-party editor plugin whose license does not allow sharing it. Install it separately.
 /addons/ziva_agent/
+
+# Raw downloads and tests of the music
+/new_music/
+/mixcraft_test/

@@ -34,6 +34,11 @@ const CEILING_STEP := 2.6
 const CEILING_BUMPS := 0.9
 ## Above obstacles only short things hang, so nobody on top of one stands in the middle of a spike.
 const SHORT := 0.55
+## The ceiling has one of these colors, with moss in some places.
+const STONES: Array[Color] = [Color(0.54, 0.55, 0.57), Color(0.49, 0.52, 0.55), Color(0.58, 0.54, 0.53), Color(0.49, 0.55, 0.53)]
+const MOSS := Color(0.22, 0.5, 0.32)
+## What shines here, in the order of the variants.
+const GLOWS: Array[Color] = [Color(0.3, 0.92, 0.95), Color(0.7, 0.52, 1.0), Color(0.45, 1.0, 0.6), Color(1.0, 0.68, 0.36)]
 const FIREFLY_COLOR := Color(0.55, 1.0, 1.1)
 
 var _height := 0.0
@@ -50,7 +55,7 @@ func _init(room: Node3D, shape: RoomShape, doors: Array[Vector2i], to_ground: Ca
 func decorate(lush: float, glow_color: Color) -> void:
 	super(lush, glow_color)
 	_build_ceiling()
-	for thing in HANGING:
+	for thing in _get_hanging():
 		_hang(thing)
 	_add_light_shaft()
 	_add_drips()
@@ -58,6 +63,24 @@ func decorate(lush: float, glow_color: Color) -> void:
 
 func _get_plants() -> Array[Dictionary]:
 	return PLANTS
+
+
+func _get_hanging() -> Array[Dictionary]:
+	return HANGING
+
+
+## What the walls are made of, and what hangs down from them.
+func _get_cliff() -> Kind:
+	return Kind.CLIFF
+
+
+func _get_wall_plant() -> Kind:
+	return Kind.HANGING_MOSS
+
+
+## The color of the ceiling, and of what grows on it in patches.
+func _get_ceiling_colors() -> Array[Color]:
+	return [STONES[_rng.randi_range(0, 3)].darkened(0.12), MOSS.darkened(0.4)]
 
 
 func _get_edge_step() -> float:
@@ -69,7 +92,7 @@ func _get_light_kind() -> Kind:
 
 
 func _get_light_colors() -> Array[Color]:
-	return CaveShapes.GLOWS
+	return GLOWS
 
 
 ## A cliff from the floor to the ceiling, with something in front of it.
@@ -78,13 +101,17 @@ func _plant_edge(places: Dictionary[Vector2i, Array], on_wall: Vector2, along: V
 	var facing := Basis(Vector3.UP, atan2(-out.x, -out.z))
 	var variant := _rng.randi_range(0, NatureShapes.VARIANTS - 1)
 	var stretch := Vector3(_rng.randf_range(0.85, 1.0), (_height + 0.8) / CLIFF_HEIGHT, _rng.randf_range(0.7, 0.95))
-	_append(places, Kind.CLIFF, variant, Transform3D(facing * Basis.from_scale(stretch), spot + out * 0.25))
+	_append(places, _get_cliff(), variant, Transform3D(facing * Basis.from_scale(stretch), spot + out * 0.25))
 	if _rng.randf() < 0.5:
-		_append(places, Kind.HANGING_MOSS, variant, Transform3D(facing.scaled(Vector3.ONE * _rng.randf_range(0.8, 1.2)),
+		_append(places, _get_wall_plant(), variant, Transform3D(facing.scaled(Vector3.ONE * _rng.randf_range(0.8, 1.2)),
 			spot - out * 0.55 + Vector3.UP * _rng.randf_range(4.5, 9.0)))
 	var near := on_wall + along * _rng.randf_range(0.8, 1.9)
-	if _is_near_door(near, 0.3):
-		return
+	if not _is_near_door(near, 0.3):
+		_plant_foot(places, near, variant, out)
+
+
+## Something at the foot of a cliff.
+func _plant_foot(places: Dictionary[Vector2i, Array], near: Vector2, variant: int, out: Vector3) -> void:
 	var turn := Basis(Vector3.UP, _rng.randf() * TAU)
 	var foot: Vector3 = _to_ground.call(Vector3(near.x, 0.0, near.y) - out * 0.75)
 	var roll := _rng.randf()
@@ -110,10 +137,13 @@ func _build_edge() -> void:
 			var spot := on_wall + facing.x * side * 1.9
 			# The upper part of a cliff, standing on the rock around the door.
 			var stretch := Vector3(1.0, (_height - 4.2) / CLIFF_HEIGHT, 0.85)
-			_append(places, Kind.CLIFF, _rng.randi_range(0, 3), Transform3D(facing * Basis.from_scale(stretch), spot + out * 0.25 + Vector3.UP * 5.0))
-			_append(places, Kind.HANGING_MOSS, _rng.randi_range(0, 3), Transform3D(facing.scaled(Vector3.ONE * 0.8), spot - out * 0.8 + Vector3.UP * _rng.randf_range(6.5, 7.5)))
+			_append(places, _get_cliff(), _rng.randi_range(0, 3),
+					Transform3D(facing * Basis.from_scale(stretch), spot + out * 0.25 + Vector3.UP * 5.0))
+			_append(places, _get_wall_plant(), _rng.randi_range(0, 3),
+					Transform3D(facing.scaled(Vector3.ONE * 0.8),
+					spot - out * 0.8 + Vector3.UP * _rng.randf_range(6.5, 7.5)))
 		for key in places:
-			_add_many(key.x, key.y, places[key], false)
+			_add_many(key.x, key.y, places[key])
 
 
 func _get_ceiling_height(x: float, z: float) -> float:
@@ -124,7 +154,7 @@ func _get_ceiling_height(x: float, z: float) -> float:
 func _build_ceiling() -> void:
 	var shape := ShapeBuilder.new()
 	shape.faceted = true
-	var stone := CaveShapes.STONES[_rng.randi_range(0, 3)].darkened(0.12)
+	var colors := _get_ceiling_colors()
 	var columns := ceili((_half.x + 2.0) * 2.0 / CEILING_STEP) + 1
 	var rows := ceili((_half.y + 2.0) * 2.0 / CEILING_STEP) + 1
 	var points := PackedVector3Array()
@@ -139,8 +169,10 @@ func _build_ceiling() -> void:
 			var middle := points[i] + Vector3(CEILING_STEP, 0.0, CEILING_STEP) / 2.0
 			# Patches of moss grow up here too.
 			var is_green := _ceiling_noise.get_noise_2d(middle.x * 2.0 + 90.0, middle.z * 2.0) > 0.22
-			var color := CaveShapes.MOSSES[1].darkened(0.4) if is_green else stone
-			shape.add_triangles(points, PackedVector3Array(), PackedInt32Array([i, i + columns, i + columns + 1, i, i + columns + 1, i + 1]), Transform3D.IDENTITY, color)
+			var color := colors[1] if is_green else colors[0]
+			shape.add_triangles(points, PackedVector3Array(),
+					PackedInt32Array([i, i + columns, i + columns + 1, i, i + columns + 1, i + 1]),
+					Transform3D.IDENTITY, color)
 	var ceiling := MeshInstance3D.new()
 	ceiling.mesh = shape.build(0.0, NatureShapes.get_cave_material())
 	ceiling.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -169,7 +201,7 @@ func _hang(thing: Dictionary) -> void:
 		spot.y = _get_ceiling_height(spot.x, spot.z) + 0.15
 		places[i % NatureShapes.VARIANTS].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * size), spot))
 	for variant in places.size():
-		_add_many(thing.kind, variant, places[variant], false)
+		_add_many(thing.kind, variant, places[variant])
 
 
 ## Falls on the middle of the room, where rewards appear.

@@ -3,7 +3,6 @@ extends AggressiveMob
 ## A hedgehog that bites, and now and then curls up and shoots its spines in all directions.
 ## They fly low, so jump over them or stand between two.
 
-const WARNING_COLOR := Color(1.0, 0.1, 0.1, 0.9)
 
 @export var spine_count := 14
 @export var pause := Vector2(2.6, 4.2)
@@ -37,7 +36,7 @@ func _wants_to_leap(target: Node3D) -> bool:
 func _curl_up() -> void:
 	_is_curled = true
 	_time_left = curl_time
-	Shockwave.spawn(self, 2.2, WARNING_COLOR, 0.12, curl_time, false)
+	Shockwave.announce(self, 2.2, curl_time)
 	_scale_coat(Vector3(1.35, 1.35, 1.35), curl_time)
 
 

@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://d2c0eqv62qoy3"]
+
+[ext_resource type="PackedScene" uid="uid://pff0mtgjpq0d" path="res://scenes/npcs/hostile_mob.tscn" id="1"]
+[ext_resource type="Script" uid="uid://4lt1prrwgagg" path="res://scripts/npcs/deep/obsidian_golem.gd" id="2"]
+[ext_resource type="Script" uid="uid://buo447k5h8wmb" path="res://scripts/components/stats_component.gd" id="4"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/body.res" id="mesh_body"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate0.res" id="mesh_plate0"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate1.res" id="mesh_plate1"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate2.res" id="mesh_plate2"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate3.res" id="mesh_plate3"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate4.res" id="mesh_plate4"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate5.res" id="mesh_plate5"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate6.res" id="mesh_plate6"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate7.res" id="mesh_plate7"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate8.res" id="mesh_plate8"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/plate9.res" id="mesh_plate9"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/arm_left.res" id="mesh_arm_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/leg_left.res" id="mesh_leg_left"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/arm_right.res" id="mesh_arm_right"]
+[ext_resource type="ArrayMesh" path="res://resources/models/enemies/obsidian_golem/leg_right.res" id="mesh_leg_right"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.7
+height = 2.15
+
+[node name="ObsidianGolem" instance=ExtResource("1")]
+script = ExtResource("2")
+kind = "Obsidian Golem"
+description = "A giant in armor of black glass. Rows of splinters race towards you: stand between them. When half of its health is gone the armor breaks off. Then it is softer, but also much faster."
+gold = 10
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+
+[node name="Rig" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+
+[node name="Plates" type="Node3D" parent="Model/Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Plate0" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.44)
+
+[node name="Plate1" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.4, -0.4)
+
+[node name="Plate2" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.4, -0.4)
+
+[node name="Plate3" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.42)
+
+[node name="Plate4" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.78, 0.02)
+
+[node name="Plate5" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.78, 0.02)
+
+[node name="Plate6" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.86, 0.3)
+
+[node name="Plate7" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.86, 0.3)
+
+[node name="Plate8" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0)
+
+[node name="Plate9" type="Node3D" parent="Model/Rig/Body/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.44)
+
+[node name="ArmLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 1.2, 0)
+
+[node name="LegLeft" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.54, 0)
+
+[node name="ArmRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 1.2, 0)
+
+[node name="LegRight" type="Node3D" parent="Model/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.54, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Rig/Body"]
+mesh = ExtResource("mesh_body")
+
+[node name="Plate0Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate0"]
+mesh = ExtResource("mesh_plate0")
+
+[node name="Plate1Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate1"]
+mesh = ExtResource("mesh_plate1")
+
+[node name="Plate2Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate2"]
+mesh = ExtResource("mesh_plate2")
+
+[node name="Plate3Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate3"]
+mesh = ExtResource("mesh_plate3")
+
+[node name="Plate4Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate4"]
+mesh = ExtResource("mesh_plate4")
+
+[node name="Plate5Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate5"]
+mesh = ExtResource("mesh_plate5")
+
+[node name="Plate6Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate6"]
+mesh = ExtResource("mesh_plate6")
+
+[node name="Plate7Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate7"]
+mesh = ExtResource("mesh_plate7")
+
+[node name="Plate8Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate8"]
+mesh = ExtResource("mesh_plate8")
+
+[node name="Plate9Mesh" type="MeshInstance3D" parent="Model/Rig/Body/Plates/Plate9"]
+mesh = ExtResource("mesh_plate9")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Model/Rig/ArmLeft"]
+mesh = ExtResource("mesh_arm_left")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Model/Rig/LegLeft"]
+mesh = ExtResource("mesh_leg_left")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Model/Rig/ArmRight"]
+mesh = ExtResource("mesh_arm_right")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Model/Rig/LegRight"]
+mesh = ExtResource("mesh_leg_right")
+
+[node name="HealthComponent" parent="."]
+max_health = 150
+
+[node name="MovementComponent" parent="."]
+walk_speed = 1.8
+sprint_speed = 3.7
+turn_speed = 6.0
+knockback_multiplier = 0.2
+
+[node name="ChaseComponent" parent="."]
+stop_distance = 2.0
+
+[node name="AttackComponent" parent="."]
+damage = 23
+attack_range = 3.2
+arc = 360.0
+windup = 0.7
+cooldown = 1.9
+knockback = 12.0
+
+[node name="BodyAnimationComponent" parent="."]
+stride = 2.0
+leg_swing = 34.0
+flinch_strength = 0.3
+
+[node name="StatsComponent" type="Node" parent="."]
+script = ExtResource("4")

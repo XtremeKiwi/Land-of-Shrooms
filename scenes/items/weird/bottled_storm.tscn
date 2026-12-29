@@ -5,80 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://edk2kvrno1fw" path="res://scenes/projectiles/storm_drop.tscn" id="3"]
 [ext_resource type="Script" uid="uid://4y8ljnhsobv8" path="res://scripts/components/trigger_attack_component.gd" id="4"]
 [ext_resource type="Resource" uid="uid://d2e41hrcf3et" path="res://resources/sounds/zap.tres" id="snd_zap"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-transparency = 1
-albedo_color = Color(0.659, 0.831, 1, 0.35)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.13
-bottom_radius = 0.15
-height = 0.32
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderMesh" id="mesh2"]
-material = SubResource("mat0")
-top_radius = 0.05
-bottom_radius = 0.1
-height = 0.12
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.725, 0.541, 0.333, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh4"]
-material = SubResource("mat1")
-top_radius = 0.055
-bottom_radius = 0.045
-height = 0.08
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.353, 0.392, 0.518, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh6"]
-material = SubResource("mat2")
-radius = 0.09
-height = 0.18
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.427, 0.471, 0.612, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh8"]
-material = SubResource("mat3")
-radius = 0.07
-height = 0.14
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(1, 0.949, 0.478, 1)
-roughness = 0.7
-emission_enabled = true
-emission = Color(1, 0.949, 0.478, 1)
-emission_energy_multiplier = 2.5
-
-[sub_resource type="BoxMesh" id="mesh10"]
-material = SubResource("mat4")
-size = Vector3(0.02, 0.14, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="mat5"]
-albedo_color = Color(0.941, 0.886, 0.753, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh12"]
-material = SubResource("mat5")
-size = Vector3(0.1, 0.07, 0.01)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/bottled_storm.res" id="mesh_item"]
 
 [node name="BottledStorm" type="Node3D"]
 script = ExtResource("1")
@@ -92,33 +19,8 @@ maximum = 4
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Bottle" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.22)
-mesh = SubResource("mesh1")
-
-[node name="Neck" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.22)
-mesh = SubResource("mesh2")
-
-[node name="Cork" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.22)
-mesh = SubResource("mesh4")
-
-[node name="CloudA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.12, -0.2)
-mesh = SubResource("mesh6")
-
-[node name="CloudB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.15, -0.24)
-mesh = SubResource("mesh8")
-
-[node name="Bolt" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9063, -0.4226, 0, 0.4226, 0.9063, 0, 0, 0, 1, 0.01, 0, -0.22)
-mesh = SubResource("mesh10")
-
-[node name="Tag" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.375)
-mesh = SubResource("mesh12")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

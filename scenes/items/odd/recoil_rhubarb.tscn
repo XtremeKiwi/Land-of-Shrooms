@@ -9,61 +9,7 @@
 [ext_resource type="Script" uid="uid://e8ldhjjgpurp" path="res://scripts/items/effects/move_user_effect.gd" id="7"]
 [ext_resource type="Script" uid="uid://e8ldhjjgpurp" path="res://scripts/items/effects/move_user_effect.gd" id="8"]
 [ext_resource type="Resource" uid="uid://cr4ylod3odaxy" path="res://resources/sounds/launch.tres" id="snd_launch"]
-
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.91, 0.29, 0.478, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh1"]
-material = SubResource("mat0")
-top_radius = 0.05
-bottom_radius = 0.06
-height = 0.6
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(1, 0.478, 0.604, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh3"]
-material = SubResource("mat1")
-top_radius = 0.05
-bottom_radius = 0.06
-height = 0.55
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.784, 0.227, 0.353, 1)
-roughness = 0.7
-
-[sub_resource type="CylinderMesh" id="mesh5"]
-material = SubResource("mat2")
-top_radius = 0.04
-bottom_radius = 0.05
-height = 0.5
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="mat3"]
-albedo_color = Color(0.31, 0.682, 0.29, 1)
-roughness = 0.7
-
-[sub_resource type="SphereMesh" id="mesh7"]
-material = SubResource("mat3")
-radius = 0.2
-height = 0.4
-radial_segments = 20
-rings = 10
-
-[sub_resource type="StandardMaterial3D" id="mat4"]
-albedo_color = Color(0.478, 0.322, 0.188, 1)
-roughness = 0.7
-
-[sub_resource type="BoxMesh" id="mesh9"]
-material = SubResource("mat4")
-size = Vector3(0.07, 0.2, 0.09)
+[ext_resource type="ArrayMesh" path="res://resources/models/weapons/meshes/recoil_rhubarb.res" id="mesh_item"]
 
 [node name="RecoilRhubarb" type="Node3D"]
 script = ExtResource("1")
@@ -77,25 +23,8 @@ recoil = 0.5
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="StalkA" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.05, 0.05, -0.25)
-mesh = SubResource("mesh1")
-
-[node name="StalkB" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.06, 0.05, -0.23)
-mesh = SubResource("mesh3")
-
-[node name="StalkC" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.13, -0.2)
-mesh = SubResource("mesh5")
-
-[node name="Leaf" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1.1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0, 0.12, 0.14)
-mesh = SubResource("mesh7")
-
-[node name="Grip" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-mesh = SubResource("mesh9")
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_item")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

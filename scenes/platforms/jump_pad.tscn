@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5tx4f61m16c3"]
 
 [ext_resource type="Script" uid="uid://ch313pgujdm0k" path="res://scripts/platforms/jump_pad.gd" id="1"]
-[ext_resource type="Script" uid="uid://b6mvymr6db04t" path="res://scripts/visuals/mushroom_cap.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://resources/models/props/meshes/jump_pad.res" id="mesh_jump_pad"]
 
 [sub_resource type="CylinderShape3D" id="shape"]
 height = 1.0
@@ -9,16 +9,6 @@ radius = 1.5
 
 [sub_resource type="SphereShape3D" id="cap_shape"]
 radius = 3.4
-
-[sub_resource type="StandardMaterial3D" id="stem_mat"]
-albedo_color = Color(0.95, 0.88, 0.8, 1)
-roughness = 0.8
-
-[sub_resource type="CylinderMesh" id="stem"]
-material = SubResource("stem_mat")
-top_radius = 0.1
-bottom_radius = 0.14
-height = 0.3
 
 [node name="JumpPad" type="Area3D"]
 script = ExtResource("1")
@@ -36,87 +26,8 @@ shape = SubResource("cap_shape")
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="BigCap" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
-script = ExtResource("2")
-radius = 1.5
-height = 0.33
-color = Color(1, 0.3, 0.55, 1)
-gill_color = Color(1, 0.85, 0.85, 1)
-gill_count = 0
-spot_count = 11
-spot_size = 0.13
-glow = 0.12
-
-[node name="Stem1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 1.62, 0.12, 0.5)
-mesh = SubResource("stem")
-
-[node name="SmallCap1" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 1.62, 0.260, 0.5)
-script = ExtResource("2")
-radius = 0.3
-height = 0.22
-color = Color(1, 0.45, 0.62, 1)
-gill_count = 8
-spot_count = 5
-spot_size = 0.16
-
-[node name="Stem2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.45, 0.12, 0.95)
-mesh = SubResource("stem")
-
-[node name="SmallCap2" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.45, 0.188, 0.95)
-script = ExtResource("2")
-radius = 0.3
-height = 0.22
-color = Color(1, 0.45, 0.62, 1)
-gill_count = 8
-spot_count = 5
-spot_size = 0.16
-
-[node name="Stem3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1.55, 0.12, -0.75)
-mesh = SubResource("stem")
-
-[node name="SmallCap3" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1.55, 0.236, -0.75)
-script = ExtResource("2")
-radius = 0.3
-height = 0.22
-color = Color(1, 0.45, 0.62, 1)
-gill_count = 8
-spot_count = 5
-spot_size = 0.16
-
-[node name="Stem4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.4, 0.12, 1.7)
-mesh = SubResource("stem")
-
-[node name="SmallCap4" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.4, 0.200, 1.7)
-script = ExtResource("2")
-radius = 0.3
-height = 0.22
-color = Color(1, 0.45, 0.62, 1)
-gill_count = 8
-spot_count = 5
-spot_size = 0.16
-
-[node name="Stem5" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.5, 0.12, -1.68)
-mesh = SubResource("stem")
-
-[node name="SmallCap5" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.5, 0.212, -1.68)
-script = ExtResource("2")
-radius = 0.3
-height = 0.22
-color = Color(1, 0.45, 0.62, 1)
-gill_count = 8
-spot_count = 5
-spot_size = 0.16
+[node name="Model" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("mesh_jump_pad")
 
 [node name="Light" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)

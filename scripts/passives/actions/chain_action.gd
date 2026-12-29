@@ -8,7 +8,8 @@ extends PassiveAction
 
 
 func act(item: PassiveItem, target: Node3D, spot: Vector3) -> void:
-	ChainEffect.chain(item.user, target if at_target else null, get_spot(item, spot), jumps + item.level - 1, reach, get_damage(item), color, status)
+	ChainEffect.chain(item.user, target if at_target else null, get_spot(item, spot), jumps + item.level - 1, reach,
+			get_damage(item), color, status)
 
 
 func describe(item: PassiveItem) -> String:

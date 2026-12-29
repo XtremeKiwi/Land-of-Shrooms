@@ -11,6 +11,9 @@ extends Node3D
 @export var base_size := 1.0
 ## The joint of the model that carries the decoration, below Rig.
 @export var joint := "Body"
+## Whether it moves outwards until it sits on the surface of the body.
+## Turn it off for things that go around the body or float beside it.
+@export var sits_on_surface := true
 
 const GROWTH_PER_LEVEL := 0.13
 const MAX_GROWTH := 1.6
@@ -18,6 +21,8 @@ const MAX_GROWTH := 1.6
 var level := 0
 var user: Node3D = null
 var events: CombatEventsComponent = null
+
+var _place := Vector3.ZERO
 
 @onready var looks: Node3D = $Looks
 
@@ -31,6 +36,7 @@ func equip(new_user: Node3D) -> void:
 		looks.reparent(place, false)
 		if user is Player and place.name == "CapJoint":
 			looks.position *= user.cap_size
+	_place = looks.position
 	_on_equipped()
 
 
@@ -38,6 +44,8 @@ func equip(new_user: Node3D) -> void:
 func gain_levels(count: int) -> void:
 	level += count
 	looks.scale = Vector3.ONE * base_size * minf(1.0 + GROWTH_PER_LEVEL * (level - 1), MAX_GROWTH)
+	if sits_on_surface and looks.get_parent() != self:
+		OrnamentFitter.fit(looks, _place)
 	_on_level_changed()
 
 

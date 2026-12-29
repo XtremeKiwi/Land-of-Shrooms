@@ -33,8 +33,8 @@ const LEFTOVER_INFO := {
 }
 
 var cell := Vector2i.ZERO
-## What it looks like and how dangerous it is. The first level if nobody says otherwise.
-var theme: LevelTheme = LevelRoster.get_theme(0)
+## What it looks like and how dangerous it is.
+var theme: LevelTheme = null
 var type := Type.COMBAT
 var reward := Reward.NONE
 ## Number of rooms between this one and the start. Rooms get harder further away.

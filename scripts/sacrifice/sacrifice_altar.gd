@@ -58,7 +58,8 @@ func _sacrifice(companion: Companion) -> void:
 		weapon.upgrade(companion.level)
 		names.append(weapon.item_name)
 	speech.text = "%s was delicious." % companion.kind
-	Toast.announce(self, "%s is gone" % companion.kind, "%s: +%d %% damage" % [" and ".join(names), roundi(Weapon.UPGRADE_DAMAGE * companion.level * 100.0)])
+	Toast.announce(self, "%s is gone" % companion.kind,
+			"%s: +%d %% damage" % [" and ".join(names), roundi(Weapon.UPGRADE_DAMAGE * companion.level * 100.0)])
 	refresh.call_deferred()
 
 
@@ -69,7 +70,8 @@ func _consume(companion: Companion) -> void:
 	companion.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	companion.collision_layer = 0
 	var tween := create_tween()
-	tween.tween_property(companion, "global_position", top.global_position + Vector3.UP * 0.8, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(companion, "global_position", top.global_position + Vector3.UP * 0.8,
+			0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tween.parallel().tween_property(light, "light_energy", 6.0, 0.7)
 	tween.tween_property(companion, "rotation:y", TAU * 4.0, 1.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween.parallel().tween_property(companion, "scale", Vector3.ONE * 0.02, 1.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)

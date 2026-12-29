@@ -50,7 +50,7 @@ func _behave(delta: float) -> void:
 				return
 			var to_target := chasing.direction_to(target)
 			if chasing.distance_to(target) < attack.attack_range - 0.6 and attack.attack(self, to_target):
-				Shockwave.spawn(self, attack.attack_range, WARNING_COLOR, 0.12, attack.windup, false)
+				Shockwave.announce(self, attack.attack_range, attack.windup)
 			movement.move(chasing.get_direction(), is_furious, delta)
 		State.STOMPING:
 			movement.move(Vector3.ZERO, false, delta)
@@ -84,7 +84,7 @@ func _rear_up(time: float) -> void:
 	_state = State.STOMPING
 	_time_left = time
 	_stomps_left -= 1
-	Shockwave.spawn(self, 3.2, WARNING_COLOR, 0.12, time, false)
+	Shockwave.announce(self, 3.2, time)
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(model, "rotation:x", 0.32, time * 0.8).set_ease(Tween.EASE_OUT)
 	tween.tween_property(model, "rotation:x", 0.0, time * 0.2)
@@ -103,15 +103,14 @@ func _stomp() -> void:
 
 ## Rows in all directions. One of them always runs towards the target.
 func _raise_crystals(target: Node3D) -> void:
-	var spot := target.global_position
-	if target is CharacterBody3D:
-		spot += Vector3(target.velocity.x, 0.0, target.velocity.z) * 0.5
+	var spot := WorldQuery.predict_spot(target, 0.5)
 	var way := Vector3(spot.x - global_position.x, 0.0, spot.z - global_position.z).normalized()
 	var rows: int = [5, 7, 9][phase]
 	for row in rows:
 		var direction := way.rotated(Vector3.UP, TAU * row / rows)
 		for i in 8:
-			RootSpike.erupt(self, global_position + direction * (3.6 + i * 2.1), 1.3, attack.damage, 0.6 + i * 0.09, attack.target_group, RootSpike.Look.CRYSTAL)
+			RootSpike.erupt(self, global_position + direction * (3.6 + i * 2.1), 1.3, attack.damage, 0.6 + i * 0.09,
+					attack.target_group, RootSpike.Look.CRYSTAL)
 	Sounds.play_at(Sounds.SPARKLE, self, 0.6)
 
 
@@ -124,7 +123,7 @@ func _hide() -> void:
 	_direction = Vector3.ZERO
 	stats.add(StatsComponent.Stat.ARMOR, SHELL_ARMOR)
 	create_tween().tween_property(_soft, "scale", Vector3.ONE * 0.05, 0.3)
-	Shockwave.spawn(self, 4.0, WARNING_COLOR, 0.12, 0.8, false)
+	Shockwave.announce(self, 4.0, 0.8)
 
 
 func _slide(delta: float) -> void:

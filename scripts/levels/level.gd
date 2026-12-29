@@ -48,7 +48,7 @@ func _ready() -> void:
 	stats_screen.toggled.connect(func(is_shown: bool) -> void:
 		for part: Control in [item_prompt, weapon_panel, ability_panel, toast]:
 			part.visible = not is_shown)
-	for message: Signal in [player.stats.powerup_added, player.companions.gained, player.passives.gained, player.passives.refused]:
+	for message: Signal in [player.stats.powerup_added, player.companions.gained, player.passives.gained]:
 		message.connect(toast.show_message)
 	player.health.died.connect(Music.hush.bind(DEATH_TIME + 2.0))
 	player.health.died.connect(func() -> void: end_round(death_message, "Try again", DEATH_TIME))
@@ -59,7 +59,7 @@ func _ready() -> void:
 
 
 ## Stops the player, and shows the end screen after a delay.
-func end_round(message: String, button_text: String, delay := 0.0, is_won := false) -> void:
+func end_round(message: String, button_text: String, delay := 0.0) -> void:
 	if is_over:
 		return
 	is_over = true
@@ -74,18 +74,34 @@ func end_round(message: String, button_text: String, delay := 0.0, is_won := fal
 	tween.tween_callback(func() -> void:
 		# It has all the buttons that are needed now.
 		pause_menu.is_locked = true
-		end_screen.show_message(message, button_text, is_won))
+		end_screen.show_message(message, button_text))
 
 
-## The player dances for a while before the end screen appears.
-func win_round(button_text: String, delay := 2.5) -> void:
+## The end of the whole game: everybody dances. The summary says how it went.
+func celebrate_victory(summary: String, delay := 1.0) -> void:
 	if is_over:
 		return
-	end_round("You win", button_text, delay, true)
+	is_over = true
+	Journal.note("The game is won")
+	player.disable()
+	stats_screen.hide()
+	pause_menu.is_locked = true
 	player.celebrate()
-	Music.hush(minf(delay * 0.3, 1.5) + 3.0)
-	# After a boss has finished falling.
-	create_tween().tween_callback(Sounds.play.bind(Sounds.WIN)).set_delay(minf(delay * 0.3, 1.5))
+	create_tween().tween_callback(_start_party.bind(summary)).set_delay(delay)
+
+
+## Override this to clean up before the party.
+func _start_party(summary: String) -> void:
+	($HUD as CanvasLayer).hide()
+	($Sun as DirectionalLight3D).hide()
+	var dancers := player.companions.get_all()
+	dancers.append(player)
+	for dancer in dancers:
+		if dancer.get_parent() != self:
+			dancer.reparent(self)
+	var party := VictoryParty.start(self, player, summary)
+	party.screen.new_run_pressed.connect(restart)
+	party.screen.main_menu_pressed.connect(pause_menu.go_to_main_menu)
 
 
 func restart() -> void:
